@@ -6,7 +6,7 @@
   /><meta name="application-name" content="星海：生态战略沙盒" /><meta
     name="description"
     content="二维生态星海、模块化舰船与自主文明沙盒。"
-  /><title>星海：生态战略沙盒 v2.10.3</title
+  /><title>星海：生态战略沙盒 v2.10.4</title
   ><style>
     * {
       box-sizing: border-box;
@@ -1806,7 +1806,7 @@
             <path d="m18 2 4 21-9 0" />
           </svg>
           <h1>星海：生态战略沙盒</h1>
-          <div class="menu-sub">A LIVING UNIVERSE · v2.10.3</div>
+          <div class="menu-sub">A LIVING UNIVERSE · v2.10.4</div>
         </div>
         <button class="menu-btn featured" id="btnMenuTutorial" data-menu="tutorial">
           <span>新手教程</span>
@@ -38753,6 +38753,7 @@
         }
         for (let f of W.factions) {
           let p = home(f.id);
+          if (p) f.hasEverOwnedPlanet = true;
           for (let i = 0; i < 30; i++) spawn(f, p, i % 3);
           spawnPlanetaryWarship(f, p);
           for (let i = 0; i < 3; i++)
@@ -39370,6 +39371,7 @@
           let prevOwner = p.owner;
           fac(s.fid).ore -= 18;
           p.owner = s.fid;
+          if (fac(s.fid)) fac(s.fid).hasEverOwnedPlanet = true;
           p.vis = true;
           p.growth = Math.max(1, p.growth);
           p.dysonTrees = Math.max(1, p.dysonTrees || 1);
@@ -40024,7 +40026,7 @@
             s.supportClock = 45;
             let f = fac(s.fid),
               p = home(s.fid);
-            if (p.owner === f.id && !p.queue.length && W.ships.filter((z) => z.fid === f.id).length < 60)
+            if (f && p && p.owner === f.id && !p.queue.length && W.ships.filter((z) => z.fid === f.id).length < 60)
               queueShip(f, p, 0);
           }
         }
@@ -40777,7 +40779,7 @@
         for (let p of W.planets) {
           if (!p.owner || p.home === p.owner || p.stock < 8 || p.growth < 1) continue;
           let h = home(p.owner);
-          if (h.owner !== p.owner) continue;
+          if (!h || h.owner !== p.owner) continue;
           let comBonus = ((fac(p.owner)?.culture?.commerce || 50) - 50) * 0.002,
             courier = near(
               W.ships.filter(
@@ -45133,7 +45135,7 @@
         }
         return files.encodePrismFile({
           schemaVersion: 3,
-          gameVersion: "2.10.3",
+          gameVersion: "2.10.4",
           universeId: W.id,
           data: W,
           camera: cam,
@@ -45223,7 +45225,20 @@
         planetCompCache.clear();
         for (let p of W.planets) if (!p.gas) { ensurePlanetTerrain(p); ensurePlanetIndustry(p); }
         for (let sh of W.ships) if (sh.isPlanetary || sh.interior) syncShipInterior(sh);
-        for (let f of W.factions) ensureCulture(f);
+        for (let f of W.factions) {
+          ensureCulture(f);
+          if (W.planets.some((p) => (p.owner === f.id || p.home === f.id) && !p.gas && !p.destroyed)) {
+            f.hasEverOwnedPlanet = true;
+          } else if (f.hasEverOwnedPlanet === undefined) {
+            if (W.isTutorial && f.exiled) {
+              f.exiled = false;
+              f.exiledAt = null;
+              f.hasEverOwnedPlanet = false;
+            } else {
+              f.hasEverOwnedPlanet = !!f.exiled;
+            }
+          }
+        }
         liveComms = [];
         procSeq = W.procSeq || 1;
         resetView();
@@ -47497,6 +47512,7 @@
         let prevOwner = p.owner;
         let af = fac(attackerFid), df = fac(prevOwner);
         p.owner = attackerFid;
+        if (af) af.hasEverOwnedPlanet = true;
         p.vis = true;
         p.claim = 0;
         p.claimant = null;
@@ -47655,6 +47671,7 @@
           if (pl.owner === indF.id) pl.owner = newFid;
           if (pl.home === indF.id) pl.home = newFid;
         }
+        newF.hasEverOwnedPlanet = true;
         for (let cm of Object.values(W.commanders || {})) if (cm.fid === indF.id) cm.fid = newFid;
         for (let pe of Object.values(W.people || {})) if (pe.fid === indF.id) pe.fid = newFid;
 
@@ -47718,7 +47735,11 @@
         let f = fac(fid);
         if (!f || f.isIndependent || f.exiled) return false;
         let owned = W.planets.filter((p) => p.owner === f.id && !p.gas && !p.destroyed);
-        if (owned.length > 0) return false;
+        if (owned.length > 0) {
+          f.hasEverOwnedPlanet = true;
+          return false;
+        }
+        if (!f.hasEverOwnedPlanet) return false;
         let ships = W.ships.filter((s) => s.fid === f.id && s.hp > 0);
         if (ships.length === 0 && f.id !== player?.fid) return false;
         f.exiled = true;
@@ -47940,6 +47961,7 @@
           return false;
         }
         p.owner = f.id;
+        f.hasEverOwnedPlanet = true;
         p.vis = true;
         p.growth = Math.max(1, p.growth || 1);
         p.dysonTrees = Math.max(1, p.dysonTrees || 1);
@@ -47969,6 +47991,7 @@
         if (!f || !p || p.gas || p.owner !== fid) return false;
         for (let other of W.planets) if (other.home === fid) other.home = null;
         p.home = fid;
+        f.hasEverOwnedPlanet = true;
         p.growth = Math.max(2, p.growth || 2);
         logEvent(f.name + " 正式将 " + p.name + " 确立为文明母星。", "母星", "", {
           major: true,
@@ -48114,6 +48137,7 @@
         for (let fc of layout.enabled) {
           let f = fac(fc.id);
           let hw = home(f.id) || W.planets.find((p) => p.owner === f.id);
+          f.hasEverOwnedPlanet = !!hw;
           let anc = layout.anchors.find((a) => a.fid === f.id) || { x: 0, y: 0 };
           let spawnTarget = hw || { id: "origin_" + f.id, x: anc.x, y: anc.y, r: 90, name: "深空锚点" };
           let shipCount = Math.max(0, fc.initShips ?? 1);
