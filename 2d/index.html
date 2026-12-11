@@ -6,7 +6,7 @@
   /><meta name="application-name" content="星海：生态战略沙盒" /><meta
     name="description"
     content="二维生态星海、模块化舰船与自主文明沙盒。"
-  /><meta name="theme-color" content="#F4F3E8" /><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%220%200%20512%20512%22%20role%3D%22img%22%3E%3Ctitle%3E%E6%98%9F%E6%B5%B7%E5%BA%94%E7%94%A8%E5%9B%BE%E6%A0%87%3C%2Ftitle%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22%23F4F3E8%22%2F%3E%3Cg%20transform%3D%22translate%2890%2098%29%20scale%283.32%29%22%3E%3Cpolygon%20points%3D%2250%2C5%203%2C86%2043%2C60%2050%2C25%22%20fill%3D%22%23284B3A%22%2F%3E%3Cpolygon%20points%3D%2250%2C5%2050%2C25%2043%2C60%2054%2C48%22%20fill%3D%22%23779D81%22%2F%3E%3Cpolygon%20points%3D%2250%2C5%2096%2C86%2064%2C63%2054%2C48%22%20fill%3D%22%23648875%22%2F%3E%3Cpolygon%20points%3D%2250%2C5%2058%2C37%2088%2C77%2064%2C58%22%20fill%3D%22%23B8CFB8%22%2F%3E%3Cpolygon%20points%3D%223%2C86%2096%2C86%2064%2C63%2043%2C66%22%20fill%3D%22%23436C57%22%2F%3E%3Cpolygon%20points%3D%223%2C86%2043%2C60%2053%2C52%2043%2C67%22%20fill%3D%22%23DDE9D7%22%2F%3E%3Cpolygon%20points%3D%2219%2C81%2046%2C68%2063%2C64%2088%2C82%22%20fill%3D%22%239FBEA4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" /><title>星海：生态战略沙盒 v2.24.1</title
+  /><meta name="theme-color" content="#F4F3E8" /><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%220%200%20512%20512%22%20role%3D%22img%22%3E%3Ctitle%3E%E6%98%9F%E6%B5%B7%E5%BA%94%E7%94%A8%E5%9B%BE%E6%A0%87%3C%2Ftitle%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22%23F4F3E8%22%2F%3E%3Cg%20transform%3D%22translate%2890%2098%29%20scale%283.32%29%22%3E%3Cpolygon%20points%3D%2250%2C5%203%2C86%2043%2C60%2050%2C25%22%20fill%3D%22%23284B3A%22%2F%3E%3Cpolygon%20points%3D%2250%2C5%2050%2C25%2043%2C60%2054%2C48%22%20fill%3D%22%23779D81%22%2F%3E%3Cpolygon%20points%3D%2250%2C5%2096%2C86%2064%2C63%2054%2C48%22%20fill%3D%22%23648875%22%2F%3E%3Cpolygon%20points%3D%2250%2C5%2058%2C37%2088%2C77%2064%2C58%22%20fill%3D%22%23B8CFB8%22%2F%3E%3Cpolygon%20points%3D%223%2C86%2096%2C86%2064%2C63%2043%2C66%22%20fill%3D%22%23436C57%22%2F%3E%3Cpolygon%20points%3D%223%2C86%2043%2C60%2053%2C52%2043%2C67%22%20fill%3D%22%23DDE9D7%22%2F%3E%3Cpolygon%20points%3D%2219%2C81%2046%2C68%2063%2C64%2088%2C82%22%20fill%3D%22%239FBEA4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" /><title>星海：生态战略沙盒 v2.24.3</title
   ><style>
     * {
       box-sizing: border-box;
@@ -5012,6 +5012,315 @@
           animation: none !important;
         }
       }
+
+      /* ═══════════════════════════════════════════════════════════════
+         v2.24.2 · 桌面版网站模式底栏防裁切 + 触屏摇杆兼容 + 横屏UI防遮挡精修
+         ═══════════════════════════════════════════════════════════════ */
+      html,
+      body {
+        height: 100%;
+        height: 100dvh;
+        min-height: 0;
+      }
+      /* 桌面版网站模式（移动端强行980px布局视口）下，用 visualViewport 底部偏移保证底栏永不掉出可见视口 */
+      .dock {
+        z-index: 28 !important;
+        bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + var(--ui-vv-bottom, 0px));
+      }
+      #decorBar:not([hidden]) {
+        bottom: calc(max(7px, env(safe-area-inset-bottom, 0px)) + var(--ui-vv-bottom, 0px));
+      }
+      #restore {
+        bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + var(--ui-vv-bottom, 0px));
+        z-index: 30;
+      }
+      /* 触屏设备开启“桌面版网站”时 pointer:coarse 可能失效，补充 any-pointer 与 JS 触控探测保证摇杆可用 */
+      @media (any-pointer: coarse) {
+        #stick {
+          display: block;
+        }
+      }
+      body.ui-touch-device #stick {
+        display: block;
+      }
+      /* 修复 #exitMode 在浅色模式下白字白底看不清，以及与左上角标题重叠的问题 */
+      #exitMode {
+        color: var(--ink) !important;
+        padding: 6px 13px;
+        font-size: 11.5px;
+        font-weight: 600;
+        left: max(10px, env(safe-area-inset-left, 0px));
+        top: calc(var(--ui-top-safe, 56px) + var(--ui-vv-top, 0px));
+        z-index: 28;
+      }
+      body.dark #exitMode {
+        color: #eef5ee !important;
+      }
+      body.aboard section.title.hud {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+      /* 恢复上下文操作卡合理宽度上限，避免在横屏拉成全屏宽条遮挡室内画面 */
+      #ctxPill {
+        max-width: min(calc(100% - 20px), 390px);
+      }
+      #collabPill {
+        top: calc(var(--ui-top-safe, 56px) + var(--ui-vv-top, 0px));
+      }
+
+      /* 横屏紧凑模式（cw > ch 且可用高度 <= 560px，含手机横屏与横屏桌面版网站模式） */
+      body.ui-landscape-compact header {
+        top: calc(max(5px, env(safe-area-inset-top, 0px)) + var(--ui-vv-top, 0px));
+        left: max(8px, env(safe-area-inset-left, 0px));
+        right: max(8px, env(safe-area-inset-right, 0px));
+        min-height: 36px;
+        padding: 3px 8px;
+        gap: 6px;
+        border-radius: 16px;
+      }
+      body.ui-landscape-compact .brand {
+        font-size: 14px;
+        gap: 6px;
+      }
+      body.ui-landscape-compact .brand svg {
+        width: 20px;
+        height: 20px;
+      }
+      body.ui-landscape-compact header nav button {
+        padding: 4px 9px;
+        font-size: 11.5px;
+        min-height: 28px;
+      }
+      body.ui-landscape-compact header .round,
+      body.ui-landscape-compact header .state-ctrl-compact {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        min-height: 28px !important;
+      }
+      body.ui-landscape-compact .title {
+        top: calc(var(--ui-top-safe, 46px) + var(--ui-vv-top, 0px));
+        left: max(10px, env(safe-area-inset-left, 0px));
+        pointer-events: none;
+      }
+      body.ui-landscape-compact .title .eyebrow {
+        display: none;
+      }
+      body.ui-landscape-compact .title h1 {
+        font-size: 15px;
+        line-height: 1.15;
+        margin: 0 0 2px;
+        letter-spacing: 1px;
+      }
+      body.ui-landscape-compact .title .status {
+        font-size: 10px;
+        gap: 5px;
+      }
+      body.ui-landscape-compact .chart {
+        top: calc(var(--ui-top-safe, 46px) + var(--ui-vv-top, 0px));
+        right: max(8px, env(safe-area-inset-right, 0px));
+        width: 104px;
+        padding: 5px 7px 4px;
+        border-radius: 12px;
+      }
+      body.ui-landscape-compact .charthead .eyebrow {
+        display: none;
+      }
+      body.ui-landscape-compact .charthead b {
+        font-size: 9.5px;
+      }
+      body.ui-landscape-compact .chart canvas,
+      body.ui-landscape-compact #mini {
+        height: 34px !important;
+        border-radius: 6px;
+      }
+      body.ui-landscape-compact .chart small {
+        font-size: 8.5px;
+      }
+      body.ui-landscape-compact .toolbox {
+        right: max(8px, env(safe-area-inset-right, 0px));
+        padding: 3px;
+        gap: 1px;
+      }
+      body.ui-landscape-compact .toolbox button {
+        width: 26px;
+        height: 26px;
+        font-size: 12px;
+      }
+      body.ui-landscape-compact .toolbox output {
+        font-size: 8.5px;
+        padding: 1px;
+      }
+      body.ui-landscape-compact .dock {
+        bottom: calc(max(6px, env(safe-area-inset-bottom, 0px)) + var(--ui-vv-bottom, 0px));
+        width: min(calc(100% - 176px), 560px);
+        max-width: calc(100% - 16px);
+        padding: 3px 5px;
+        gap: 3px;
+        border-radius: 16px;
+      }
+      body.ui-landscape-compact .dock button {
+        min-height: 36px;
+        padding: 2.5px 3px 4px !important;
+        gap: 1px;
+        border-radius: 10px;
+      }
+      body.ui-landscape-compact .dock button .ui-ico {
+        width: 14px;
+        height: 14px;
+      }
+      body.ui-landscape-compact .dock button .dock-lbl {
+        font-size: 9px;
+        line-height: 1.05;
+      }
+      body.ui-landscape-compact .dock button.state-ctrl {
+        padding: 2px 2px 4px !important;
+        gap: 0.5px;
+      }
+      body.ui-landscape-compact .dock button.state-ctrl .sc-ico-wrap {
+        width: 12.5px;
+        height: 12.5px;
+      }
+      body.ui-landscape-compact .dock button.state-ctrl .sc-ico-wrap .ui-ico {
+        width: 12px;
+        height: 12px;
+      }
+      body.ui-landscape-compact .dock button.state-ctrl .sc-title {
+        font-size: 8.5px;
+        line-height: 1.0;
+      }
+      body.ui-landscape-compact .dock button.state-ctrl .sc-sub {
+        font-size: 7px;
+        line-height: 1.0;
+      }
+      body.ui-landscape-compact #stick {
+        width: 62px;
+        height: 62px;
+        bottom: calc(max(8px, env(safe-area-inset-bottom, 0px)) + var(--ui-vv-bottom, 0px));
+        left: max(10px, env(safe-area-inset-left, 0px));
+      }
+      body.ui-landscape-compact #stick i {
+        width: 20px;
+        height: 20px;
+        left: 20px;
+        top: 20px;
+      }
+      body.ui-landscape-compact #tacWheelToggle {
+        height: 26px;
+        padding: 0 9px 0 8px;
+        font-size: 10px;
+        gap: 4px;
+        bottom: calc(var(--ui-above-dock, 48px) - 4px);
+      }
+      body.aboard #tacWheelToggle,
+      body.aboard #tacWheel {
+        display: none !important;
+      }
+      body.ui-landscape-compact #ctxPill {
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        width: auto !important;
+        max-width: min(360px, calc(100% - 176px)) !important;
+        min-width: 210px !important;
+        padding: 6px 10px !important;
+        border-radius: 13px;
+        bottom: calc(var(--ui-above-dock, 52px) + 4px) !important;
+      }
+      body.ui-landscape-compact #ctxPill .ctx-meta {
+        display: none;
+      }
+      body.ui-landscape-compact #ctxPill .ctx-head {
+        margin-bottom: 2px;
+        gap: 6px;
+      }
+      body.ui-landscape-compact #ctxPill .ctx-head b {
+        font-size: 11.5px;
+      }
+      body.ui-landscape-compact #ctxPill .ctx-meta {
+        font-size: 10px;
+        line-height: 1.25;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      body.ui-landscape-compact #ctxPill .ctx-acts {
+        gap: 4px;
+      }
+      body.ui-landscape-compact #ctxPill .ctx-acts button {
+        padding: 3px 9px;
+        font-size: 10.5px;
+        min-height: 26px;
+      }
+      body.ui-landscape-compact #collabPill {
+        padding: 4px 10px;
+        gap: 7px;
+        font-size: 11px;
+      }
+      body.ui-landscape-compact #exitMode {
+        padding: 4px 10px;
+        font-size: 10.5px;
+      }
+      /* v2.24.3 · 横屏提示/通知/教程/观察者条防遮挡精修 */
+      body.ui-landscape-compact #toast {
+        left: var(--ui-toast-left, 50%);
+        padding: 4px 11px;
+        font-size: 10.5px;
+        line-height: 1.25;
+        max-width: min(50vw, 310px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        border-radius: 999px;
+        opacity: 0;
+        box-shadow: 0 4px 14px rgba(24, 42, 34, 0.14);
+      }
+      body.ui-landscape-compact #observerBar {
+        top: calc(var(--ui-top-safe, 46px) + var(--ui-vv-top, 0px));
+        padding: 3px 9px;
+        gap: 5px;
+        font-size: 10.5px;
+      }
+      body.ui-landscape-compact #observerBar .chip-btn {
+        padding: 2px 7px;
+        font-size: 10px;
+        min-height: 22px;
+      }
+      body.ui-landscape-compact #tutorialBar {
+        max-width: min(300px, 40vw);
+        border-radius: 13px;
+      }
+      body.ui-landscape-compact #tutorialBar .tut-inner {
+        padding: 6px 9px !important;
+      }
+      body.ui-landscape-compact #tutorialBar .tut-top {
+        font-size: 10px;
+        margin-bottom: 3px;
+      }
+      body.ui-landscape-compact #tutorialBar .tut-body {
+        font-size: 11px;
+        line-height: 1.32;
+        max-height: 44px;
+        overflow-y: auto;
+      }
+      body.ui-landscape-compact #tutorialBar .tut-foot {
+        margin-top: 4px;
+      }
+      body.ui-landscape-compact #xiguangNav {
+        transform: scale(0.84);
+        transform-origin: top left;
+      }
+      body.ui-landscape-compact #commsFeed,
+      body.ui-landscape-compact #whispers {
+        display: none !important;
+      }
+      body.ui-landscape-compact #tacHudBar {
+        padding: 4px 8px;
+        font-size: 10.5px;
+        gap: 6px;
+      }
     </style>
   <body>
     <svg id="uiSprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"><symbol id="brand-mark-color" viewBox="0 0 100 96"><title>星海 · 三面棱镜</title><polygon points="50,5 3,86 43,60 50,25" fill="#284B3A"/><polygon points="50,5 50,25 43,60 54,48" fill="#779D81"/><polygon points="50,5 96,86 64,63 54,48" fill="#648875"/><polygon points="50,5 58,37 88,77 64,58" fill="#B8CFB8"/><polygon points="3,86 96,86 64,63 43,66" fill="#436C57"/><polygon points="3,86 43,60 53,52 43,67" fill="#DDE9D7"/><polygon points="19,81 46,68 63,64 88,82" fill="#9FBEA4"/></symbol><symbol id="ico-colony" viewBox="0 0 64 64"><title>殖民星</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="31" cy="35" r="17"/><path d="M16 29q15-7 32 4M23 19v-5q1-5 5-6 1 6-5 7m13 3v-7m-3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></g></symbol><symbol id="ico-orbit" viewBox="0 0 64 64"><title>轨道与航道</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="12"/><ellipse cx="32" cy="32" rx="25" ry="8" transform="rotate(-24 32 32)"/><circle cx="51" cy="19" r="3" fill="currentColor"/></g></symbol><symbol id="ico-array" viewBox="0 0 64 64"><title>棱镜巨像</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="31" rx="25" ry="8"/><ellipse cx="32" cy="31" rx="16" ry="4"/><path d="m32 8 5 10-5 7-5-7zM29 39v15h6V39M32 3v5"/></g></symbol><symbol id="ico-flagship" viewBox="0 0 64 64"><title>模块旗舰</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 37 9-11 36-4 9 5-9 10-36 5zM16 27l5 6 35-5M21 33l-6 8m12-16 5 6-5 9m12-17 5 6-5 9M8 39l-4 4"/></g></symbol><symbol id="ico-fleet" viewBox="0 0 64 64"><title>护航编队</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 24 9-7 17-3-8 8zM25 36l10-9 22-3-10 10zM9 49l6-6 15-3-7 7zM19 31l6-1M33 40l6-1"/></g></symbol><symbol id="ico-dome" viewBox="0 0 64 64"><title>穹顶聚落</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 45h51M13 44v-8a17 17 0 0 1 34 0v8M12 35h36m-21 9v-5h6v5m17-10V20h4v14M52 20v-8"/><circle cx="52" cy="10" r="2"/></g></symbol><symbol id="ico-citizen" viewBox="0 0 64 64"><title>微型居民</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 48c0-8 1-13 3-16 0-13 5-19 12-19s12 6 12 18q4 8 3 17-15 6-30 0zM23 47v4m16-4v4"/><circle cx="27" cy="30" r="1.6" fill="currentColor"/><circle cx="36" cy="30" r="1.6" fill="currentColor"/></g></symbol><symbol id="ico-sprig" viewBox="0 0 64 64"><title>分枝植被</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 56q8-20 30-45M25 38l-7-10m14 0 10-1M23 33q-10-1-10-10 10 1 10 10zm12-9q-5-4-3-12 7 3 3 12zm3 3q6-9 14-7-3 8-14 7zm4-11q-1-9 7-12 3 7-7 12z"/></g></symbol><symbol id="ico-crystal" viewBox="0 0 64 64"><title>晶体矿簇</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m25 28 8-15 9 13-4 23-8 4zM33 13l2 17-5 23m5-23 7-4M13 39l3-11 9 7 4 16-9-2zm29-3 9-8 3 7-8 14-7 3z"/></g></symbol><symbol id="ico-roots" viewBox="0 0 64 64"><title>地下能源网</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 7v19m0 0L20 38l-2 13m2-13L8 41m24-15 10 9 8 2m-8-2 2 16m-12-25-1 25"/><circle cx="32" cy="10" r="3"/><circle cx="18" cy="53" r="2"/><circle cx="45" cy="53" r="2"/></g></symbol><symbol id="ico-shaft" viewBox="0 0 64 64"><title>垂直运输井</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 24h46M23 24V13h17v11M28 25v29m9-29v29M24 54h17M28 30l9 6-9 6 9 6"/><path d="M18 18h5m17 0h5"/></g></symbol><symbol id="ico-beacon" viewBox="0 0 64 64"><title>观测塔</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 51h37m-28 0 3-15h12l4 15M29 36V19h6v17M32 19v-6"/><circle cx="32" cy="10" r="4"/><path d="M19 22q-4-8 0-14m25 14q4-8 0-14"/></g></symbol><symbol id="ico-nav" viewBox="0 0 64 64"><title>自主航行</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m11 29 43-16-16 41-8-17zM30 37l14-15"/></g></symbol><symbol id="ico-build" viewBox="0 0 64 64"><title>模块工程</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m11 21 11-7 11 7v14l-11 7-11-7zm22 8 10-6 10 6v13l-10 6-10-6M11 21l11 6 11-6m-11 6v15"/></g></symbol><symbol id="ico-trade" viewBox="0 0 64 64"><title>模块交易</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 23h39l-8-8m8 8-8 8M54 42H15l8 8m-8-8 8-8"/></g></symbol><symbol id="ico-archive" viewBox="0 0 64 64"><title>文明档案</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 16q10-3 21 4 11-7 21-4v33q-10-3-21 3-11-6-21-3zM32 20v32M16 23l10 2m11 1 10-3"/></g></symbol><symbol id="ico-prism" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 7 6 54h52ZM32 7l-6 31 32 16-26-18-26 18 20-16Z"/></g></symbol><symbol id="ico-combat" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 51 49 15M41 13h10v10M11 39l14 14M51 51 15 15M23 13H13v10M53 39 39 53"/></g></symbol><symbol id="ico-bolt" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 7 14 35h16l-4 22 24-30H34z"/></g></symbol><symbol id="ico-shield" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8 12 16v15c0 13 9 22 20 26 11-4 20-13 20-26V16Z"/><path d="M32 18v29M21 28h22"/></g></symbol><symbol id="ico-fire" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M33 9c5 9 14 15 14 27a15 15 0 1 1-30 0c0-7 4-13 8-17 1 5 4 8 6 9 0-7 0-13 2-19Z"/><path d="M32 51c-4 0-7-3-7-7 0-4 3-7 7-11 4 4 7 7 7 11 0 4-3 7-7 7Z"/></g></symbol><symbol id="ico-scales" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 11v41M19 52h26M14 20h36M14 20l-6 15h12ZM50 20l-6 15h12Z"/><path d="M8 35a6 6 0 0 0 12 0M44 35a6 6 0 0 0 12 0"/></g></symbol><symbol id="ico-gear" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="9"/><path d="M32 10v6m0 32v6M10 32h6m32 0h6M16.4 16.4l4.3 4.3m22.6 22.6 4.3 4.3M47.6 16.4l-4.3 4.3M20.7 43.3l-4.3 4.3"/><circle cx="32" cy="32" r="18" stroke-dasharray="7 5"/></g></symbol><symbol id="ico-medical" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="11" width="42" height="42" rx="10"/><path d="M32 21v22M21 32h22"/></g></symbol><symbol id="ico-eye" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 32s9-15 25-15 25 15 25 15-9 15-25 15S7 32 7 32Z"/><circle cx="32" cy="32" r="7"/><circle cx="32" cy="32" r="2.2" fill="currentColor"/></g></symbol><symbol id="ico-warn" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10 8 52h48Z"/><path d="M32 25v14"/><circle cx="32" cy="45" r="1.8" fill="currentColor"/></g></symbol><symbol id="ico-meteor" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="42" r="11"/><path d="M31 33 54 10M24 27 42 9M37 40 55 22"/></g></symbol><symbol id="ico-anchor" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="14" r="5"/><path d="M32 19v33M22 27h20M13 38a19 19 0 0 0 38 0M13 38l5 3M51 38l-5 3"/></g></symbol><symbol id="ico-logistics" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="20" width="30" height="22" rx="3"/><path d="M38 26h11l7 8v8H38Z"/><circle cx="19" cy="46" r="4.5"/><circle cx="46" cy="46" r="4.5"/></g></symbol><symbol id="ico-wrench" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M41 11a12 12 0 0 0-12 16L13 43a4.5 4.5 0 0 0 6.4 6.4L35 33.4A12 12 0 0 0 51 21l-7 7-6-6 7-7Z"/></g></symbol><symbol id="ico-compass" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="m41 23-5 13-13 5 5-13Z"/><circle cx="32" cy="32" r="2" fill="currentColor"/></g></symbol><symbol id="ico-crate" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 9 53 20v24L32 55 11 44V20Z"/><path d="M11 20 32 31l21-11M32 31v24M21 15l21 11"/></g></symbol><symbol id="ico-dice" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="11" width="42" height="42" rx="9"/><circle cx="23" cy="23" r="2.6" fill="currentColor"/><circle cx="41" cy="23" r="2.6" fill="currentColor"/><circle cx="32" cy="32" r="2.6" fill="currentColor"/><circle cx="23" cy="41" r="2.6" fill="currentColor"/><circle cx="41" cy="41" r="2.6" fill="currentColor"/></g></symbol><symbol id="ico-pin" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54s17-14 17-27a17 17 0 1 0-34 0c0 13 17 27 17 27Z"/><circle cx="32" cy="27" r="6"/></g></symbol><symbol id="ico-lock" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="29" width="36" height="24" rx="5"/><path d="M22 29v-8a10 10 0 0 1 20 0v8"/><circle cx="32" cy="41" r="2.6" fill="currentColor"/></g></symbol><symbol id="ico-unlock" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="29" width="36" height="24" rx="5"/><path d="M22 29v-8a10 10 0 0 1 19-4"/><circle cx="32" cy="41" r="2.6" fill="currentColor"/></g></symbol><symbol id="ico-mail" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="15" width="46" height="34" rx="5"/><path d="m11 18 21 17 21-17"/></g></symbol><symbol id="ico-sun" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="10"/><path d="M32 9v6m0 34v6M9 32h6m34 0h6M16 16l4 4m24 24 4 4M48 16l-4 4M20 44l-4 4"/></g></symbol><symbol id="ico-rain" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 37h29a10 10 0 0 0 2-20 14 14 0 0 0-27-3A11 11 0 0 0 18 37Z"/><path d="M22 44l-3 8m13-8-3 8m13-8-3 8"/></g></symbol><symbol id="ico-spark" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8c2 14 10 22 24 24-14 2-22 10-24 24-2-14-10-22-24-24 14-2 22-10 24-24Z"/></g></symbol><symbol id="ico-crown" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 47h44l-3-25-11 10-8-15-8 15-11-10Z"/><path d="M12 53h40"/></g></symbol><symbol id="ico-flask" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 11h16M27 11v13L14 47a5 5 0 0 0 4.4 7h27.2A5 5 0 0 0 50 47L37 24V11"/><path d="M19 39h26"/></g></symbol><symbol id="ico-missile" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M47 17c-9 0-18 5-25 12l-6 6 13 13 6-6c7-7 12-16 12-25Z"/><path d="M22 29 12 31l7 7M35 42l-2 10-7-7M15 49l-5 5"/><circle cx="37" cy="27" r="3"/></g></symbol><symbol id="ico-drone" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="34" rx="22" ry="9"/><path d="M21 29a11 11 0 0 1 22 0"/><circle cx="22" cy="35" r="2" fill="currentColor"/><circle cx="32" cy="36" r="2" fill="currentColor"/><circle cx="42" cy="35" r="2" fill="currentColor"/></g></symbol><symbol id="ico-gravity" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="6"/><path d="M32 10a22 22 0 0 1 22 22M54 32a22 22 0 0 1-22 22M10 32a22 22 0 0 1 22-22M32 18a14 14 0 0 1 14 14M18 32a14 14 0 0 1 14 14"/></g></symbol><symbol id="ico-check" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 34 26 47 51 18"/></g></symbol><symbol id="ico-cross" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16 48 48M48 16 16 48"/></g></symbol><symbol id="ico-play" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14 50 32 20 50Z"/></g></symbol><symbol id="ico-pause" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 15v34M42 15v34"/></g></symbol><symbol id="ico-stop" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="32" height="32" rx="4"/></g></symbol><symbol id="ico-down" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 12v36M17 34l15 15 15-15M14 54h36"/></g></symbol><symbol id="ico-audio" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M25 46V19l24-5v27"/><circle cx="19" cy="47" r="6"/><circle cx="43" cy="42" r="6"/></g></symbol><symbol id="ico-theme" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20"/><path d="M32 12v40a20 20 0 0 1 0-40Z" fill="currentColor" opacity="0.28"/></g></symbol><symbol id="ico-menu" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h40M12 32h40M12 45h40"/></g></symbol><symbol id="ico-coin" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="11"/><circle cx="32" cy="32" r="2.5" fill="currentColor"/></g></symbol><symbol id="ico-save" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h31l9 9v31H12Z"/><path d="M21 12v14h19V12M20 52V36h24v16"/></g></symbol><symbol id="ico-home" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 31 32 12l22 19M17 26v26h30V26M27 52V38h10v14"/></g></symbol><symbol id="ico-airlock" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="28" height="44" rx="4"/><path d="M34 32h20m-7-7 7 7-7 7"/></g></symbol><symbol id="ico-tac-salvo" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="34" r="14" stroke-dasharray="6 4"/><circle cx="24" cy="20" r="2.6" fill="currentColor"/><circle cx="12" cy="34" r="2.6" fill="currentColor"/><circle cx="24" cy="48" r="2.6" fill="currentColor"/><path d="M24 20 51 24M12 34 51 24M24 48 51 24" stroke-dasharray="3.5 3"/><path d="M44 16h12v12M44 32h12v-4M44 16v4" stroke-width="2.6"/><circle cx="51" cy="24" r="2.8" fill="currentColor"/></g></symbol><symbol id="ico-tac-superweapon" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="34" r="20" stroke-dasharray="7 4"/><circle cx="28" cy="34" r="13"/><circle cx="28" cy="34" r="5"/><path d="M28 14v7m0 26v7M8 34h7m26 0h5"/><path d="M33 32 58 21M33 36 58 25" stroke-width="2.8"/></g></symbol><symbol id="ico-tac-fleet-attack" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m11 19 9 3-7 6zM13 45l9-2-6-6zM26 32l9 1-6 6z" fill="currentColor"/><path d="M15 23 16 42M18 22 28 32M19 44 28 35"/><path d="M20 20q16 1 30 12M22 44q15-2 28-12M35 33h15" stroke-dasharray="3.5 3"/><circle cx="52" cy="32" r="5" stroke-dasharray="3 2"/><circle cx="52" cy="32" r="2" fill="currentColor"/></g></symbol><symbol id="ico-tac-fleet-nav" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 48C17 24 38 40 52 16" stroke-dasharray="5 3.5"/><path d="m45 16 7 0 0 7"/><circle cx="11" cy="48" r="3.5" fill="currentColor"/><circle cx="31" cy="33" r="2.8"/></g></symbol><symbol id="ico-tac-area-defense" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="32,8 52,19 52,45 32,56 12,45 12,19" stroke-dasharray="6 3"/><path d="M32 16 19 22v10c0 9 5.5 15 13 18 7.5-3 13-9 13-18V22Z"/><circle cx="32" cy="32" r="3.5"/></g></symbol><symbol id="ico-tac-orbital-build" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="36" r="12"/><circle cx="28" cy="36" r="20" stroke-dasharray="5 3.5"/><circle cx="47" cy="20" r="8"/><path d="M47 10v20M37 20h20"/></g></symbol><symbol id="ico-tac-surface-build" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 46a34 34 0 0 1 48 0"/><path d="M14 52a28 28 0 0 1 36 0" stroke-dasharray="4 3"/><path d="M23 36v-11h18v11M28 25v-7h8v7M32 18v-5"/></g></symbol><symbol id="ico-tac-ship-refit" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="18" width="16" height="14" rx="2"/><rect x="36" y="18" width="16" height="14" rx="2" stroke-dasharray="4 3"/><rect x="24" y="36" width="16" height="14" rx="2"/><path d="M28 25h8M20 32v11h4M44 32v11h-4"/></g></symbol><symbol id="ico-tac-boarding" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M36 12h16v40H36" stroke-dasharray="5 3"/><rect x="31" y="24" width="10" height="16" rx="2"/><path d="M10 32h18m-6-6 6 6-6 6"/></g></symbol><symbol id="ico-tac-decor" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 26h24l-4-12H24Z"/><path d="M32 26v22M22 48h20"/><path d="M14 34a18 18 0 0 0 36 0" stroke-dasharray="3.5 3.5"/></g></symbol><symbol id="ico-tac-carrier" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 46 32 14l22 32-22-9Z"/><path d="M22 46 32 30l10 16" stroke-dasharray="3.5 3"/></g></symbol><symbol id="ico-tac-shipyard" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h40v28H12z" stroke-dasharray="6 3"/><path d="m20 32 12-7 14 7-14 7z"/><path d="M12 26h8M44 26h8M12 38h8M44 38h8"/></g></symbol><symbol id="ico-tac-repair" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="21" stroke-dasharray="5 4"/><path d="M32 19v26M19 32h26" stroke-width="3"/></g></symbol><symbol id="ico-tac-energy" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="7"/><path d="M32 25V11M26 36l-13 9M38 36l13 9"/><circle cx="32" cy="10" r="3" fill="currentColor"/><circle cx="12" cy="46" r="3" fill="currentColor"/><circle cx="52" cy="46" r="3" fill="currentColor"/></g></symbol><symbol id="ico-tac-docking" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22h14v20H10M54 22H40v20h14"/><path d="M24 32h16" stroke-dasharray="3 3"/><circle cx="32" cy="32" r="3" fill="currentColor"/></g></symbol><symbol id="ico-tac-research" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="32,12 14,48 50,48"/><path d="M8 32h17M42 28l14-6M44 34l12 2M42 40l14 8"/></g></symbol></svg>
@@ -5042,7 +5351,7 @@
           <svg class="menu-emblem-brand" viewBox="0 0 100 96" role="img" aria-label="星海 · 三面棱镜"><use href="#brand-mark-color"/></svg>
           <h1>星海</h1>
           <div class="menu-tagline"><span class="tl-line"></span><i class="tl-dot"></i><span>生态战略沙盒</span><i class="tl-dot"></i><span class="tl-line"></span></div>
-          <div class="menu-sub">LC PRISM　/　STARSEA　·　v2.24.1</div>
+          <div class="menu-sub">LC PRISM　/　STARSEA　·　v2.24.3</div>
         </div>
         <button class="menu-btn featured" id="btnMenuTutorial" data-menu="tutorial">
           <span>新手教程</span>
@@ -37648,8 +37957,44 @@
 
         c.restore();
         if (!entry && planetCompCache.size >= 24) planetCompCache.delete(planetCompCache.keys().next().value);
-        planetCompCache.set(p.id, { canvas: o, sig });
+        planetCompCache.set(p.id, { canvas: o, sig, mip256: null, mip128: null });
         return o;
+      }
+      function downsampleCanvasHalf(src, targetSize) {
+        let cur = src;
+        while (cur.width > targetSize * 1.5) {
+          const nw = Math.max(targetSize, Math.round(cur.width * 0.5));
+          const tmp = document.createElement("canvas");
+          tmp.width = tmp.height = nw;
+          const tc = tmp.getContext("2d");
+          tc.imageSmoothingEnabled = true;
+          tc.imageSmoothingQuality = "high";
+          tc.drawImage(cur, 0, 0, nw, nw);
+          cur = tmp;
+        }
+        if (cur.width !== targetSize) {
+          const out = document.createElement("canvas");
+          out.width = out.height = targetSize;
+          const oc = out.getContext("2d");
+          oc.imageSmoothingEnabled = true;
+          oc.imageSmoothingQuality = "high";
+          oc.drawImage(cur, 0, 0, targetSize, targetSize);
+          return out;
+        }
+        return cur;
+      }
+      function getProceduralPlanetMip(p, screenPx) {
+        const base = getProceduralPlanetCanvas(p);
+        if (!p || p.gas || screenPx >= 260) return base;
+        const entry = planetCompCache.get(p.id);
+        if (!entry) return base;
+        if (screenPx < 135) {
+          if (!entry.mip256) entry.mip256 = downsampleCanvasHalf(base, 256);
+          if (!entry.mip128) entry.mip128 = downsampleCanvasHalf(entry.mip256, 128);
+          return entry.mip128;
+        }
+        if (!entry.mip256) entry.mip256 = downsampleCanvasHalf(base, 256);
+        return entry.mip256;
       }
 
       // 动态熔岩余烬脉冲层（仅在弹坑尚有高温余热时叠加柔和发光）
@@ -41989,6 +42334,142 @@
         }
       }
 
+      function buildInteriorDoorBetween(a, b, axisHint = null) {
+        let ax0 = a.x - a.w * 0.5, ax1 = a.x + a.w * 0.5;
+        let bx0 = b.x - b.w * 0.5, bx1 = b.x + b.w * 0.5;
+        let ay0 = a.y - a.h * 0.5, ay1 = a.y + a.h * 0.5;
+        let by0 = b.y - b.h * 0.5, by1 = b.y + b.h * 0.5;
+        let ovX0 = Math.max(ax0, bx0), ovX1 = Math.min(ax1, bx1), ovX = ovX1 - ovX0;
+        let ovY0 = Math.max(ay0, by0), ovY1 = Math.min(ay1, by1), ovY = ovY1 - ovY0;
+        let gapX = Math.max(0, Math.max(bx0 - ax1, ax0 - bx1));
+        let gapY = Math.max(0, Math.max(by0 - ay1, ay0 - by1));
+        let horiz = axisHint ? axisHint === "h" : (ovY >= ovX && gapX <= gapY + 1.5);
+        let key = a.id < b.id ? a.id + "|" + b.id : b.id + "|" + a.id;
+        if (horiz) {
+          let leftR = a.x <= b.x ? a : b, rightR = a.x <= b.x ? b : a;
+          let e1 = leftR.x + leftR.w * 0.5, e2 = rightR.x - rightR.w * 0.5;
+          let gap = Math.max(0, e2 - e1);
+          let cy = ovY > 0.6 ? (ovY0 + ovY1) * 0.5 : (a.y + b.y) * 0.5;
+          let dh = ovY > 0.6 ? +Math.min(2.8, Math.max(1.8, ovY * 0.58)).toFixed(2) : 2.6;
+          return {
+            key, a: a.id, b: b.id,
+            x: (e1 + e2) * 0.5,
+            y: cy,
+            w: Math.max(1.6, +(gap + 1.6).toFixed(2)),
+            h: dh,
+            gap: +gap.toFixed(2),
+            axis: "h",
+            locked: false,
+          };
+        }
+        let topR = a.y <= b.y ? a : b, botR = a.y <= b.y ? b : a;
+        let e1 = topR.y + topR.h * 0.5, e2 = botR.y - botR.h * 0.5;
+        let gap = Math.max(0, e2 - e1);
+        let cx = ovX > 0.6 ? (ovX0 + ovX1) * 0.5 : (a.x + b.x) * 0.5;
+        let dw = ovX > 0.6 ? +Math.min(2.8, Math.max(1.8, ovX * 0.58)).toFixed(2) : 2.6;
+        return {
+          key, a: a.id, b: b.id,
+          x: cx,
+          y: (e1 + e2) * 0.5,
+          w: dw,
+          h: Math.max(1.6, +(gap + 1.6).toFixed(2)),
+          gap: +gap.toFixed(2),
+          axis: "v",
+          locked: false,
+        };
+      }
+
+      function pruneDoorBlockingFurniture(inter) {
+        if (!inter?.furniture?.length || !inter?.doors?.length) return;
+        inter.furniture = inter.furniture.filter((it) => {
+          const def = FURNITURE_DEFS[it.defId];
+          if (!def || def.walkable) return true;
+          const rw = (it.rot || 0) % 2 === 1 ? def.h : def.w;
+          const rh = (it.rot || 0) % 2 === 1 ? def.w : def.h;
+          return !inter.doors.some(
+            (dr) => Math.abs(it.lx - dr.x) < (rw + (dr.w || 2.4)) * 0.48 + 0.18 && Math.abs(it.ly - dr.y) < (rh + (dr.h || 2.4)) * 0.48 + 0.18,
+          );
+        });
+      }
+
+      function ensureStructuredInteriorConnectivity(inter) {
+        if (!inter?.rooms || inter.rooms.length <= 1) return;
+        inter.doors ??= [];
+        const roomIds = new Set(inter.rooms.map((r) => r.id));
+        const pairKey = (id1, id2) => (id1 < id2 ? id1 + "|" + id2 : id2 + "|" + id1);
+        const existing = new Set();
+        const adj = new Map(inter.rooms.map((r) => [r.id, new Set()]));
+        for (let d of inter.doors) {
+          if (roomIds.has(d.a) && roomIds.has(d.b)) {
+            existing.add(pairKey(d.a, d.b));
+            adj.get(d.a).add(d.b);
+            adj.get(d.b).add(d.a);
+          }
+        }
+        let added = false;
+        // 1) 为所有存在真实共享墙段（垂直或水平重叠 >= 2.0 且间距 <= 2.6）的相邻房间补全通道门洞
+        for (let i = 0; i < inter.rooms.length; i++) {
+          for (let j = i + 1; j < inter.rooms.length; j++) {
+            let a = inter.rooms[i], b = inter.rooms[j];
+            let pk = pairKey(a.id, b.id);
+            if (existing.has(pk)) continue;
+            let ax0 = a.x - a.w * 0.5, ax1 = a.x + a.w * 0.5;
+            let bx0 = b.x - b.w * 0.5, bx1 = b.x + b.w * 0.5;
+            let ay0 = a.y - a.h * 0.5, ay1 = a.y + a.h * 0.5;
+            let by0 = b.y - b.h * 0.5, by1 = b.y + b.h * 0.5;
+            let ovX = Math.min(ax1, bx1) - Math.max(ax0, bx0);
+            let ovY = Math.min(ay1, by1) - Math.max(ay0, by0);
+            let gapX = Math.max(bx0 - ax1, ax0 - bx1);
+            let gapY = Math.max(by0 - ay1, ay0 - by1);
+            let touchH = gapX >= -1.0 && gapX <= 2.6 && ovY >= 2.0;
+            let touchV = gapY >= -1.0 && gapY <= 2.6 && ovX >= 2.0;
+            if (touchH || touchV) {
+              let door = buildInteriorDoorBetween(a, b, touchH && !touchV ? "h" : touchV && !touchH ? "v" : null);
+              inter.doors.push(door);
+              existing.add(pk);
+              adj.get(a.id).add(b.id);
+              adj.get(b.id).add(a.id);
+              added = true;
+            }
+          }
+        }
+        // 2) 全图连通分量兜底：若仍有孤立房间，按最近跨距补建规范走廊
+        const visited = new Set([inter.rooms[0].id]);
+        const q = [inter.rooms[0].id];
+        while (q.length) {
+          let cur = q.shift();
+          for (let nxt of adj.get(cur) || []) {
+            if (!visited.has(nxt)) { visited.add(nxt); q.push(nxt); }
+          }
+        }
+        while (visited.size < inter.rooms.length) {
+          let bestA = null, bestB = null, bestDist = Infinity;
+          for (let r1 of inter.rooms) {
+            if (!visited.has(r1.id)) continue;
+            for (let r2 of inter.rooms) {
+              if (visited.has(r2.id)) continue;
+              let dd = Math.hypot(r1.x - r2.x, r1.y - r2.y);
+              if (dd < bestDist) { bestDist = dd; bestA = r1; bestB = r2; }
+            }
+          }
+          if (!bestA || !bestB) break;
+          let door = buildInteriorDoorBetween(bestA, bestB);
+          inter.doors.push(door);
+          adj.get(bestA.id).add(bestB.id);
+          adj.get(bestB.id).add(bestA.id);
+          added = true;
+          const q2 = [bestB.id];
+          visited.add(bestB.id);
+          while (q2.length) {
+            let cur = q2.shift();
+            for (let nxt of adj.get(cur) || []) {
+              if (!visited.has(nxt)) { visited.add(nxt); q2.push(nxt); }
+            }
+          }
+        }
+        if (added) pruneDoorBlockingFurniture(inter);
+      }
+
       // 构建成比例的统一建筑/设施/空间站内部空间（按实体真实尺寸按需懒加载与缓存）
       function buildStructuredInterior(specs, fid, baseSeed) {
         let pal = getCivInteriorPalette(fid);
@@ -42025,39 +42506,12 @@
             palette: sp.palette || pal,
           });
         }
-        // 自动连接相邻房间门洞
-        for (let i = 0; i < inter.rooms.length; i++) {
-          for (let j = i + 1; j < inter.rooms.length; j++) {
-            let a = inter.rooms[i],
-              b = inter.rooms[j];
-            let dx = Math.abs(a.x - b.x),
-              dy = Math.abs(a.y - b.y);
-            let touchX = dx < (a.w + b.w) * 0.5 + 2.2 && dy < Math.min(a.h, b.h) * 0.45;
-            let touchY = dy < (a.h + b.h) * 0.5 + 2.2 && dx < Math.min(a.w, b.w) * 0.45;
-            if (touchX || touchY) {
-              let gapX = Math.max(0, dx - (a.w + b.w) * 0.5);
-              let gapY = Math.max(0, dy - (a.h + b.h) * 0.5);
-              let leftR = a.x <= b.x ? a : b, rightR = a.x <= b.x ? b : a;
-              let topR = a.y <= b.y ? a : b, botR = a.y <= b.y ? b : a;
-              let cx = touchX ? ((leftR.x + leftR.w * 0.5) + (rightR.x - rightR.w * 0.5)) * 0.5 : (a.x + b.x) * 0.5;
-              let cy = touchX ? (a.y + b.y) * 0.5 : ((topR.y + topR.h * 0.5) + (botR.y - botR.h * 0.5)) * 0.5;
-              inter.doors.push({
-                key: a.id + "|" + b.id,
-                a: a.id,
-                b: b.id,
-                x: cx,
-                y: cy,
-                w: touchX ? Math.max(1.6, +(gapX + 1.6).toFixed(2)) : +Math.min(2.8, Math.min(a.w, b.w) * 0.52).toFixed(2),
-                h: touchX ? +Math.min(2.8, Math.min(a.h, b.h) * 0.52).toFixed(2) : Math.max(1.6, +(gapY + 1.6).toFixed(2)),
-                gap: +(touchX ? gapX : gapY).toFixed(2),
-                axis: touchX ? "h" : "v",
-                locked: false,
-              });
-            }
-          }
-        }
+        // 自动连接相邻房间门洞（基于真实共享墙段重叠区间 + 全图连通性兜底）
+        ensureStructuredInteriorConnectivity(inter);
         // 布置初始家具与适量自然活动的孢子居民
         for (let r of inter.rooms) seedRoomStarterFurniture(inter, r, fid);
+        // 清理任何意外落入新门洞通道的非可踩踏家具
+        pruneDoorBlockingFurniture(inter);
         let residentCount = Math.min(6, Math.max(1, inter.rooms.length));
         let roles = ["engineer", "scientist", "medic", "gunner", "captain"];
         for (let k = 0; k < residentCount; k++) {
@@ -42114,6 +42568,7 @@
                     ];
             entity.interior = buildStructuredInterior(layout, entity.fid, entity.id);
           }
+          ensureStructuredInteriorConnectivity(entity.interior);
           return entity.interior;
         }
         if (kind === "ship") {
@@ -42261,7 +42716,10 @@
           return inter;
         }
         if (kind === "facility") {
-          if (entity.interior?.rooms?.length) return entity.interior;
+          if (entity.interior?.rooms?.length) {
+            ensureStructuredInteriorConnectivity(entity.interior);
+            return entity.interior;
+          }
           let fid = planet?.owner || player.fid;
           let t = entity.type;
           let specs;
@@ -42305,7 +42763,10 @@
           return entity.interior;
         }
         if (kind === "orbital") {
-          if (entity.interior?.rooms?.length) return entity.interior;
+          if (entity.interior?.rooms?.length) {
+            ensureStructuredInteriorConnectivity(entity.interior);
+            return entity.interior;
+          }
           let fid = entity.fid || player.fid;
           let t = entity.type;
           let specs;
@@ -49083,7 +49544,7 @@
             ],
             [
               gl.FRAGMENT_SHADER,
-              "precision mediump float;varying vec3 col;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;gl_FragColor=vec4(col,1.-smoothstep(.31,.5,r));}",
+              "precision mediump float;varying vec3 col;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;gl_FragColor=vec4(col,1.-smoothstep(.38,.5,r));}",
             ],
           ]) {
             let sh = gl.createShader(type);
@@ -49117,11 +49578,13 @@
         let gpu = gpuLayer();
         if (!gpu) return false;
         let { gl, surface } = gpu;
-        if (surface.width !== width || surface.height !== height) {
-          surface.width = width;
-          surface.height = height;
+        const pw = Math.max(1, Math.round(width * dpr)),
+          ph = Math.max(1, Math.round(height * dpr));
+        if (surface.width !== pw || surface.height !== ph) {
+          surface.width = pw;
+          surface.height = ph;
         }
-        gl.viewport(0, 0, width, height);
+        gl.viewport(0, 0, pw, ph);
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT);
         if (gpu.arr.length < W.ships.length * 6) gpu.arr = new Float32Array(W.ships.length * 8);
@@ -49142,13 +49605,13 @@
           ar[n++] = c[0];
           ar[n++] = c[1];
           ar[n++] = c[2];
-          ar[n++] = s === player ? 8 : 3.7;
+          ar[n++] = (s === player ? 8 : 3.7) * dpr;
         }
         gl.bufferData(gl.ARRAY_BUFFER, gpu.arr.subarray(0, n), gl.DYNAMIC_DRAW);
         gl.drawArrays(gl.POINTS, 0, n / 6);
         ctx.save();
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.drawImage(surface, 0, 0);
+        ctx.drawImage(surface, 0, 0, width, height);
         ctx.restore();
         return true;
       }
@@ -49679,16 +50142,26 @@
       function tint() {
         return W.ui.dark ? "#d2e1d3" : "#385447";
       }
+      let frameShakeX = 0,
+        frameShakeY = 0;
       function label(p, text, sub, dy) {
         let a = screen(p);
         ctx.save();
-        ctx.translate(Math.round(a.x), Math.round(a.y + dy));
+        // v2.24.3: 连续亚像素定位 + 与世界层同步震屏偏移，消除拖动屏幕时星球下方文字的 1px 取整晃动
+        ctx.translate(a.x + frameShakeX, a.y + dy + frameShakeY);
         ctx.textAlign = "center";
-        ctx.fillStyle = tint();
+        ctx.lineJoin = "round";
+        const haloCol = W.ui.dark ? "rgba(15,24,20,0.72)" : "rgba(244,243,232,0.78)";
         ctx.font = "500 " + (p.home ? 16 : 13) + 'px Georgia,"Noto Serif CJK SC",serif';
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = haloCol;
+        ctx.strokeText(text, 0, 0);
+        ctx.fillStyle = tint();
         ctx.fillText(text, 0, 0);
-        ctx.fillStyle = W.ui.dark ? "#afc0ac" : "#64796b";
-        ctx.font = "9px monospace";
+        ctx.font = "10px monospace";
+        ctx.lineWidth = 2.0;
+        ctx.strokeText(sub, 0, 16);
+        ctx.fillStyle = W.ui.dark ? "#afc0ac" : "#566b5e";
         ctx.fillText(sub, 0, 16);
         ctx.restore();
       }
@@ -49984,6 +50457,8 @@
         clouds();
         let shkX = camShake > 0.08 ? (Math.random() - 0.5) * camShake * 1.4 : 0,
           shkY = camShake > 0.08 ? (Math.random() - 0.5) * camShake * 1.4 : 0;
+        frameShakeX = shkX;
+        frameShakeY = shkY;
         ctx.save();
         ctx.translate(width / 2 + shkX, height * 0.52 + shkY);
         if (Math.abs(cam.rot || 0) > 1e-5) ctx.rotate(cam.rot);
@@ -50074,10 +50549,18 @@
           // 柔和呼吸重力环与领地生物荧光晕
           if (p.owner) {
             let pulse = 1 + Math.sin(W.time * 1.3 + p.seed) * 0.035;
-            let halo = ctx.createRadialGradient(0, 0, p.r * 0.7, 0, 0, p.r * (cam.z < 0.6 ? 3.1 : 2.05) * pulse);
-            halo.addColorStop(0, fcol + (cam.z < 0.6 ? "3a" : "24"));
+            let haloMul = cam.z < 0.6 ? 2.25 : 2.0;
+            let halo = ctx.createRadialGradient(0, 0, p.r * 0.78, 0, 0, p.r * haloMul * pulse);
+            halo.addColorStop(0, fcol + (cam.z < 0.6 ? "26" : "22"));
             halo.addColorStop(1, fcol + "00");
-            circle(ctx, 0, 0, p.r * (cam.z < 0.6 ? 3.1 : 2.05) * pulse, halo);
+            circle(ctx, 0, 0, p.r * haloMul * pulse, halo);
+            if (cam.z < 0.28) {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.r * 1.36, 0, TAU);
+              ctx.strokeStyle = fcol + "66";
+              ctx.lineWidth = 0.9 / Math.max(0.04, cam.z);
+              ctx.stroke();
+            }
           }
           // 殖民争夺进度圆弧 (Diegetic Claim Arc)
           if (p.claim > 0 && p.claimant) {
@@ -50216,9 +50699,14 @@
             }
           }
           let size = p.r * 3.5;
-          if(cam.z<.12&&!p.destroyed){
-            if(p.gas)circle(ctx,0,0,p.r,col);
-            else{traceDeformedPlanetPath(p);ctx.fillStyle=p.owner?fcol:col;ctx.fill()}
+          if(cam.z<.045&&!p.destroyed){
+            const lodBase = p.owner ? fcol : col;
+            const lg = ctx.createRadialGradient(-p.r * 0.3, -p.r * 0.3, p.r * 0.1, 0, 0, p.r * 1.05);
+            lg.addColorStop(0, "#f4f7efcc");
+            lg.addColorStop(0.32, lodBase);
+            lg.addColorStop(1, lodBase);
+            if(p.gas){circle(ctx,0,0,p.r,lg,lodBase,1.1/Math.max(0.02,cam.z));}
+            else{traceDeformedPlanetPath(p);ctx.fillStyle=lg;ctx.fill();ctx.strokeStyle=(W.ui.dark?"#d8e8dc88":"#36504288");ctx.lineWidth=1.1/Math.max(0.02,cam.z);ctx.stroke();}
           }
           else {
             let age = W.time - (p.grewAt ?? -100);
@@ -50233,9 +50721,10 @@
               ctx.setLineDash([]);
             } else {
               if (!p.gas) {
-                // v2.12.1 修复：固态行星仅绘 144 顶点程序化地形画布，禁止在生长过渡期间叠绘旧版圆形 planetArt() 造成双层贴图遮挡
+                // v2.24.3: 根据实际屏幕像素尺寸自动选择渐进式 Mipmap 贴图，彻底消除拉远镜头单步降采样发糊
                 let pSize = p.r * (900 / (2.2 * 112));
-                ctx.drawImage(getProceduralPlanetCanvas(p), -pSize / 2, -pSize / 2, pSize, pSize);
+                const planetImg = getProceduralPlanetMip(p, pSize * cam.z * dpr);
+                ctx.drawImage(planetImg, -pSize / 2, -pSize / 2, pSize, pSize);
                 drawUnderstory(p);
                 drawPlanetCraterRimAndMagma(p);
                 if (age >= 0 && age < 4 && p.growth > 0) {
@@ -50651,11 +51140,11 @@
             ctx.font = 'bold 10.5px "Courier New", monospace';
             if (oc.own) {
               ctx.fillStyle = fac(p.owner || player.fid)?.color || tint();
-              ctx.fillText("✦ " + oc.own, a.x + rr * 0.72, a.y - rr * 0.68);
+              ctx.fillText("✦ " + oc.own, a.x + frameShakeX + rr * 0.72, a.y + frameShakeY - rr * 0.68);
             }
             if (oc.foe) {
               ctx.fillStyle = "#c2706d";
-              ctx.fillText("⚔ " + oc.foe, a.x - rr * 0.72 - 24, a.y - rr * 0.68);
+              ctx.fillText("⚔ " + oc.foe, a.x + frameShakeX - rr * 0.72 - 24, a.y + frameShakeY - rr * 0.68);
             }
             ctx.restore();
           }
@@ -50667,7 +51156,7 @@
         if (!inInteriorView && cam.z > 0.4 && inView(player, 1)) {
           ctx.fillStyle = tint();
           ctx.font = "10px monospace";
-          ctx.fillText("▸ " + player.name, Math.round(sp.x + 19), Math.round(sp.y - 12));
+          ctx.fillText("▸ " + player.name, sp.x + frameShakeX + 19, sp.y + frameShakeY - 12);
         }
         let s = get(selected);
         let isSelectedInteriorHost = inInteriorView && s && (s.id === W.person.board?.shipId || s.id === W.person.board?.megaId || s.id === W.person.board?.facId || s.id === W.person.board?.stationId);
@@ -50884,7 +51373,11 @@
       let notices = [],
         noticeTimer = 0;
       function toast(s) {
-        if (notices.at(-1) !== s && notices.length < 4) notices.push(s);
+        const maxQ = document.body.classList.contains("ui-landscape-compact") ? 2 : 4;
+        if (notices.at(-1) !== s) {
+          if (notices.length >= maxQ) notices.shift();
+          notices.push(s);
+        }
         if (!noticeTimer) showNotice();
       }
       // v2.19.0 位置感知式实体触控按压引擎（完整生命周期：按下/持续/移动/释放/取消/长按）
@@ -51087,7 +51580,8 @@
         }
         $("toast").textContent = notices.shift();
         $("toast").style.opacity = 1;
-        noticeTimer = setTimeout(showNotice, 2300);
+        const dur = document.body.classList.contains("ui-landscape-compact") ? 1750 : 2300;
+        noticeTimer = setTimeout(showNotice, dur);
       }
       const titles = {
         aiInspect: "AI 公民与文明战略档案",
@@ -54316,7 +54810,7 @@
         }
         return files.encodePrismFile({
           schemaVersion: 3,
-          gameVersion: "2.24.1",
+          gameVersion: "2.24.3",
           universeId: W.id,
           data: W,
           camera: cam,
@@ -54400,7 +54894,7 @@
         W.diploInbox ??= [];
         W.alliances ??= [];
         W.civIntel ??= {};
-        W.livingCivMeta ??= { version: "2.24.1", sliceCursor: 0 };
+        W.livingCivMeta ??= { version: "2.24.3", sliceCursor: 0 };
         if (typeof LivingCivEngine !== "undefined" && LivingCivEngine) LivingCivEngine.ensureWorld();
         if (Array.isArray(W.orders)) W.orders = W.orders.filter((o) => o && card(o.card));
         for (let sh of W.ships) if (Array.isArray(sh.bag)) sh.bag = sh.bag.filter((c) => !!card(c));
@@ -54674,10 +55168,13 @@
       function resize() {
         width = innerWidth;
         height = innerHeight;
-        dpr = Math.min(devicePixelRatio || 1, [1,1.5,2,3][W?.ui?.artQuality??1]);
+        // v2.24.3: 提升默认画质 DPR 上限至原生 2x，避免高分屏拉远镜头整体软糊
+        dpr = Math.min(devicePixelRatio || 1, [1.25, 2, 2.5, 3][W?.ui?.artQuality ?? 1]);
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
       }
       function hit(x, y) {
         let p = pos(x, y);
@@ -55124,23 +55621,52 @@
         let rafId = 0;
         let lastKey = "";
 
+        let touchDetected = false;
+        function detectTouchDevice() {
+          if (touchDetected) return true;
+          if (
+            (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0) ||
+            "ontouchstart" in window ||
+            (window.matchMedia && window.matchMedia("(any-pointer: coarse)").matches)
+          ) {
+            touchDetected = true;
+            return true;
+          }
+          return false;
+        }
+
         function getViewportBox() {
           const vv = window.visualViewport;
-          const cw = Math.max(280, Math.round(document.documentElement.clientWidth || (vv ? vv.width : window.innerWidth)));
-          const ch = Math.max(280, Math.round(document.documentElement.clientHeight || (vv ? vv.height : window.innerHeight)));
-          return { cw, ch };
+          const layoutW = Math.max(280, Math.round(document.documentElement.clientWidth || window.innerWidth || 280));
+          const layoutH = Math.max(280, Math.round(document.documentElement.clientHeight || window.innerHeight || 280));
+          const vvW = vv && vv.width > 0 ? Math.round(vv.width) : layoutW;
+          const vvH = vv && vv.height > 0 ? Math.round(vv.height) : layoutH;
+          const vvTop = vv ? Math.max(0, Math.round(vv.offsetTop || 0)) : 0;
+          const vvBottom = vv ? Math.max(0, Math.round(layoutH - (vv.height + (vv.offsetTop || 0)))) : 0;
+          const cw = Math.max(280, Math.min(layoutW, vvW));
+          const ch = Math.max(280, Math.min(layoutH, vvH));
+          return { cw, ch, layoutW, layoutH, vvTop, vvBottom };
         }
 
         function sync(force) {
           rafId = 0;
-          const { cw, ch } = getViewportBox();
+          const { cw, ch, vvTop, vvBottom } = getViewportBox();
           const isNarrowHeader = cw <= 680;
           const isCompactDock = cw <= 620;
           const isUltraNarrow = cw <= 375;
-          const isShort = ch <= 460;
+          const isShort = ch <= 480;
+          const isLandscapeCompact = cw > ch && ch <= 560;
+          const hasTouch = detectTouchDevice();
           const tutActive = typeof appMode !== "undefined" && appMode === "tutorial" && typeof TutorialManager !== "undefined" && TutorialManager.active;
           const tutCollapsed = tutActive ? !!TutorialManager.collapsed : true;
-          const key = `${cw}x${ch}|${tutActive ? 1 : 0}|${tutCollapsed ? 1 : 0}|${document.body.classList.contains("bare") ? 1 : 0}`;
+          const aboardOn = document.body.classList.contains("aboard");
+          const collabEl = $("collabPill");
+          const collabOn = !!(collabEl && !collabEl.hidden);
+          const obsEl = $("observerBar");
+          const obsOn = !!(obsEl && !obsEl.hidden);
+          const exitEl = $("exitMode");
+          const exitOn = !!(exitEl && !exitEl.hidden);
+          const key = `${cw}x${ch}|${vvTop}:${vvBottom}|${tutActive ? 1 : 0}|${tutCollapsed ? 1 : 0}|${document.body.classList.contains("bare") ? 1 : 0}|${aboardOn ? 1 : 0}|${collabOn ? 1 : 0}|${obsOn ? 1 : 0}|${exitOn ? 1 : 0}|${hasTouch ? 1 : 0}`;
           if (!force && key === lastKey) return;
           lastKey = key;
 
@@ -55149,6 +55675,10 @@
           body.classList.toggle("ui-compact-dock", isCompactDock);
           body.classList.toggle("ui-ultra-narrow", isUltraNarrow);
           body.classList.toggle("ui-short-viewport", isShort);
+          body.classList.toggle("ui-landscape-compact", isLandscapeCompact);
+          body.classList.toggle("ui-touch-device", hasTouch);
+          document.documentElement.style.setProperty("--ui-vv-top", vvTop + "px");
+          document.documentElement.style.setProperty("--ui-vv-bottom", vvBottom + "px");
 
           const root = document.documentElement;
           const hdr = document.querySelector("header");
@@ -55164,9 +55694,9 @@
           root.style.setProperty("--ui-top-safe", topSafe + "px");
 
           const dockRect = dock ? dock.getBoundingClientRect() : { height: 58, top: ch - 68 };
-          const dockH = Math.max(46, Math.round(dockRect.height || 58));
-          const dockBottomGap = Math.max(8, Math.round(ch - (dockRect.bottom || ch - 10)));
-          const aboveDock = dockH + dockBottomGap + 10;
+          const dockH = Math.max(38, Math.round(dockRect.height || (isLandscapeCompact ? 42 : 58)));
+          const dockBottomGap = Math.max(6, vvBottom + (isLandscapeCompact ? 6 : 10));
+          const aboveDock = dockH + dockBottomGap + (isLandscapeCompact ? 6 : 10);
           root.style.setProperty("--ui-above-dock", aboveDock + "px");
           const tacToggleEl = $("tacWheelToggle");
           const tacHudEl = $("tacHudBar");
@@ -55182,7 +55712,9 @@
           // 教程面板目标宽度（统一由容器宽度计算，展开动画前即锁定，避免文字中途重排）
           const chartW = chart ? Math.max(102, Math.round(chart.offsetWidth || 120)) : 120;
           const marginX = isUltraNarrow ? 8 : 10;
-          const maxExpandedW = Math.min(392, cw - marginX * 2);
+          const maxExpandedW = isLandscapeCompact
+            ? Math.min(300, Math.max(240, Math.round(cw * 0.38)))
+            : Math.min(392, cw - marginX * 2);
           // 宽屏优先并排显示教程与星区导航；窄屏优先给教程足够阅读宽度并自动收纳星区导航
           const canSideBySide = cw - (marginX * 2 + chartW + 14) >= 310 && ch >= 520;
           const tutTargetW = canSideBySide
@@ -55209,27 +55741,46 @@
             }
           }
 
-          // Toast 安全位置：始终位于教程卡片下方，不遮挡教程文字或顶部状态栏
-          const toastTop = tutActive && !tutCollapsed
-            ? Math.min(Math.round(tutBottom + 10), Math.max(topSafe + 12, ch - aboveDock - 56))
-            : Math.round(topSafe + (tutActive ? 42 : 14));
+          // Toast 安全位置：避让协同胶囊、观察者栏、退出按钮；横屏教学展开时停靠顶右空位，绝不掉进屏幕中央
+          const collabBottom = collabOn && collabEl ? Math.round(collabEl.getBoundingClientRect().bottom || 0) : 0;
+          const obsBottom = obsOn && obsEl ? Math.round(obsEl.getBoundingClientRect().bottom || 0) : 0;
+          const exitBottom = exitOn && exitEl ? Math.round(exitEl.getBoundingClientRect().bottom || 0) : 0;
+          const topCenterBottom = Math.max(collabBottom, obsBottom, exitBottom);
+          let toastTop;
+          let toastLeft = "50%";
+          if (isLandscapeCompact && tutActive && !tutCollapsed) {
+            toastTop = Math.max(topSafe + 2, topCenterBottom > 0 ? topCenterBottom + 6 : 0);
+            const rightBound = cw - (chart && !shouldTuckChart ? chartW + 16 : 16);
+            const leftBound = Math.min(rightBound - 120, Math.round(tutRight + 54));
+            toastLeft = Math.round((leftBound + rightBound) * 0.5) + "px";
+          } else {
+            const baseToastTop = tutActive && !tutCollapsed
+              ? Math.min(Math.round(tutBottom + 10), Math.max(topSafe + 12, ch - aboveDock - 56))
+              : Math.round(topSafe + (tutActive ? 42 : (isLandscapeCompact ? 4 : 14)));
+            toastTop = Math.max(baseToastTop, topCenterBottom > 0 ? topCenterBottom + 6 : 0);
+          }
           root.style.setProperty("--ui-toast-top", toastTop + "px");
+          root.style.setProperty("--ui-toast-left", toastLeft);
 
           // CommsFeed 安全位置：位于雷达下方
           const chartRect = chart && !shouldTuckChart ? chart.getBoundingClientRect() : null;
           const commsTop = chartRect && chartRect.height > 0 ? Math.round(chartRect.bottom + 8) : topSafe + 8;
           root.style.setProperty("--ui-comms-top", commsTop + "px");
 
-          // Toolbox 垂直安全走廊：位于顶部HUD(教程/雷达)下方 与 底部HUD(摇杆/舰船卡)上方 的中点
-          const upperFloor = Math.max(topSafe + 8, tutActive && !tutCollapsed ? tutBottom + 10 : topSafe + 42);
-          const lowerCeil = Math.min(
-            ch - aboveDock - 12,
-            stickEl && stickEl.offsetHeight > 0 ? Math.round(stickEl.getBoundingClientRect().top - 10) : ch - aboveDock - 100,
-          );
-          const midY = upperFloor < lowerCeil
-            ? Math.round((upperFloor + lowerCeil) * 0.5)
-            : Math.round(ch * 0.52);
-          root.style.setProperty("--ui-toolbox-top", clamp(midY, topSafe + 68, ch - aboveDock - 64) + "px");
+          // Toolbox 垂直安全走廊：右侧停靠时严格避让星区雷达底边，左侧停靠时避让教程与摇杆
+          const tbEl = document.querySelector(".toolbox");
+          const tbHalfH = tbEl && tbEl.offsetHeight > 0 ? Math.round(tbEl.offsetHeight * 0.5) : 56;
+          const tbOnLeft = isCompactDock;
+          const upperFloor = tbOnLeft
+            ? Math.max(topSafe + 8, tutActive && !tutCollapsed ? tutBottom + 10 : topSafe + 34)
+            : Math.max(topSafe + 8, chartRect && chartRect.height > 0 ? Math.round(chartRect.bottom + 10) : topSafe + 42);
+          const lowerCeil = tbOnLeft
+            ? Math.min(ch - aboveDock - 12, stickEl && stickEl.offsetHeight > 0 ? Math.round(stickEl.getBoundingClientRect().top - 10) : ch - aboveDock - 84)
+            : ch - aboveDock - 10;
+          const minCenterY = upperFloor + tbHalfH;
+          const maxCenterY = Math.max(minCenterY, lowerCeil - tbHalfH);
+          const idealMidY = Math.round((upperFloor + lowerCeil) * 0.5);
+          root.style.setProperty("--ui-toolbox-top", clamp(idealMidY, minCenterY, maxCenterY) + "px");
 
           // 领航员曦光安全显示区域计算（绝不遮挡顶部栏、教程文字、雷达或可操作按钮）
           if (xg) {
@@ -55300,7 +55851,11 @@
         window.addEventListener("orientationchange", () => setTimeout(() => schedule(true), 60), { passive: true });
         if (window.visualViewport) {
           window.visualViewport.addEventListener("resize", () => schedule(true), { passive: true });
+          window.visualViewport.addEventListener("scroll", () => schedule(true), { passive: true });
         }
+        window.addEventListener("touchstart", () => {
+          if (!touchDetected) { touchDetected = true; schedule(true); }
+        }, { passive: true, once: true });
 
         return { sync, schedule, getViewportBox };
       })();
