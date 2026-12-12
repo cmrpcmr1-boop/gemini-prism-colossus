@@ -5407,7 +5407,21 @@
       justify-content: center;
     }
     @media (max-width: 520px) { .vital-grid { grid-template-columns: 1fr 1fr; gap: 6px; } .eco-bag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  </style>
+  
+#panel{overscroll-behavior:contain;scroll-padding:16px;overflow-wrap:anywhere}
+#panel .eyebrow{letter-spacing:.14em;font-size:11px}
+#panel .card{min-width:0;box-shadow:inset 0 1px 0 #fff3,0 4px 18px #172f2607}
+#panel .specimen{border-top:2px solid var(--grade);background-image:linear-gradient(155deg,color-mix(in srgb,var(--grade) 12%,transparent),transparent 66%)}
+.specimen canvas{display:block;width:100%;height:clamp(54px,10dvh,86px);object-fit:contain}
+.radioSeal{width:18px;height:18px;flex:none}
+#toast[data-notice=error]{border-inline-start:4px solid #bb7461}
+#toast[data-notice=success]{border-inline-start:4px solid #55997f}
+#panel :is(button,select,input):focus-visible{outline:2px solid #79ad99;outline-offset:2px}
+#panel button:disabled{cursor:default;opacity:.48;filter:saturate(.4)}
+#panel input[type=range]{accent-color:#629982;min-width:60px}
+@media(pointer:coarse){#panel button{min-height:38px;white-space:normal}#panel input[type=range]{height:32px}}
+@media(prefers-reduced-motion:reduce){#panel *,#toast,.comm-chip{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
   <body class="dark">
     <svg id="uiSprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"><symbol id="brand-mark-color" viewBox="0 0 100 96"><title>星海 · 三面棱镜</title><polygon points="50,5 3,86 43,60 50,25" fill="#284B3A"/><polygon points="50,5 50,25 43,60 54,48" fill="#779D81"/><polygon points="50,5 96,86 64,63 54,48" fill="#648875"/><polygon points="50,5 58,37 88,77 64,58" fill="#B8CFB8"/><polygon points="3,86 96,86 64,63 43,66" fill="#436C57"/><polygon points="3,86 43,60 53,52 43,67" fill="#DDE9D7"/><polygon points="19,81 46,68 63,64 88,82" fill="#9FBEA4"/></symbol><symbol id="ico-colony" viewBox="0 0 64 64"><title>殖民星</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="31" cy="35" r="17"/><path d="M16 29q15-7 32 4M23 19v-5q1-5 5-6 1 6-5 7m13 3v-7m-3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></g></symbol><symbol id="ico-orbit" viewBox="0 0 64 64"><title>轨道与航道</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="12"/><ellipse cx="32" cy="32" rx="25" ry="8" transform="rotate(-24 32 32)"/><circle cx="51" cy="19" r="3" fill="currentColor"/></g></symbol><symbol id="ico-array" viewBox="0 0 64 64"><title>棱镜巨像</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="31" rx="25" ry="8"/><ellipse cx="32" cy="31" rx="16" ry="4"/><path d="m32 8 5 10-5 7-5-7zM29 39v15h6V39M32 3v5"/></g></symbol><symbol id="ico-flagship" viewBox="0 0 64 64"><title>模块旗舰</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 37 9-11 36-4 9 5-9 10-36 5zM16 27l5 6 35-5M21 33l-6 8m12-16 5 6-5 9m12-17 5 6-5 9M8 39l-4 4"/></g></symbol><symbol id="ico-fleet" viewBox="0 0 64 64"><title>护航编队</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 24 9-7 17-3-8 8zM25 36l10-9 22-3-10 10zM9 49l6-6 15-3-7 7zM19 31l6-1M33 40l6-1"/></g></symbol><symbol id="ico-dome" viewBox="0 0 64 64"><title>穹顶聚落</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 45h51M13 44v-8a17 17 0 0 1 34 0v8M12 35h36m-21 9v-5h6v5m17-10V20h4v14M52 20v-8"/><circle cx="52" cy="10" r="2"/></g></symbol><symbol id="ico-citizen" viewBox="0 0 64 64"><title>微型居民</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 48c0-8 1-13 3-16 0-13 5-19 12-19s12 6 12 18q4 8 3 17-15 6-30 0zM23 47v4m16-4v4"/><circle cx="27" cy="30" r="1.6" fill="currentColor"/><circle cx="36" cy="30" r="1.6" fill="currentColor"/></g></symbol><symbol id="ico-sprig" viewBox="0 0 64 64"><title>分枝植被</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 56q8-20 30-45M25 38l-7-10m14 0 10-1M23 33q-10-1-10-10 10 1 10 10zm12-9q-5-4-3-12 7 3 3 12zm3 3q6-9 14-7-3 8-14 7zm4-11q-1-9 7-12 3 7-7 12z"/></g></symbol><symbol id="ico-crystal" viewBox="0 0 64 64"><title>晶体矿簇</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m25 28 8-15 9 13-4 23-8 4zM33 13l2 17-5 23m5-23 7-4M13 39l3-11 9 7 4 16-9-2zm29-3 9-8 3 7-8 14-7 3z"/></g></symbol><symbol id="ico-roots" viewBox="0 0 64 64"><title>地下能源网</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 7v19m0 0L20 38l-2 13m2-13L8 41m24-15 10 9 8 2m-8-2 2 16m-12-25-1 25"/><circle cx="32" cy="10" r="3"/><circle cx="18" cy="53" r="2"/><circle cx="45" cy="53" r="2"/></g></symbol><symbol id="ico-shaft" viewBox="0 0 64 64"><title>垂直运输井</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 24h46M23 24V13h17v11M28 25v29m9-29v29M24 54h17M28 30l9 6-9 6 9 6"/><path d="M18 18h5m17 0h5"/></g></symbol><symbol id="ico-beacon" viewBox="0 0 64 64"><title>观测塔</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 51h37m-28 0 3-15h12l4 15M29 36V19h6v17M32 19v-6"/><circle cx="32" cy="10" r="4"/><path d="M19 22q-4-8 0-14m25 14q4-8 0-14"/></g></symbol><symbol id="ico-nav" viewBox="0 0 64 64"><title>自主航行</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m11 29 43-16-16 41-8-17zM30 37l14-15"/></g></symbol><symbol id="ico-build" viewBox="0 0 64 64"><title>模块工程</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m11 21 11-7 11 7v14l-11 7-11-7zm22 8 10-6 10 6v13l-10 6-10-6M11 21l11 6 11-6m-11 6v15"/></g></symbol><symbol id="ico-trade" viewBox="0 0 64 64"><title>模块交易</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 23h39l-8-8m8 8-8 8M54 42H15l8 8m-8-8 8-8"/></g></symbol><symbol id="ico-archive" viewBox="0 0 64 64"><title>文明档案</title><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 16q10-3 21 4 11-7 21-4v33q-10-3-21 3-11-6-21-3zM32 20v32M16 23l10 2m11 1 10-3"/></g></symbol><symbol id="ico-prism" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 7 6 54h52ZM32 7l-6 31 32 16-26-18-26 18 20-16Z"/></g></symbol><symbol id="ico-combat" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 51 49 15M41 13h10v10M11 39l14 14M51 51 15 15M23 13H13v10M53 39 39 53"/></g></symbol><symbol id="ico-bolt" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 7 14 35h16l-4 22 24-30H34z"/></g></symbol><symbol id="ico-shield" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8 12 16v15c0 13 9 22 20 26 11-4 20-13 20-26V16Z"/><path d="M32 18v29M21 28h22"/></g></symbol><symbol id="ico-fire" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M33 9c5 9 14 15 14 27a15 15 0 1 1-30 0c0-7 4-13 8-17 1 5 4 8 6 9 0-7 0-13 2-19Z"/><path d="M32 51c-4 0-7-3-7-7 0-4 3-7 7-11 4 4 7 7 7 11 0 4-3 7-7 7Z"/></g></symbol><symbol id="ico-scales" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 11v41M19 52h26M14 20h36M14 20l-6 15h12ZM50 20l-6 15h12Z"/><path d="M8 35a6 6 0 0 0 12 0M44 35a6 6 0 0 0 12 0"/></g></symbol><symbol id="ico-gear" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="9"/><path d="M32 10v6m0 32v6M10 32h6m32 0h6M16.4 16.4l4.3 4.3m22.6 22.6 4.3 4.3M47.6 16.4l-4.3 4.3M20.7 43.3l-4.3 4.3"/><circle cx="32" cy="32" r="18" stroke-dasharray="7 5"/></g></symbol><symbol id="ico-medical" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="11" width="42" height="42" rx="10"/><path d="M32 21v22M21 32h22"/></g></symbol><symbol id="ico-eye" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 32s9-15 25-15 25 15 25 15-9 15-25 15S7 32 7 32Z"/><circle cx="32" cy="32" r="7"/><circle cx="32" cy="32" r="2.2" fill="currentColor"/></g></symbol><symbol id="ico-warn" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10 8 52h48Z"/><path d="M32 25v14"/><circle cx="32" cy="45" r="1.8" fill="currentColor"/></g></symbol><symbol id="ico-meteor" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="42" r="11"/><path d="M31 33 54 10M24 27 42 9M37 40 55 22"/></g></symbol><symbol id="ico-anchor" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="14" r="5"/><path d="M32 19v33M22 27h20M13 38a19 19 0 0 0 38 0M13 38l5 3M51 38l-5 3"/></g></symbol><symbol id="ico-logistics" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="20" width="30" height="22" rx="3"/><path d="M38 26h11l7 8v8H38Z"/><circle cx="19" cy="46" r="4.5"/><circle cx="46" cy="46" r="4.5"/></g></symbol><symbol id="ico-wrench" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M41 11a12 12 0 0 0-12 16L13 43a4.5 4.5 0 0 0 6.4 6.4L35 33.4A12 12 0 0 0 51 21l-7 7-6-6 7-7Z"/></g></symbol><symbol id="ico-compass" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="m41 23-5 13-13 5 5-13Z"/><circle cx="32" cy="32" r="2" fill="currentColor"/></g></symbol><symbol id="ico-crate" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 9 53 20v24L32 55 11 44V20Z"/><path d="M11 20 32 31l21-11M32 31v24M21 15l21 11"/></g></symbol><symbol id="ico-dice" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="11" width="42" height="42" rx="9"/><circle cx="23" cy="23" r="2.6" fill="currentColor"/><circle cx="41" cy="23" r="2.6" fill="currentColor"/><circle cx="32" cy="32" r="2.6" fill="currentColor"/><circle cx="23" cy="41" r="2.6" fill="currentColor"/><circle cx="41" cy="41" r="2.6" fill="currentColor"/></g></symbol><symbol id="ico-pin" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54s17-14 17-27a17 17 0 1 0-34 0c0 13 17 27 17 27Z"/><circle cx="32" cy="27" r="6"/></g></symbol><symbol id="ico-lock" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="29" width="36" height="24" rx="5"/><path d="M22 29v-8a10 10 0 0 1 20 0v8"/><circle cx="32" cy="41" r="2.6" fill="currentColor"/></g></symbol><symbol id="ico-unlock" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="29" width="36" height="24" rx="5"/><path d="M22 29v-8a10 10 0 0 1 19-4"/><circle cx="32" cy="41" r="2.6" fill="currentColor"/></g></symbol><symbol id="ico-mail" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="15" width="46" height="34" rx="5"/><path d="m11 18 21 17 21-17"/></g></symbol><symbol id="ico-sun" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="10"/><path d="M32 9v6m0 34v6M9 32h6m34 0h6M16 16l4 4m24 24 4 4M48 16l-4 4M20 44l-4 4"/></g></symbol><symbol id="ico-rain" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 37h29a10 10 0 0 0 2-20 14 14 0 0 0-27-3A11 11 0 0 0 18 37Z"/><path d="M22 44l-3 8m13-8-3 8m13-8-3 8"/></g></symbol><symbol id="ico-spark" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8c2 14 10 22 24 24-14 2-22 10-24 24-2-14-10-22-24-24 14-2 22-10 24-24Z"/></g></symbol><symbol id="ico-crown" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 47h44l-3-25-11 10-8-15-8 15-11-10Z"/><path d="M12 53h40"/></g></symbol><symbol id="ico-flask" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 11h16M27 11v13L14 47a5 5 0 0 0 4.4 7h27.2A5 5 0 0 0 50 47L37 24V11"/><path d="M19 39h26"/></g></symbol><symbol id="ico-missile" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M47 17c-9 0-18 5-25 12l-6 6 13 13 6-6c7-7 12-16 12-25Z"/><path d="M22 29 12 31l7 7M35 42l-2 10-7-7M15 49l-5 5"/><circle cx="37" cy="27" r="3"/></g></symbol><symbol id="ico-drone" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="34" rx="22" ry="9"/><path d="M21 29a11 11 0 0 1 22 0"/><circle cx="22" cy="35" r="2" fill="currentColor"/><circle cx="32" cy="36" r="2" fill="currentColor"/><circle cx="42" cy="35" r="2" fill="currentColor"/></g></symbol><symbol id="ico-gravity" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="6"/><path d="M32 10a22 22 0 0 1 22 22M54 32a22 22 0 0 1-22 22M10 32a22 22 0 0 1 22-22M32 18a14 14 0 0 1 14 14M18 32a14 14 0 0 1 14 14"/></g></symbol><symbol id="ico-check" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 34 26 47 51 18"/></g></symbol><symbol id="ico-cross" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16 48 48M48 16 16 48"/></g></symbol><symbol id="ico-play" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14 50 32 20 50Z"/></g></symbol><symbol id="ico-pause" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 15v34M42 15v34"/></g></symbol><symbol id="ico-stop" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="32" height="32" rx="4"/></g></symbol><symbol id="ico-down" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 12v36M17 34l15 15 15-15M14 54h36"/></g></symbol><symbol id="ico-audio" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M25 46V19l24-5v27"/><circle cx="19" cy="47" r="6"/><circle cx="43" cy="42" r="6"/></g></symbol><symbol id="ico-theme" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20"/><path d="M32 12v40a20 20 0 0 1 0-40Z" fill="currentColor" opacity="0.28"/></g></symbol><symbol id="ico-menu" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h40M12 32h40M12 45h40"/></g></symbol><symbol id="ico-coin" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="11"/><circle cx="32" cy="32" r="2.5" fill="currentColor"/></g></symbol><symbol id="ico-save" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h31l9 9v31H12Z"/><path d="M21 12v14h19V12M20 52V36h24v16"/></g></symbol><symbol id="ico-home" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 31 32 12l22 19M17 26v26h30V26M27 52V38h10v14"/></g></symbol><symbol id="ico-airlock" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="28" height="44" rx="4"/><path d="M34 32h20m-7-7 7 7-7 7"/></g></symbol><symbol id="ico-tac-salvo" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="34" r="14" stroke-dasharray="6 4"/><circle cx="24" cy="20" r="2.6" fill="currentColor"/><circle cx="12" cy="34" r="2.6" fill="currentColor"/><circle cx="24" cy="48" r="2.6" fill="currentColor"/><path d="M24 20 51 24M12 34 51 24M24 48 51 24" stroke-dasharray="3.5 3"/><path d="M44 16h12v12M44 32h12v-4M44 16v4" stroke-width="2.6"/><circle cx="51" cy="24" r="2.8" fill="currentColor"/></g></symbol><symbol id="ico-tac-superweapon" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="34" r="20" stroke-dasharray="7 4"/><circle cx="28" cy="34" r="13"/><circle cx="28" cy="34" r="5"/><path d="M28 14v7m0 26v7M8 34h7m26 0h5"/><path d="M33 32 58 21M33 36 58 25" stroke-width="2.8"/></g></symbol><symbol id="ico-tac-fleet-attack" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m11 19 9 3-7 6zM13 45l9-2-6-6zM26 32l9 1-6 6z" fill="currentColor"/><path d="M15 23 16 42M18 22 28 32M19 44 28 35"/><path d="M20 20q16 1 30 12M22 44q15-2 28-12M35 33h15" stroke-dasharray="3.5 3"/><circle cx="52" cy="32" r="5" stroke-dasharray="3 2"/><circle cx="52" cy="32" r="2" fill="currentColor"/></g></symbol><symbol id="ico-tac-fleet-nav" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 48C17 24 38 40 52 16" stroke-dasharray="5 3.5"/><path d="m45 16 7 0 0 7"/><circle cx="11" cy="48" r="3.5" fill="currentColor"/><circle cx="31" cy="33" r="2.8"/></g></symbol><symbol id="ico-tac-area-defense" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="32,8 52,19 52,45 32,56 12,45 12,19" stroke-dasharray="6 3"/><path d="M32 16 19 22v10c0 9 5.5 15 13 18 7.5-3 13-9 13-18V22Z"/><circle cx="32" cy="32" r="3.5"/></g></symbol><symbol id="ico-tac-orbital-build" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="36" r="12"/><circle cx="28" cy="36" r="20" stroke-dasharray="5 3.5"/><circle cx="47" cy="20" r="8"/><path d="M47 10v20M37 20h20"/></g></symbol><symbol id="ico-tac-surface-build" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 46a34 34 0 0 1 48 0"/><path d="M14 52a28 28 0 0 1 36 0" stroke-dasharray="4 3"/><path d="M23 36v-11h18v11M28 25v-7h8v7M32 18v-5"/></g></symbol><symbol id="ico-tac-ship-refit" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="18" width="16" height="14" rx="2"/><rect x="36" y="18" width="16" height="14" rx="2" stroke-dasharray="4 3"/><rect x="24" y="36" width="16" height="14" rx="2"/><path d="M28 25h8M20 32v11h4M44 32v11h-4"/></g></symbol><symbol id="ico-tac-boarding" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M36 12h16v40H36" stroke-dasharray="5 3"/><rect x="31" y="24" width="10" height="16" rx="2"/><path d="M10 32h18m-6-6 6 6-6 6"/></g></symbol><symbol id="ico-tac-decor" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 26h24l-4-12H24Z"/><path d="M32 26v22M22 48h20"/><path d="M14 34a18 18 0 0 0 36 0" stroke-dasharray="3.5 3.5"/></g></symbol><symbol id="ico-tac-carrier" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 46 32 14l22 32-22-9Z"/><path d="M22 46 32 30l10 16" stroke-dasharray="3.5 3"/></g></symbol><symbol id="ico-tac-shipyard" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h40v28H12z" stroke-dasharray="6 3"/><path d="m20 32 12-7 14 7-14 7z"/><path d="M12 26h8M44 26h8M12 38h8M44 38h8"/></g></symbol><symbol id="ico-tac-repair" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="21" stroke-dasharray="5 4"/><path d="M32 19v26M19 32h26" stroke-width="3"/></g></symbol><symbol id="ico-tac-energy" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="7"/><path d="M32 25V11M26 36l-13 9M38 36l13 9"/><circle cx="32" cy="10" r="3" fill="currentColor"/><circle cx="12" cy="46" r="3" fill="currentColor"/><circle cx="52" cy="46" r="3" fill="currentColor"/></g></symbol><symbol id="ico-tac-docking" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22h14v20H10M54 22H40v20h14"/><path d="M24 32h16" stroke-dasharray="3 3"/><circle cx="32" cy="32" r="3" fill="currentColor"/></g></symbol><symbol id="ico-tac-research" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="32,12 14,48 50,48"/><path d="M8 32h17M42 28l14-6M44 34l12 2M42 40l14 8"/></g></symbol></svg>
     <canvas id="map" aria-label="二维星海"></canvas>
@@ -5437,7 +5451,7 @@
           <svg class="menu-emblem-brand" viewBox="0 0 100 96" role="img" aria-label="星海 · 三面棱镜"><use href="#brand-mark-color"/></svg>
           <h1>星海</h1>
           <div class="menu-tagline"><span class="tl-line"></span><i class="tl-dot"></i><span>生态战略沙盒</span><i class="tl-dot"></i><span class="tl-line"></span></div>
-          <div class="menu-sub">LC PRISM　/　STARSEA　·　v2.36.0</div>
+          <div class="menu-sub">LC PRISM　/　STARSEA　·　v3.0.0</div>
         </div>
         <button class="menu-btn featured" id="btnMenuTutorial" data-menu="tutorial">
           <span>新手教程</span>
@@ -5576,6 +5590,10 @@
 
       // ─── v1.0.6 · 卡牌、编年史模板、军衔、存储适配器及通讯语料 ───
       const RARITIES = {
+        uncommon: {
+          id:"uncommon", name:"精良", color:"#63af89", glow:"rgba(99,175,137,.45)",
+          weight:46, mult:1, tier:1,
+        },
         common: {
           id: "common",
           name: "普通",
@@ -5632,7 +5650,7 @@
         },
       };
 
-      const RARITY_ORDER = ["common", "rare", "epic", "legendary", "mythic", "singularity"];
+      const RARITY_ORDER = ["common", "uncommon", "rare", "epic", "legendary", "mythic", "singularity"];
 
       const BRANCH_META = {
         beam: { id: "beam", name: "光束光学", icon: "✦", ico: "spark", color: "#38bdf8" },
@@ -36096,8 +36114,9 @@
         if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
         return audioCtx;
       }
+      let voiceCount = 0;
       function chime(freq = 392, dur = 1.6, vol = 0.035, type = "sine") {
-        if (!audioOn || !ensureAudio()) return;
+        if (!audioOn || voiceCount>=16 || vol<=0 || !ensureAudio()) return;
         try {
           let now = audioCtx.currentTime,
             osc = audioCtx.createOscillator(),
@@ -36111,6 +36130,8 @@
           gain.connect(audioCtx.destination);
           osc.start(now);
           osc.stop(now + dur + 0.05);
+          voiceCount++;
+          osc.onended=()=>{voiceCount--;osc.disconnect();gain.disconnect()};
         } catch {}
       }
       function getAudioVol(ch = "ui") {
@@ -36317,7 +36338,7 @@
           return clamp(W?.ui?.artQuality ?? 2, 0, 3);
         },
         getMaxLights() {
-          return this.maxByQuality[this.getQuality()] || 16;
+          return Math.round(this.maxByQuality[this.getQuality()]*[.65,1,1.2][W?.ui?.motionLevel??1]);
         },
         hexToRgb(col) {
           if (!col || typeof col !== "string") return [245, 236, 210];
@@ -36484,7 +36505,7 @@
               return m;
             }
             const CELESTIAL_ART = {
-              version: "2.36.0",
+              version: "3.0.0",
               getLOD(radiusWorld) {
                 const px = (radiusWorld || 12) * (typeof cam !== "undefined" && cam ? cam.z : 1);
                 const q = typeof LIGHT_SYS !== "undefined" ? LIGHT_SYS.getQuality() : 2;
@@ -36586,7 +36607,7 @@
                 c.lineCap = "round";
                 c.stroke();
                 if (active && lod >= 2) {
-                  const t = (((W.time * (speed || 0.42) + phase) % 1) + 1) % 1;
+                  const t = ((((W?.time ?? performance.now()/1000) * (speed || 0.42) + phase) % 1) + 1) % 1;
                   const u = 1 - t;
                   const px = u * u * x0 + 2 * u * t * cx + t * t * x1;
                   const py = u * u * y0 + 2 * u * t * cy + t * t * y1;
@@ -36597,11 +36618,12 @@
                 c.restore();
               },
               // 柔美丝带状生物离子尾迹（含转向惯性弯曲与微光孢子流）
-              drawBioThruster(c, x, y, len, hw, col, thrust, seed, lod, turnBend = 0) {
+              drawBioThruster(c, x, y, len, hw, col, thrust, seed, lod, turnBend = 0, gene = null, clock = W?.time ?? performance.now()/1000) {
                 if (len < 1.2) return;
                 const bend = clamp(turnBend || 0, -1.6, 1.6) * len * 0.26;
-                const wave1 = Math.sin(W.time * 9.5 + seed) * (0.42 + thrust * 0.52) + bend * 0.35;
-                const wave2 = Math.cos(W.time * 7.2 + seed * 1.4) * (0.32 + thrust * 0.42) + bend * 0.85;
+                clock *= gene?.pace ?? 1;
+                const wave1 = Math.sin(clock * 9.5 + seed) * (0.42 + thrust * 0.52) + bend * 0.35;
+                const wave2 = Math.cos(clock * 7.2 + seed * 1.4) * (0.32 + thrust * 0.42) + bend * 0.85;
                 const pg = c.createLinearGradient(x, y, x - len, y + bend * 0.9);
                 pg.addColorStop(0, "rgba(255,254,244,0.92)");
                 pg.addColorStop(0.24, col + "99");
@@ -36614,10 +36636,25 @@
                 c.bezierCurveTo(x - len * 0.72, y + wave2, x - len * 0.35, y + hw * 0.78 + wave1, x, y + hw);
                 c.closePath();
                 c.fill();
+                if(gene && lod>=2 && len>6) {
+                  c.save();
+                  c.clip();
+                  c.strokeStyle=gene.energy+"bc";
+                  c.lineWidth=Math.min(.26,hw*.26);
+                  c.beginPath();
+                  const ribbons=[2,3,1,2,1,3][gene.family];
+                  for(let k=0;k<ribbons;k++){
+                    const offset = (k-(ribbons-1)*.5)*hw*.72;
+                    const curl = Math.sin(clock*6+seed+k*2.1)*hw*.42;
+                    c.moveTo(x,y+offset);
+                    c.bezierCurveTo(x-len*.24,y+offset+wave1+curl,x-len*.52,y+wave2-curl,x-len,y+bend);
+                  }
+                  c.stroke();c.restore();
+                }
                 if (lod >= 2 && len > 7) {
                   // 尾迹内部沿惯性弧线漂浮的微光孢子光尘
                   for (let k = 0; k < 2; k++) {
-                    const pt = (((W.time * (0.85 + thrust * 0.65) + Math.abs(seed || 0) * 0.37 + k * 0.5) % 1) + 1) % 1;
+                    const pt = (((clock * (0.85 + thrust * 0.65) + Math.abs(seed || 0) * 0.37 + k * 0.5) % 1) + 1) % 1;
                     const px = x - pt * len * 0.92;
                     const py = y + bend * pt * pt + Math.sin(pt * 5 + seed + k) * hw * 0.62;
                     circle(c, px, py, (.12+(1-pt)*.28)*clamp(len/12,0,1), "rgba(255,254,242," + ((1 - pt) * 0.72).toFixed(2) + ")");
@@ -36658,23 +36695,25 @@
               // ═══ 生物工程功能器官/模块绘制（花瓣光学萼 / 曲线甲壳轨炮 / 种荚导弹 / 孢子环场） ═══
               drawModule(c, m, s, fcol, dark, lod, scale = 1) {
                 const pal = this.palette(fcol, dark, false);
+                const clock = s.previewTime ?? W?.time ?? 0;
+                const gene = artGene(s.previewCiv || s.fid);
                 const def = typeof card === "function" ? card(m.card) : null;
                 const branch = def?.branch || (m.role === "weapon" ? "beam" : m.role || "passive");
                 const et = def?.effectType || "";
                 const cid = def?.id || m.card || "";
                 const hp = m.hp ?? 100;
-                const damaged = hp <= 0;
-                const recovery = clamp(((m.readyAt || 0) - W.time) / 1.8, 0, 1);
+                const damaged = hp <= 0 || m.functional===false;
+                const recovery = clamp(((m.readyAt || 0) - clock) / 1.8, 0, 1);
                 const active = !damaged && (s.energy ?? 50) > 4;
 
                 // 模块新安装时的自然生长融合过渡 + v2.36.0 武器启动/充能/发射/冷却余韵
-                if (m._bornAt == null) m._bornAt = W.time - 2;
-                const bornAge = W.time - m._bornAt;
+                if (m._bornAt == null) m._bornAt = clock - 2;
+                const bornAge = clock - m._bornAt;
                 const grow = clamp(bornAge / 1.15, 0.14, 1);
-                const fireAge = W.time - (m._fireAt ?? -9);
+                const fireAge = clock - (m._fireAt ?? -9);
                 const fireFlare = clamp(1 - fireAge / 0.36, 0, 1);
                 const coolGlow = clamp(1 - Math.max(0, fireAge - 0.18) / 1.1, 0, 1) * (fireAge > 0.12 ? 1 : 0);
-                const breath = 0.5 + 0.5 * Math.sin(W.time * 2.6 + (m.x || 0) * 5 + (m.y || 0) * 7);
+                const breath = 0.5 + 0.5 * Math.sin(clock * gene.pace * 2.6 + (m.x || 0) * 5 + (m.y || 0) * 7);
 
                 c.save();
                 c.scale(scale * grow * (1 + fireFlare * 0.12), scale * grow * (1 + fireFlare * 0.08));
@@ -36697,13 +36736,32 @@
                   c.strokeStyle = "rgba(136,120,110,0.55)";
                   c.lineWidth = 0.45;
                   c.stroke();
-                  if (lod >= 2 && Math.sin(W.time * 14 + (m.x || 0) * 11) > 0.72) {
+                  if (lod >= 2 && Math.sin(clock * 14 + (m.x || 0) * 11) > 0.72) {
                     line(c, -0.6, -0.5, 1.8, 1.4, "#f4cfa0", 0.65);
                   }
                   c.restore();
                   return;
                 }
 
+                if(lod>=2){
+                  const lobes=gene.family===1?2:gene.family===2?3:gene.count;
+                  const drive=active ? .23*breath+.4*fireFlare : 0;
+                  c.save();
+                  c.translate(-.45,0);
+                  for(let k=0;k<lobes;k++){
+                    c.rotate(TAU/lobes);
+                    c.beginPath();
+                    c.moveTo(-.65,.74);c.lineTo(-.46,1.92);
+                    const reach = 2.4+drive;
+                    if(gene.family===3)c.lineTo(0,reach+.36);
+                    else c.quadraticCurveTo(0,reach+.35,.46,1.92);
+                    c.lineTo(.65,.74);c.closePath();
+                    c.fillStyle=pal.stone;c.fill();
+                    c.strokeStyle=pal.edge;c.lineWidth=.14;c.stroke();
+                    if(active)line(c,0,1.28,0,1.84+drive*.36,gene.energy,.22);
+                  }
+                  c.restore();
+                }
                 // 柔和基部融合阴影与组织基托
                 circle(c, 0, 0, 1.95, pal.col + "26", pal.vein + "66", 0.32);
 
@@ -36806,7 +36864,7 @@
                     c.stroke();
                   }
                   c.save();
-                  c.rotate(W.time * (active ? 1.4 : 0.2));
+                  c.rotate(clock * (active ? 1.4 : 0.2));
                   c.beginPath();
                   c.ellipse(0.3, 0, 2.1, 1.25, 0, 0, TAU);
                   c.strokeStyle = nodeCol;
@@ -36827,8 +36885,8 @@
                   circle(c, 0, 0, 1.0, "#f4fde8cc");
                   if (active) {
                     for (let i = 0; i < 3; i++) {
-                      const da = W.time * (1.1 + i * 0.14) + (i * TAU) / 3;
-                      const dr = 5.4 + Math.sin(W.time * 2.2 + i) * 1.3;
+                      const da = clock * (1.1 + i * 0.14) + (i * TAU) / 3;
+                      const dr = 5.4 + Math.sin(clock * 2.2 + i) * 1.3;
                       const dx = Math.cos(da) * dr, dy = Math.sin(da) * dr;
                       c.save();
                       c.translate(dx, dy);
@@ -36861,7 +36919,7 @@
                   } else if (isShield) {
                     circle(c, 0, 0, 2.2, pal.glass, pal.col + "99", 0.45);
                     c.beginPath();
-                    c.arc(0, 0, 3.05, -0.95 + W.time * 0.9, 0.95 + W.time * 0.9);
+                    c.arc(0, 0, 3.05, -0.95 + clock * 0.9, 0.95 + clock * 0.9);
                     c.strokeStyle = "rgba(148,216,230,0.72)";
                     c.lineWidth = 0.58;
                     c.stroke();
@@ -36889,33 +36947,120 @@
               },
 
               // ═══ STARSEA — BIOMORPHIC ENGINEERING 舰船主体渲染（种子/孢子/花瓣/菌丝脉络） ═══
+              // Paired, non-load-bearing growth membranes. Local units match the hull's axes.
+              drawCivicMantle(c,g,L,B,pal,lod,powered,time,heading,flex=0) {
+                const phase = g.seed*TAU + time*g.pace;
+                const openness = powered ? .055*Math.sin(phase*1.8) : -.09;
+                const count = lod<1 ? 1 : Math.min(3,Math.floor(g.count/2));
+                const key = LIGHT_SYS.keyDir.angle-heading;
+                c.save();
+                c.lineJoin="round";
+                for(const side of [-1,1]){
+                  c.save();
+                  const span=B*(.94+g.curve*.11+openness)+flex*.18;
+                  c.scale(L,side*span);
+                  const paint=lod>=1 ? c.createLinearGradient(0,.35,Math.cos(key)*.6,1.54) : null;
+                  if(paint){
+                    paint.addColorStop(0,pal.tissueDeep);
+                    paint.addColorStop(.45,g.accent+"bb");
+                    paint.addColorStop(.76,pal.glass);
+                    paint.addColorStop(1,pal.tissueLight);
+                  }
+                  c.fillStyle=paint || pal.col;
+                  c.strokeStyle=pal.edge;
+                  c.lineWidth=.026;
+                  const plates = g.family===1 ? 2 : g.family===4 ? 1 : count;
+                  for(let n=0;n<plates;n++){
+                    c.save();
+                    const drift = powered ? Math.sin(phase*2-n*.64+side*.4)*.034 : 0;
+                    c.beginPath();
+                    if(g.family===0){
+                      // Petals open from a common calyx and meet in a pointed keel.
+                      c.translate(n*.21,-n*.07);
+                      c.moveTo(.35,.29);
+                      c.bezierCurveTo(.06,.49,-.22,1.47+drift,-.84,1.57+drift);
+                      c.bezierCurveTo(-.53,1.15,-.74,.32,.35,.29);
+                    }else if(g.family===1){
+                      // Two opposed, hollow trusses with a shared optical junction.
+                      c.translate(n*.51-.28,0);
+                      c.moveTo(-.31,.4);
+                      c.bezierCurveTo(-.32,1.72,.33,1.76,.36,.37);
+                      c.lineTo(.25,.29);
+                      c.bezierCurveTo(.18,1.4,-.09,1.49,-.2,.32);
+                    }else if(g.family===2){
+                      // Nested growth shells, deliberately blunt at the bow.
+                      c.translate(-.21*n,-.055*n);
+                      c.moveTo(.87,.06);
+                      c.bezierCurveTo(.94,.98,.28,1.42+drift,-.34,1.04);
+                      c.quadraticCurveTo(-.45,.58,-.31,.31);
+                      c.quadraticCurveTo(.24,.59,.87,.06);
+                    }else if(g.family===3){
+                      c.translate(-.27*n,-.12*n);
+                      c.moveTo(.04,.36);c.lineTo(.22,1.06);
+                      c.lineTo(.92+drift,1.39);c.lineTo(.52,.56);c.lineTo(.33,.34);
+                    }else if(g.family===4){
+                      c.moveTo(-.48,.26);
+                      c.bezierCurveTo(-.82,1.91,.95,1.83,.63,.64);
+                      c.bezierCurveTo(.88,2.37,-1.10,1.86,-.76,.19);
+                    }else{
+                      c.translate(n*.32-.25,0);
+                      c.moveTo(-.2,.33);c.quadraticCurveTo(.06,.87,-.16,1.21+drift);
+                      c.quadraticCurveTo(-.27,1.71,-.02,1.37);
+                      c.quadraticCurveTo(.09,1.03,.17,1.21);
+                      c.bezierCurveTo(.42,1.44,.22,.92,.08,.81);
+                      c.lineTo(-.03,.38);
+                    }
+                    c.closePath();c.fill();c.stroke();
+                    if(lod>=2){
+                      c.clip();
+                      c.translate(.02*Math.cos(key),side*.06*Math.sin(key));
+                      c.strokeStyle=pal.rim;c.lineWidth=.045;c.stroke();
+                      c.beginPath();
+                      c.moveTo(-.54,1.52);c.quadraticCurveTo(.12,1.02,.48,.31);
+                      c.moveTo(-.06,1.02);c.quadraticCurveTo(.25,1.12,.92,1.39);
+                      c.strokeStyle=powered?pal.vein:pal.edge;
+                      c.lineWidth=.022;c.stroke();
+                    }
+                    c.restore();
+                  }
+                  if(g.family===1 && lod>=1){
+                    c.beginPath();c.ellipse(0,1.04,.086,.16,0,0,TAU);
+                    c.fillStyle=powered?g.energy:pal.tissueDeep;c.fill();c.stroke();
+                  }
+                  c.restore();
+                }
+                c.restore();
+              },
               drawVessel(c, s, size = 1, detail = true) {
-                const f = fac(s.fid);
+                const f = s.previewCiv || fac(s.fid);
+                const gene = artGene(f || s.fid);
+                const clock = s.previewTime ?? W?.time ?? 0;
                 const col = f?.color || hues[0];
                 const cul = f?.culture;
-                const dark = W.ui.dark;
-                const hitFlash = W.time - (s.hitAt || -9) < 0.11;
+                const dark = s.previewDark ?? W?.ui?.dark ?? false;
+                const hitFlash = clock - (s.hitAt || -9) < 0.11;
                 const pal = this.palette(col, dark, hitFlash);
                 const role = this.resolveShipRole(s);
                 const spd = Math.hypot(s.vx || 0, s.vy || 0);
-                const thrust = clamp(spd / 90, 0.06, 1.5);
+                const forwardSpeed=(s.vx||0)*Math.cos(s.a||0)+(s.vy||0)*Math.sin(s.a||0);
+                const thrust = clamp(forwardSpeed / 90, 0.025, 1.5);
                 const seed = (s.phaseIndex || s.seed || 1) * 1.73;
                 const hpRatio = clamp((s.hp || 0) / Math.max(1, s.maxHp || 1), 0, 1);
                 const powered = (s.energy ?? 50) > 3 && hpRatio > 0.05;
                 const modsCount = (s.mods || []).length;
-                const lod = detail ? Math.max(1, this.getLOD(12 * size)) : 0;
+                const lod = s.previewCiv ? 3 : detail ? Math.max(1, this.getLOD(12 * size)) : 0;
 
                 // 按舰船体量差异化呼吸节奏（绝不齐步机械闪烁）
                 const breathFreq = (s.type || 0) === 0 ? 3.2 : (s.type || 0) === 1 ? 2.4 : (s.type || 0) === 2 ? 1.8 : 1.35;
-                const breath = 0.5 + 0.5 * Math.sin(W.time * breathFreq + seed);
+                const breath = 0.5 + 0.5 * Math.sin(clock * gene.pace * breathFreq + seed);
                 // 视觉角速度、加减速制动与后坐惯性（纯渲染阻尼，不改写物理姿态）
-                const motion=sampleVesselMotion(s,spd);
+                const motion=s.previewCiv ? {turn:0,brake:0} : sampleVesselMotion(s,spd);
                 s._visTurn=motion.turn;
                 const turnBend = -s._visTurn;
                 if (s._visRecoil > 0.01) s._visRecoil *= 0.84;
                 else s._visRecoil = 0;
                 // 柔和惯性翼瓣舒展（随航速、转向惯性与呼吸微幅律动）
-                const flex = (0.28 + thrust * 0.45) * Math.sin(W.time * (breathFreq * 1.4) + seed) + Math.abs(s._visTurn) * 0.42;
+                const flex = (0.28 + thrust * 0.45) * Math.sin(clock * (breathFreq * 1.4) + seed) + Math.abs(s._visTurn) * 0.42;
 
                 const gStr = (s.geneStr || 1) - 0.8;
                 const gSpd = (s.geneSpd || 1) - 0.8;
@@ -36934,22 +37079,25 @@
 
                 c.save();
                 c.rotate(s.a || 0);
-                if (s._visRecoil > 0.02) c.translate(-s._visRecoil * 1.35, 0);
+                
                 // 转向微倾角压扁（二维侧倾惯性错觉）
                 const bankScaleY = 1 - Math.min(0.11, Math.abs(s._visTurn || 0) * 0.055);
                 c.scale(size, size * bankScaleY);
 
                 // ── 1. 丝带状生物离子尾迹（含惯性弯弧与推力分层） ──
+                const brakePort = role==='interceptor' && (gene.family===5 || gene.family===3) ? .30 : .51;
                 const pLen = powered ? (1.1+thrust*17.5)*(1-.87*motion.brake)*clamp(spd/5,0,1) : 0;
-                if (role === "interceptor") {
-                  this.drawBioThruster(c, -L * 0.42, -W0 * 0.24, pLen * 1.15, 0.95 + thrust * 0.65, col, thrust, seed, lod, turnBend);
-                  this.drawBioThruster(c, -L * 0.42, W0 * 0.24, pLen * 1.15, 0.95 + thrust * 0.65, col, thrust, seed + 2.1, lod, turnBend);
+                if (role === "interceptor" && gene.family===2) {
+                  this.drawBioThruster(c,-L*.48,0,pLen*.88,1.36+thrust*.9,col,thrust,seed,lod,turnBend,gene,clock);
+                } else if (role === "interceptor") {
+                  this.drawBioThruster(c, -L * 0.42, -W0 * 0.24, pLen * 1.15, 0.95 + thrust * 0.65, col, thrust, seed, lod, turnBend, gene, clock);
+                  this.drawBioThruster(c, -L * 0.42, W0 * 0.24, pLen * 1.15, 0.95 + thrust * 0.65, col, thrust, seed + 2.1, lod, turnBend, gene, clock);
                 } else if (role === "battleship" || role === "carrier" || role === "command") {
-                  this.drawBioThruster(c, -L * 0.54, -W0 * 0.42, pLen * 0.95, 1.25 + thrust * 0.75, col, thrust, seed, lod, turnBend);
-                  this.drawBioThruster(c, -L * 0.58, 0, pLen * 1.28, 1.65 + thrust * 0.95, col, thrust, seed + 1.3, lod, turnBend);
-                  this.drawBioThruster(c, -L * 0.54, W0 * 0.42, pLen * 0.95, 1.25 + thrust * 0.75, col, thrust, seed + 2.6, lod, turnBend);
+                  this.drawBioThruster(c, -L * 0.54, -W0 * 0.42, pLen * 0.95, 1.25 + thrust * 0.75, col, thrust, seed, lod, turnBend, gene, clock);
+                  this.drawBioThruster(c, -L * 0.58, 0, pLen * 1.28, 1.65 + thrust * 0.95, col, thrust, seed + 1.3, lod, turnBend, gene, clock);
+                  this.drawBioThruster(c, -L * 0.54, W0 * 0.42, pLen * 0.95, 1.25 + thrust * 0.75, col, thrust, seed + 2.6, lod, turnBend, gene, clock);
                 } else {
-                  this.drawBioThruster(c, -L * 0.48, 0, pLen * 1.08, 1.35 + thrust * 0.85, col, thrust, seed, lod, turnBend);
+                  this.drawBioThruster(c, -L * 0.48, 0, pLen * 1.08, 1.35 + thrust * 0.85, col, thrust, seed, lod, turnBend, gene, clock);
                 }
 
                 // v2.36.0 制动反向推进瓣、姿态转向微喷、高速空间流线与静止生命微光
@@ -36957,7 +37105,7 @@
                   const brakeMag=motion.brake;
                   if(brakeMag>.015){
                     for(const side of [-1,1]){
-                      c.save();c.translate(L*.49,side*W0*.51);c.rotate(side*.72);
+                      c.save();c.translate(L*.49,side*W0*brakePort);c.rotate(side*.72);
                       c.globalAlpha=brakeMag*.74;
                       c.rotate(Math.PI);
                       this.drawBioThruster(c,0,0,L*.37*Math.sqrt(brakeMag),W0*.105,col,brakeMag,seed,0);
@@ -36975,7 +37123,7 @@
                   }
                   if (spd > 56 && lod >= 2) {
                     const slipA = clamp((spd - 56) / 70, 0, 0.52);
-                    const phaseS = (W.time * 2.4 + seed) % 1;
+                    const phaseS = (clock * 2.4 + seed) % 1;
                     for (const sy of [-1, 1]) {
                       const sx0 = L * 0.5 - phaseS * L * 1.4;
                       line(c, sx0, sy * (W0 * 1.25), sx0 - 5.5 - thrust * 3, sy * (W0 * 1.25), "rgba(226,246,238," + (slipA * (1 - phaseS)).toFixed(2) + ")", 0.45);
@@ -36984,24 +37132,27 @@
                     circle(c, 0, 0, (L * 0.34) * (0.88 + breath * 0.24), null, col + (Math.round((0.12 + breath * 0.16) * 255).toString(16).padStart(2, "0")), 0.42);
                   }
                 }
-                if (powered && motion.brake<.25 && W.time>=(motion.nextLight||0) && spd > 62 && (s === player || ((s.type || 0) >= 2 && lod >= 2)) && typeof LIGHT_SYS !== "undefined") {
-                  motion.nextLight=W.time+.09;
+                if (!s.previewCiv && powered && motion.brake<.25 && clock>=(motion.nextLight||0) && spd > 62 && (s === player || ((s.type || 0) >= 2 && lod >= 2)) && typeof LIGHT_SYS !== "undefined") {
+                  motion.nextLight=clock+.09;
                   const tx = s.x - Math.cos(s.a) * 8 * size, ty = s.y - Math.sin(s.a) * 8 * size;
                   emitDynamicLight({ x: tx, y: ty, r: 28 + thrust * 20, color: col, intensity: 0.2 + thrust * 0.12, life: 0.12, kind: "thrust_" + s.id });
                 }
 
+                this.drawCivicMantle(c,gene,L,W0,pal,lod,powered,clock,s.a||0,flex);
                 // ── 2. 外挂功能器官与菌丝融合过渡（先绘连接组织使器官自然长在舰体上） ──
                 if (lod >= 1 && s.mods?.length) {
                   for (let m of s.mods) {
-                    const mx = clamp((m.x * 8.6) / size, -L * 0.52, L * 0.58);
-                    const my = clamp((m.y * 7.6) / size, -W0 * 1.28, W0 * 1.28);
+                    const mx = (m.x * 10) / size;
+                    const my = (m.y * 8.5) / (size * bankScaleY);
                     // 自然弯曲的生物质融合茎（非生硬直棍）
-                    const cx = mx * 0.45, cy = my * 0.72;
+                    const span = Math.hypot(mx,my);
+                    const bow = (gene.curve-.5)*Math.min(1,10/Math.max(1,span));
+                    const cx = mx*.5 - my*bow, cy = my*.5 + mx*bow;
                     c.beginPath();
                     c.moveTo(0, 0);
                     c.quadraticCurveTo(cx, cy, mx, my);
                     c.strokeStyle = pal.tissueDeep;
-                    c.lineWidth = 2.0;
+                    c.lineWidth = (1.7+gene.industry*.75)/size;
                     c.lineCap = "round";
                     c.stroke();
                     this.drawMycelialVein(c, 0, 0, cx, cy, mx, my, pal.vein, powered && (m.hp ?? 100) > 0, 0.55, 0.65, lod, (m.x || 0) * 3);
@@ -37011,7 +37162,33 @@
                 // ── 3. 主体生物工程轮廓（种子/孢子/花瓣自然曲线，全舰种独立辨识） ──
                 const traceSeedHull = () => {
                   c.beginPath();
-                  if (role === "interceptor") {
+                  if (role === "interceptor" && gene.family===1) {
+                    c.moveTo(.95*L,-.4*W0);
+                    c.bezierCurveTo(.15*L,-.46*W0,.22*L,-1.05*W0,-.48*L,-.69*W0);
+                    c.lineTo(-.57*L,-.28*W0);
+                    c.lineTo(-.30*L,0);
+                    c.lineTo(-.57*L,.28*W0);
+                    c.lineTo(-.48*L,.69*W0);
+                    c.bezierCurveTo(.22*L,1.05*W0,.15*L,.46*W0,.95*L,.4*W0);
+                    c.quadraticCurveTo(.37*L,0,.95*L,-.4*W0);
+                  } else if(role==="interceptor" && gene.family===2){
+                    c.moveTo(.88*L,0);
+                    c.bezierCurveTo(.83*L,-1.08*W0,-.26*L,-1.2*W0,-.5*L,-.46*W0);
+                    c.quadraticCurveTo(-.57*L,0,-.5*L,.46*W0);
+                    c.bezierCurveTo(-.26*L,1.2*W0,.83*L,1.08*W0,.88*L,0);
+                  } else if(role==="interceptor" && gene.family===3){
+                    c.moveTo(L,0);
+                    c.lineTo(.12*L,-.8*W0);c.lineTo(-.62*L,-.52*W0);
+                    c.lineTo(-.4*L,0);c.lineTo(-.62*L,.52*W0);c.lineTo(.12*L,.8*W0);
+                  } else if(role==="interceptor" && gene.family===4){
+                    c.ellipse(.08*L,0,.63*L,.94*W0,-.08,0,TAU);
+                  } else if(role==="interceptor" && gene.family===5){
+                    c.moveTo(.88*L,-.48*W0);
+                    c.bezierCurveTo(.07*L,.2*W0,-.15*L,-1.4*W0,-.58*L,-.61*W0);
+                    c.quadraticCurveTo(-.41*L,0,-.58*L,.61*W0);
+                    c.bezierCurveTo(-.15*L,1.4*W0,.07*L,-.2*W0,.88*L,.48*W0);
+                    c.quadraticCurveTo(1.01*L,0,.88*L,-.48*W0);
+                  } else if (role === "interceptor") {
                     // 截击舰：轻盈舒展的飞籽轮廓 + 流畅半透明双叶翼
                     c.moveTo(L, 0);
                     c.bezierCurveTo(L * 0.56, -W0 * 0.45, -L * 0.06, -W0 * 1.18 - flex, -L * 0.56, -W0 * 0.76 - flex * 0.5);
@@ -37062,6 +37239,19 @@
                     c.quadraticCurveTo(-L * 0.64, 0, -L * 0.52, W0 * 0.58);
                     c.bezierCurveTo(-L * 0.12, W0 * 1.12, L * 0.35, W0 * 0.68, L * 0.94, W0 * 0.24);
                     c.quadraticCurveTo(L * 0.44, 0, L * 0.94, -W0 * 0.24);
+                  } else if (role === "transport") {
+                    c.moveTo(.92*L,0);
+                    for(const side of [-1,1]){
+                      c.moveTo(.92*L,0);
+                      c.quadraticCurveTo(.64*L,-side*.59*W0,.39*L,-side*.63*W0);
+                      for(let k=0;k<3;k++){
+                        c.quadraticCurveTo((.25-k*.28)*L,-side*W0*1.17,(.11-k*.28)*L,-side*.64*W0);
+                      }
+                      c.lineTo(-.59*L,0);
+                    }
+
+                  } else if(role === "eco_ark") {
+                    c.ellipse(L*.12,0,L*.74,W0*.86,0,0,TAU);
                   } else {
                     // 巡洋舰 / 运输舰 / 生态方舟：温润饱满的星际种子流线轮廓
                     c.moveTo(L * 0.96, 0);
@@ -37095,7 +37285,7 @@
                   const layers = Math.min(3, 1 + Math.floor((s.type || 0) * 0.8 + (modsCount >= 3 ? 1 : 0)));
                   for (let j = 0; j < layers; j++) {
                     const frac = j / Math.max(1, layers);
-                    const tipX = L * (0.78 - frac * 0.24);
+                    const tipX = L * ((gene.family===4?.66:.78) - frac * 0.24);
                     const tailX = -L * (0.12 + frac * 0.22);
                     const pw = W0 * (0.56 - frac * 0.14);
                     c.beginPath();
@@ -37120,7 +37310,7 @@
 
                 if(lod>=2){
                   for(const side of [-1,1]){
-                    c.save();c.translate(L*.49,side*W0*.51);c.rotate(side*.72);
+                    c.save();c.translate(L*.49,side*W0*brakePort);c.rotate(side*.72);
                     const gap=.12+.14*(powered?motion.brake:0);
                     for(const lip of [-1,1]){
                       c.beginPath();c.moveTo(-1.18,lip*.12);c.quadraticCurveTo(-.63,lip*.53,.13,lip*(gap+.10));c.lineTo(-.16,lip*gap);c.closePath();
@@ -37149,7 +37339,7 @@
                     c.fillStyle = pal.glass;
                     c.beginPath(); c.ellipse(L * 0.05, 0, L * 0.34, W0 * 0.28, 0, 0, TAU); c.fill();
                     for (let lx = -L * 0.16; lx <= L * 0.26; lx += L * 0.14) {
-                      circle(c, lx, 0, 0.45, ((Math.floor(W.time * 4) + Math.round(lx)) % 2 === 0) ? "#b8f4d0" : pal.col + "88");
+                      circle(c, lx, 0, 0.45, ((Math.floor(clock * 4) + Math.round(lx)) % 2 === 0) ? "#b8f4d0" : pal.col + "88");
                     }
                   } else if (role === "transport") {
                     // 运输舰 3 枚半透明发光储物孢囊
@@ -37162,7 +37352,7 @@
                     }
                   } else if (role === "miner" || role === "engineer") {
                     // 采矿/工程舰柔韧双生物工程臂 + 暖光工作端
-                    const sway = Math.sin(W.time * 2.8 + seed) * 0.38;
+                    const sway = Math.sin(clock * 2.8 + seed) * (role==="miner"?.22:.51);
                     for (const sy of [-1, 1]) {
                       c.beginPath();
                       c.moveTo(L * 0.34, sy * W0 * 0.42);
@@ -37170,13 +37360,16 @@
                       c.strokeStyle = "#d8c284";
                       c.lineWidth = 0.78;
                       c.stroke();
-                      circle(c, L * 0.92, sy * (W0 * 0.24 + sway * 0.5), 0.65, "#fff8dc", col + "99", 0.3);
+                      if(role==="miner"){
+                        const x=L*.92,y=sy*(W0*.24+sway*.5);
+                        poly(c,[[x-1,y-.84],[x+2.1,y],[x-1,y+.84],[x-.35,y]],pal.stone,pal.edge,.24);
+                      }else circle(c, L * 0.92, sy * (W0 * 0.24 + sway * 0.5), 0.65, "#fff8dc", col + "99", 0.3);
                     }
                   } else if (role === "science" || role === "command") {
                     // 科研/指挥舰优雅同心光环阵列
                     c.save();
                     c.translate(role === "science" ? L * 0.14 : -L * 0.04, 0);
-                    c.rotate(W.time * (role === "science" ? 0.75 : -0.45));
+                    c.rotate(clock * (role === "science" ? 0.75 : -0.45));
                     circle(c, 0, 0, W0 * 0.46, null, pal.vein + "99", 0.48);
                     c.restore();
                   }
@@ -37204,14 +37397,21 @@
                   this.drawMycelialVein(c, -L * 0.04, 0, -L * 0.12, W0 * 0.42, -L * 0.36, W0 * 0.56, pal.vein, powered, 0.38, 0.38, lod, seed * 0.8);
                 }
                 const coreR = 1.45 + Math.min(1.45, ((s.geneE || 1) - 0.75) * 1.2);
-                const cPulse = 0.88 + breath * 0.24;
+                const cPulse = powered ? 0.88 + breath * 0.24 : .72;
+                if(lod>=1 && gene.family===1){
+                  for(const side of [-1,1]){
+                    const x = -L*.16, y = W0*.38*side;
+                    circle(c,x,y,.83,pal.tissueDeep,pal.edge,.18);
+                    circle(c,x,y,.48*(.88+side*(breath-.5)*.36),powered?gene.energy:pal.shadow);
+                  }
+                }
                 circle(c, -L * 0.02, 0, coreR * 1.9 * cPulse, hitFlash ? "#ffffff" : col + "2c");
-                circle(c, -L * 0.02, 0, coreR * 0.92 * (0.94 + breath * 0.1), hitFlash ? "#ffffff" : pal.core, pal.vein + "99", 0.32);
+                circle(c, -L * 0.02, 0, coreR * 0.92 * (0.94 + breath * 0.1), hitFlash ? "#ffffff" : !powered ? pal.tissueDeep : gene.family===2 ? pal.warmLight : pal.core, pal.vein + "99", 0.32);
 
                 // 受损表现：局部组织暗化与能量微泄
                 if (lod >= 2 && hpRatio < 0.65 && !hitFlash) {
                   circle(c, -L * 0.14, W0 * 0.26, 1.35, "rgba(48,40,36,0.55)");
-                  if (Math.sin(W.time * 15 + seed) > 0.68) {
+                  if (Math.sin(clock * 15 + seed) > 0.68) {
                     line(c, -L * 0.14, W0 * 0.26, -L * 0.3, W0 * 0.52, "#ffd9a0", 0.65);
                   }
                 }
@@ -37219,10 +37419,11 @@
                 // ── 7. 绘制所有生物工程外挂器官（自然贴合舰体） ──
                 if (lod >= 1 && s.mods?.length) {
                   for (let m of s.mods) {
-                    const mx = clamp((m.x * 8.6) / size, -L * 0.52, L * 0.58);
-                    const my = clamp((m.y * 7.6) / size, -W0 * 1.28, W0 * 1.28);
+                    const mx = (m.x * 10) / size;
+                    const my = (m.y * 8.5) / (size * bankScaleY);
                     c.save();
                     c.translate(mx, my);
+                    c.scale(1/size,1/(size*bankScaleY));
                     c.rotate(m.a || 0);
                     this.drawModule(c, m, s, col, dark, lod, 0.92);
                     c.restore();
@@ -37241,6 +37442,7 @@
                 c.rotate(ls.a || 0);
                 const spd = Math.hypot(ls.vx || 0, ls.vy || 0);
                 const thrust = clamp(spd / 60, 0.12, 1.1);
+                this.drawCivicMantle(c,artGene(ls.fid),7,3.2,pal,lod,true,W.time,ls.a||0);
 
                 if (ls.role === "engineer") {
                   this.drawBioThruster(c, -5.8, 0, 4.2 + thrust * 6.5, 1.15, "#e6cb82", thrust, ls.x, lod);
@@ -37476,6 +37678,117 @@
               },
 
               // ═══ 全巨构独立生物工程建筑设计 ═══
+              // A single family of structural ribs, drawn in local architectural coordinates.
+              civicRib(c, gene, pal, online, phase, lod) {
+                const family=gene.family, bend=gene.curve, count=gene.count;
+                const ripple=online ? Math.sin(phase*TAU)*.38 : 0;
+                const edge=pal.edge, conductor=online?gene.accent:pal.stoneDark;
+                const shell=c.createLinearGradient(0,0,4,-12);
+                shell.addColorStop(0,pal.tissueDeep);
+                shell.addColorStop(.65,pal.tissueMid);
+                shell.addColorStop(1,pal.glass);
+                c.save();
+                c.lineJoin="round";
+                c.lineCap="round";
+                c.fillStyle=shell;
+                c.strokeStyle=edge;
+                c.lineWidth=.42;
+                c.beginPath();
+                c.moveTo(-2,0);
+                if(family===0) {
+                  c.bezierCurveTo(-1,-9,2,-11,4+ripple,-15);
+                  c.bezierCurveTo(6,-8,3,-4,2,0);
+                } else if(family===1) {
+                  c.bezierCurveTo(-7,-7,2,-9,0,-14);
+                  c.bezierCurveTo(8,-9,-1,-4,2,0);
+                } else if(family===2) {
+                  c.bezierCurveTo(-6,-6,-3,-13,-1,-13);
+                  c.bezierCurveTo(5,-13,7,-4,2,0);
+                } else if(family===3) {
+                  c.lineTo(-3,-6); c.lineTo(2,-16); c.lineTo(4,-6); c.lineTo(2,0);
+                } else if(family===4) {
+                  c.bezierCurveTo(4,-4,-7,-9,-1,-14);
+                  c.bezierCurveTo(-2,-9,8,-5,2,0);
+                } else {
+                  c.quadraticCurveTo(0,-5,-1,-11); c.lineTo(1,-14);
+                  c.quadraticCurveTo(1,-7,2,0);
+                }
+                c.closePath();c.fill();c.stroke();
+                if (lod>=2) {
+                  c.save();c.clip();
+                  c.fillStyle=pal.shadow;c.fillRect(-6,-16,5,16);
+                  const n=2+Math.round(gene.industry*2);
+                  for(let k=1;k<=n;k++) {
+                    const y=-k*12/(n+1);
+                    c.beginPath();c.moveTo(-5,y);
+                    c.quadraticCurveTo(0,y+(family===2?3:.6),5,y-1.2);
+                    c.strokeStyle=pal.rim;c.stroke();
+                  }
+                  c.restore();
+                }
+                if(family===1 || family===4){
+                  c.beginPath();c.moveTo(0,0);
+                  c.bezierCurveTo(6,-4,-6,-8,0,-13);
+                  c.strokeStyle=conductor;c.lineWidth=.72;c.stroke();
+                }
+                if(family===5 || family===0) {
+                  for(let j=0;j<Math.min(4,count-1);j++){
+                    const sign=j%2?1:-1, y=-4-j*1.8;
+                    const x=sign*(3+bend*2+ripple);
+                    c.beginPath();c.moveTo(.4,y+1);
+                    c.quadraticCurveTo(x,y,x,y-2.1);
+                    c.strokeStyle=conductor;c.stroke();
+                    circle(c,x,y-2.1,.62,online?gene.energy:pal.stoneDark,edge,.23);
+                  }
+                }
+                if (family===3) line(c,2,-16,.45,-5,conductor,.42);
+                if (family===2) {
+                  for (let i=0;i<3;i++){
+                    c.beginPath();c.moveTo(-2,-3-i*2);
+                    c.quadraticCurveTo(4,-2-i*2,4,-6-i*2);
+                    c.strokeStyle=conductor;c.stroke();
+                  }
+                }
+                if(online && lod>=2){
+                  const u=phase%1;
+                  c.globalAlpha*=Math.sin(Math.PI*u);
+                  circle(c,(family===0?3:family===3?1.5:0)*u,-u*12,.53,gene.energy);
+                }
+                c.restore();
+              },
+              civicMantle(c, ent, pal, r, lod, power, progress, charge=0) {
+                if (lod<1 || progress<=0) return;
+                const g=artGene(ent.fid);
+                const n=g.count+(g.family===1?2:0);
+                const size=r*(.031+.009*g.curve);
+                const arc=TAU/n;
+                c.save();
+                for(let i=0;i<n;i++){
+                  const bias=i/n;
+                  const extension=clamp(progress*n-i,0,1);
+                  if(extension>0){
+                    c.save();
+                    c.translate(r*.685,0);
+                    c.rotate(Math.PI*.5+(.4*g.curve-.2)*(i%2?1:-1));
+                    c.scale(size,size*extension);
+                    this.civicRib(c,g,pal,power,(W.time*g.pace*(.48+charge)+bias)%1,lod);
+                    c.restore();
+                    if(lod>=2){
+                      const sweep=arc*(.84-.18*g.curve);
+                      c.beginPath(); c.arc(0,0,r*.68,0,sweep);
+                      c.strokeStyle=pal.shadow; c.lineWidth=r*.058; c.stroke();
+                      c.strokeStyle=pal.tissueLight; c.lineWidth=r*.033; c.stroke();
+                      if(power){
+                        const t=(W.time*g.pace*(.18+.72*charge)+bias)%1;
+                        c.beginPath();c.arc(0,0,r*.68,t*sweep,Math.min(1,t+.22)*sweep);
+                        c.strokeStyle=g.energy;c.lineWidth=r*.019;c.stroke();
+                      }
+                    }
+                  }
+                  c.rotate(arc);
+                }
+                c.restore();
+              },
               drawMegastructureBody(c, m, fcol, dark, deploy, r) {
                 const pal = this.palette(fcol, dark, false);
                 const lod = this.getLOD(r);
@@ -37615,6 +37928,8 @@
                   circle(c, 0, 0, r * 0.42, pal.tissueDeep, pal.warmLight, 1.0);
                   circle(c, 0, 0, r * 0.18, "#fff8e0");
                 }
+                const online = m.energy>0 && (m.modules?.core?.hp??100)>0 && (m.modules?.rings?.hp??100)>0 && ["active","charging","firing"].includes(m.state);
+                this.civicMantle(c,m,pal,r,lod,online,m.state==="constructing" ? m.buildProg : 1,cp);
               },
 
               // ═══ 全轨道站独立生态工程架构 ═══
@@ -37703,7 +38018,8 @@
                   }
                 }
 
-                if (st.stage >= 4 && st.queue?.length && Math.sin(W.time * 14) > -0.25) {
+                this.civicMantle(c,st,pal,r,lod,st.stage>=4 && !st.paused && st.powerOk!==false,st.stage>=4?1:clamp(st.buildProg||0,0,1));
+                if (st.stage >= 4 && !st.paused && st.queue?.length && Math.sin(W.time * 14) > -0.25) {
                   const wa = W.time * 2.2;
                   const wx = Math.cos(wa) * r * 0.52, wy = Math.sin(wa) * r * 0.22;
                   line(c, r * 0.86, -r * 0.25, wx, wy, "#ffe7a8bb", 1.1);
@@ -37722,6 +38038,7 @@
                 const facs = (p.facilities || []).filter((fc) => (fc.hp ?? 100) > 0);
                 if (facs.length < 2) return;
                 const sorted = facs.slice().sort((a, b) => a.angle - b.angle);
+                const g=artGene(p.owner);
                 const col = fcol || "#7ea996";
                 c.save();
                 for (let i = 0; i < sorted.length; i++) {
@@ -37729,12 +38046,13 @@
                   let dAng = b.angle - a.angle;
                   if (dAng < 0) dAng += TAU;
                   if (dAng > 0.58) continue; // 仅连接邻近建筑群落
-                  const steps = 6;
-                  const powered = a.powerOk !== false && b.powerOk !== false;
+                  const steps=cam.z>1.6?18:8;
+                  const powered = a.powerOk!==false && b.powerOk!==false && !(a.commissionAt>W.time || b.commissionAt>W.time) && a.active!==false && b.active!==false;
+                  const depthAt=u=>1.4+Math.sin(Math.PI*u)*(g.family===1?2.8+2*Math.sin(u*TAU):g.family===3?3*Math.abs(2*u-1):g.family===2?3.8:g.curve*2);
                   c.beginPath();
                   for (let k = 0; k <= steps; k++) {
                     const ang = a.angle + dAng * (k / steps);
-                    const rr = getPlanetSurfaceR(p, ang) - 1.4;
+                    const rr = getPlanetSurfaceR(p, ang) - depthAt(k/steps);
                     const x = Math.cos(ang) * rr, y = Math.sin(ang) * rr;
                     if (k === 0) c.moveTo(x, y); else c.lineTo(x, y);
                   }
@@ -37742,9 +38060,9 @@
                   c.lineWidth = 1.15;
                   c.stroke();
                   if (powered && cam.z > 0.75) {
-                    const u = (W.time * 0.28 + i * 0.31) % 1;
+                    const u = (W.time * 0.28*g.pace + i * 0.31) % 1;
                     const ang = a.angle + dAng * u;
-                    const rr = getPlanetSurfaceR(p, ang) - 1.4;
+                    const rr = getPlanetSurfaceR(p, ang) - depthAt(u);
                     circle(c, Math.cos(ang) * rr, Math.sin(ang) * rr, 1.35, "#fffbe4cc");
                   }
                 }
@@ -37755,11 +38073,12 @@
               drawSurfaceFacility(c, fc, p, def, fcol, dark) {
                 const lv = clamp(fc.level || 1, 1, 5);
                 const scale = 1.0 + (lv - 1) * 0.12;
-                const active = fc.active !== false && fc.powerOk !== false;
+                const active = fc.active !== false && fc.powerOk !== false && !(fc.commissionAt>W.time) && (fc.hp??100)>0;
+                const gene=artGene(p.owner);
                 const working = active && fc.inputOk !== false;
                 const damaged = (fc.hp ?? 100) < (fc.maxHp ?? 120) * 0.62;
                 const boost = !!fc.boostedByPlayer;
-                const speedMul = boost ? 2.4 : 1.0;
+                const speedMul = (boost ? 2.4 : 1.0) * gene.pace;
                 const seed = Math.abs(fc.angle || 0) * 13.7;
                 const breath = 0.5 + 0.5 * Math.sin(W.time * 2.1 + seed);
                 const lod = this.getLOD(16 * scale);
@@ -37774,6 +38093,42 @@
                 c.save();
                 c.scale(scale, scale);
 
+                if (fc.commissionAt > W.time) {
+                  const u=clamp((W.time-fc._bornAt)/(fc.commissionAt-fc._bornAt),0,1);
+                  const rise=2+15*u;
+                  const top=-rise;
+                  c.strokeStyle=pal.edge; c.lineWidth=.65;
+                  c.beginPath();
+                  for(let i=-2;i<=2;i++){
+                    const x=i*3.8;
+                    c.moveTo(x,0);c.lineTo(x,top);
+                    if(i<2){c.lineTo(x+3.8,0);c.moveTo(x,top);c.lineTo(x+3.8,top);}
+                  }
+                  c.stroke();
+                  const armX=Math.sin(u*Math.PI*4)*6;
+                  line(c,-10,0,-12,top*.8,pal.stoneDark,1.2);
+                  line(c,-12,top*.8,armX,top,pal.edge,.85);
+                  circle(c,armX,top,.75,"#fff0c5");
+                  c.beginPath();c.rect(-40,-rise,80,rise+8);c.clip();
+                  c.globalAlpha*=.25+.75*u;
+                }
+                if (lod>=1) {
+                  const run=working && (fc.type!=="surface_shipyard" || !!fc.queue?.length);
+                  const height=fc.type==="civ_core"?1.28:fc.type==="depot"?.65:.94;
+                  const afterService=W.time-(fc.serviceAt??-100);
+                  for(const side of [-1,1]){
+                    c.save();
+                    c.translate(side*8,-.5);
+                    c.scale(side*(.7+.27*gene.curve),height*(1+.12*gene.ecology));
+                    c.rotate((gene.family===2?-.11:.12)*(.6+gene.curve));
+                    this.civicRib(c,gene,pal,run,(W.time*.52*speedMul+seed+side*.25+1)%1,lod);
+                    if(afterService>=0 && afterService<1.2) {
+                      c.globalAlpha*=Math.sin(afterService*Math.PI/1.2);
+                      line(c,-2,-12*afterService,2,-12*afterService,gene.energy,1.2);
+                    }
+                    c.restore();
+                  }
+                }
                 // 5× 亲临协作光环
                 if (boost) {
                   const bp = 1 + Math.sin(W.time * 5.5) * 0.08;
@@ -37943,12 +38298,12 @@
                     line(c, sy * 8.4, -4.5, sy * 6.0, -8.5, pal.edge, 0.45);
                     line(c, sy * 8.4, -8.5, sy * 6.0, -12.5, pal.edge, 0.45);
                     // 活动施工吊臂
-                    const armY = -7.5 + Math.sin(W.time * 2.2 * speedMul + sy) * 2.2;
+                    const armY = working && fc.queue?.length ? -7.5 + Math.sin(W.time * 2.2 * speedMul + sy) * 2.2 : -12;
                     line(c, sy * 6.0, armY, sy * 2.0, armY - 1.2, "#d8bc74", 0.85);
                   }
                   // 中央在建舰船渐进骨架（建造进度驱动形态完整度）
-                  const prog = clamp(fc.progress || (p.queue?.length ? 0.55 : 0.25), 0.15, 1);
-                  if (isYard || p.queue?.length) {
+                  const prog = clamp(fc.queue?.[0]?.prog||0,0,1);
+                  if (isYard && fc.queue?.length) {
                     c.beginPath();
                     c.moveTo(0, -13.5);
                     c.quadraticCurveTo(3.4 * prog, -8.5, 2.4 * prog, -3.5);
@@ -38087,6 +38442,20 @@
               },
               drawProjectile(c, b) {
                 const col = b.color || "#9ec8b8";
+                if (cam.z>.65 && b.fid && visualQuality>.48 && b.kind!=="railgun") {
+                  const g=artGene(b.fid), size=.75+.5*g.curve;
+                  c.save();c.translate(b.x,b.y);c.rotate(b.a);
+                  const flight=(W.time*g.pace*3 + g.seed)%1;
+                  for (let side of [-1,1]) {
+                    c.beginPath(); c.moveTo(-1,0);
+                    const flank=side*size*(3+flight);
+                    if(g.family===3) c.lineTo(-5,flank);
+                    else c.quadraticCurveTo(-4,side*size,-5,flank);
+                    c.quadraticCurveTo(-8,flank,-10-g.count,g.family===1?-flank:0);
+                    c.strokeStyle=g.accent+"99"; c.lineWidth=.53; c.stroke();
+                  }
+                  c.restore();
+                }
                 if (b.kind === "railgun") {
                   const isHeavy = (b.dmg || 0) >= 28 || b.pierce >= 2;
                   const len = isHeavy ? 22 : 15;
@@ -38138,17 +38507,19 @@
                 const colMap = { drain: "#ad976f", repel: "#70999e", pull: "#6fa38c", emp: "#78b4d2", shred: "#d48d72", interdict: "#9b8bc0" };
                 const strokeCol = colMap[f.mode] || "#9b8bc0";
                 const inward = f.mode === "drain" || f.mode === "pull";
+                const identity=f.fid?artGene(f.fid):null;
+                const channels=identity ? identity.count*2 : 10;
                 const fg = c.createRadialGradient(0, 0, f.r * 0.08, 0, 0, f.r);
                 fg.addColorStop(0, strokeCol + "22"); fg.addColorStop(0.75, strokeCol + "0d"); fg.addColorStop(1, strokeCol + "00");
                 circle(c, 0, 0, f.r, fg);
-                for (let i = 0; i < 10; i++) {
-                  c.save(); c.rotate((i * TAU) / 10 + W.time * (inward ? 0.52 : -0.42));
+                for (let i = 0; i < channels; i++) {
+                  c.save(); c.rotate((i * TAU) / channels + W.time * (inward ? 0.52 : -0.42)*(identity?.pace||1));
                   const t = (phase * 2.2 + i * 0.13) % 1;
                   const u = inward ? 1 - t : t;
                   const r0 = f.r * u * 0.78, r1 = f.r * Math.min(1, u * 0.78 + 0.18);
                   c.beginPath(); c.moveTo(r0, 0); c.quadraticCurveTo((r0 + r1) * 0.5, 0.1 * f.r, r1, 0.04 * f.r);
                   c.strokeStyle = strokeCol + "cc"; c.lineWidth = 1.0; c.stroke();
-                  circle(c, r1, 0.04 * f.r, 1.1, "#fffef4bb");
+                  circle(c, inward?r0:r1, inward?0:0.04*f.r, 1.1, identity?.energy||"#fffef4bb");
                   c.restore();
                 }
                 const ringR = f.r * ((W.time * 1.1) % 1);
@@ -38243,24 +38614,51 @@
         }
       }
 
+      let scorePhrase = 0, scoreTension = 0;
       function ambientStep(nowSec) {
         if (!audioOn || nowSec < nextChordAt) return;
         let inCabin = W?.person?.mode === "ship_interior";
         let mv = getAudioVol("music") * (inCabin ? 0.85 : 1);
         if (mv <= 0.01) return;
-        nextChordAt = nowSec + (inCabin ? 4.6 : 3.8) + Math.random() * 3.2;
-        let base = PENTA_HZ[Math.floor(Math.random() * (inCabin ? 3 : 5))] * (inCabin ? 0.5 : 1);
-        chime(base, inCabin ? 5.2 : 4.4, 0.022 * mv, "sine");
-        setTimeout(() => chime(base * 1.5, inCabin ? 4.2 : 3.6, 0.014 * mv, "triangle"), 420);
+        // Share a tonic across transitions. Choose voices at phrase boundaries.
+        const strategic = W?.megastructures?.some(m=>m.state==="charging" || m.state==="firing");
+        const engaged = player && W && ((W.time-(player._lastCombatAt??-100)<4) ||
+          W.shots.some(b=>b.owner===player.id || b.target===player.id));
+        const fabricating = W?.orbitalStations?.some(o=>o.stage<4 && !o.paused && o.fid===player?.fid);
+        const surface = W?.person?.mode==="spore";
+        const ceremony = W?.log?.slice(-4).some(e=>e.major && W.time-e.t<6 && e.fid===player?.fid);
+        const gene = player && W ? artGene(player.fid) : null;
+        scoreTension += ((strategic ? 1 : engaged ? .78 : fabricating ? .32 : 0)-scoreTension)*.55;
+        const phrase = scorePhrase++ % 6;
+        const degrees = strategic ? [0,0,1,0,3,1] : engaged ? [0,2,1,3,2,1] :
+          surface ? [3,4,2,3,1,0] : inCabin ? [0,2,1,0,1,2] : [0,2,4,3,1,2];
+        const root = PENTA_HZ[degrees[phrase]] * (inCabin || strategic ? .5 : 1);
+        const period = (inCabin?5.4:4.6)-2.3*scoreTension;
+        nextChordAt = nowSec + period;
+        const owner=W;
+        const voice=(ratio,delay,level,wave)=>{
+          setTimeout(()=>{
+            if (owner===W && audioOn && getAudioVol("music")>0)
+              chime(root*ratio,period*1.25,level*getAudioVol("music"),wave);
+          },delay);
+        };
+        voice(1,0,.017,"sine");
+        voice(1.5,450,.009,gene?.family===1?"triangle":"sine");
+        if (ceremony || surface) voice(2.5,930,.005,"sine");
+        if (scoreTension>.12) voice(.5,170,.013*scoreTension,"triangle");
+        if (fabricating) voice(2,650,.004,"triangle");
       }
       let lastRadioAt = -10;
-      function radioPing(urgent = false) {
+      function radioPing(urgent = false, fid = player?.fid) {
         if (!audioOn || W?.ui?.radioAudio === false || !ensureAudio()) return;
         let gap = urgent ? 1.8 : 4.5;
         if ((W?.time || 0) - lastRadioAt < gap) return;
         lastRadioAt = W?.time || 0;
-        chime(urgent ? 587.33 : 493.88, urgent ? 0.28 : 0.16, urgent ? 0.018 : 0.009, "sine");
-        if (urgent) setTimeout(() => chime(783.99, 0.34, 0.016, "triangle"), 90);
+        const gene = artGene(fid);
+        const level = getAudioVol("ui");
+        if (!level) return;
+        chime(urgent ? 587.33 : gene.tone, (urgent?.28:.18)/gene.pace, (urgent?.018:.009)*level, gene.family%2?"triangle":"sine");
+        if (urgent) setTimeout(() => chime(783.99, 0.34, 0.016*level, "triangle"), 90);
       }
 
       // ─── v2.2.0 · 统一事件总线、右侧安全区沉浸通讯、动态因果史与八维文化演化引擎 ───
@@ -38442,7 +38840,7 @@
           until: now + (urgent ? 8800 : 5800),
           expanded: false,
         });
-        radioPing(urgent);
+        radioPing(urgent,fid);
         renderCommsFeed();
       }
 
@@ -38459,6 +38857,14 @@
         if (!box) return;
         const now = performance.now();
         liveComms = liveComms.filter((m) => now < m.until);
+        const signature=liveComms.map(m=>m.id+"."+m.expanded).join("|");
+        if(box.dataset.signature===signature){
+          liveComms.forEach((m,i)=>{
+            if(box.children[i]) box.children[i].style.opacity=.94*clamp(Math.min((now-m.born)/260,(m.until-now)/850),0,1);
+          });
+          return;
+        }
+        box.dataset.signature=signature;
         box.innerHTML = liveComms
           .map((m) => {
             let left = m.until - now,
@@ -38476,7 +38882,7 @@
               safeColor(m.color) +
               ";opacity:" +
               op.toFixed(2) +
-              '"><div class="comm-head"><span class="comm-dot"></span><span>' +
+              '"><div class="comm-head"><canvas class="radioSeal" width="48" height="48" aria-hidden="true"></canvas><span>' +
               esc(m.flag) +
               "</span><b>" +
               esc(m.sender) +
@@ -38500,6 +38906,11 @@
             );
           })
           .join("");
+        box.querySelectorAll(".radioSeal").forEach((cv,i)=>{
+          const c=cv.getContext("2d");
+          c.translate(24,24);
+          drawArtSeal(c,liveComms[i].fid,20,W.time);
+        });
       }
 
       function pushWhisper(text, type = "航行") {
@@ -39018,7 +39429,153 @@
         if (typeof LivingCivEngine !== "undefined" && LivingCivEngine) LivingCivEngine.stepShipDailyLifeBackground(ship, dt);
       }
 
+
+      // LC PRISM · 艺术谱系。确定性采样和游戏随机流彼此独立。
+      const artFamilies=["光谱花瓣","交织双核","温润层甲","晶格折面","回旋涡室","珊瑚分枝"];
+      const artCache=new WeakMap();
+      function artSeed(key) {
+        let n=2166136261;
+        for(const ch of String(key)) n=Math.imul(n^ch.codePointAt(0),16777619);
+        return n>>>0;
+      }
+      function makeArtGenome(key, parent=null, family=null, peers=[]) {
+        let h=artSeed(key);
+        const roll=()=>((h=Math.imul(h,1664525)+1013904223>>>0)/4294967296);
+        let candidate, best=-1;
+        for(let i=0;i<12;i++) {
+          const form=family??Math.floor(roll()*6);
+          const count=3+Math.floor(roll()*5);
+          const curve=clamp([.8,.46,.73,.18,.65,.57][form]+(roll()-.5)*.26,.06,.95);
+          const draft={version:1,family:form,count,seed:roll(),curve,pace:.74+roll()*.61,
+            tone:[329.63,293.66,220,392,246.94,261.63][form]*(roll()<.4?1.125:1),
+            twist:roll()*.48-.24,branch:.36+roll()*.5};
+          if(parent) {
+            draft.lineage=parent.seed;
+            draft.branch=parent.branch;
+            draft.pace=draft.pace*.55+parent.pace*.45;
+            draft.curve=draft.curve*.74+parent.curve*.26;
+          }
+          let delta=1;
+          for(const f of peers) {
+            const g=f.artGenome;
+            if(g?.family===form) delta=Math.min(delta,Math.abs(g.count-count)*.24+Math.abs(g.curve-draft.curve)+Math.abs(g.seed-draft.seed)*.2);
+          }
+          if(delta>best){best=delta;candidate=draft}
+          if(delta>.36) break;
+        }
+        return candidate;
+      }
+      const unclaimedArt={id:"ambient",color:"#749b89"};
+      function artGene(fid) {
+        const f=(typeof fid==="object"?fid:W?.factions?.find(x=>x.id===fid))||unclaimedArt;
+        let g=f.artGenome;
+        if(!g||g.version!==1||!Number.isInteger(g.family)||g.family<0||g.family>5||
+          !Number.isInteger(g.count)||g.count<3||g.count>7||
+          ![g.seed,g.curve,g.pace,g.tone,g.twist,g.branch].every(Number.isFinite)) {
+          const i=["google","openai","anthropic"].indexOf(f.id);
+          g=f.artGenome=makeArtGenome(f.id||f.name,null,i<0?null:i);
+        }
+        const cul=f.culture;
+        const ind=clamp((cul?.industry??50)/100,0,1);
+        const eco=clamp(((cul?.openness??50)+(cul?.mood??50))/200,0,1);
+        const age=clamp((f.peaceSec||0)/1200,0,1)-clamp((f.warHeat||0)/100,0,1);
+        const science=clamp((cul?.science??50)/100,0,1);
+        const saved=artCache.get(f);
+        if(saved && saved.base===g && saved.primary===f.color && saved.industry===ind &&
+           saved.ecology===eco && saved.age===age && saved.science===science) return saved;
+        const primary=f.color;
+        const tint=/^#[0-9a-f]{6}$/i.test(primary)?primary:"#729987";
+        const blend=(b,t)=>"#"+[1,3,5].map(i=>Math.round(parseInt(tint.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,"0")).join("");
+        const gene={...g,base:g,primary,industry:ind,ecology:eco,age,science,
+          curve:clamp(g.curve+age*.055+(eco-.5)*.10,.05,.96),
+          accent:blend(["#325b50","#403a65","#854528","#27516a","#564574","#74493b"][g.family],.66),
+          energy:blend(["#d1fff5","#dfdcff","#ffe4ad","#c7edff","#f0ddff","#ffcfba"][g.family],.69+science*.21)};
+        artCache.set(f,gene);
+        return gene;
+      }
+      function drawArtSeal(c,fid,r,time=0) {
+        const g=artGene(fid);
+        c.save(); c.scale(r,r); c.lineWidth=.065; c.lineJoin="round";
+        c.fillStyle=g.energy;c.strokeStyle=g.accent;
+        c.rotate(-Math.PI/2+g.twist);
+        const breadth=(.13+.22*g.curve)*(1+.06*Math.sin(time*g.pace*2));
+        for(let i=0;i<g.count;i++){
+          c.rotate(TAU/g.count);c.beginPath(); c.moveTo(.14,0);
+          if(g.family===3){c.lineTo(.62,breadth); c.lineTo(.96,0); c.lineTo(.55,-breadth);}
+          else if(g.family===5){c.lineTo(.52,.09);c.lineTo(.79,.24);c.lineTo(.68,.04);c.lineTo(.96,-.14);c.lineTo(.5,-.07);}
+          else {
+            const bend=[0,.29,.1,0,.43,0][g.family];
+            c.bezierCurveTo(.46,breadth,.83,breadth+bend,.92,bend);
+            c.bezierCurveTo(g.family===2?.96:.6,-breadth+bend,.44,-breadth,.14,0);
+          }
+          c.closePath();c.fill();c.stroke();
+        }
+        circle(c,0,0,.15,g.accent);c.restore();
+      }
+
+      function artEditor(f,kind) {
+        const g=artGene(f);
+        return '<section data-gene="'+kind+'" style="margin:10px 0;display:grid;gap:8px">'+
+          '<canvas width="1000" height="268" style="width:100%;border-radius:14px;display:block" aria-label="图腾、舰体、光束、能源设施与巨构动态样本"></canvas>'+
+          '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label>文明谱系 <select aria-label="形态倾向" style="background:#eef4ea;color:#274838;border:1px solid #8aa99b;border-radius:12px;padding:6px 10px;min-height:38px">'+
+          artFamilies.map((name,i)=>'<option value="'+i+'" '+(i===g.family?'selected':'')+'>'+name+'</option>').join('')+
+          '</select></label><button type="button" class="chip-btn" data-remix>重新生成</button></div></section>';
+      }
+      function lineageDraft(f) {
+        if(!f.lineageDraft) {
+          const parent=artGene(f).base;
+          f.lineageDraft={id:"draft_"+f.id,color:"#5a8f7b",artGenome:makeArtGenome(f.id+"#found",parent,null,W.factions)};
+        }
+        return f.lineageDraft;
+      }
+      function attachArtEditor(box,f,parent=null) {
+        if(!box||box.dataset.bound) return;
+        box.dataset.bound="1";
+        const canvas=box.querySelector("canvas"), c=canvas.getContext("2d"), select=box.querySelector("select");
+        const ship={id:"preview",fid:f.id,previewCiv:f,type:0,a:0,hp:100,maxHp:100,energy:100,x:0,y:0,vx:55,vy:0,mods:[]};
+        let born=performance.now(),last=-100;
+        function refreshDraft(family) {
+          const peers=parent?W.factions:setupState.config.factions.list;
+          f.artGenome=makeArtGenome(crypto.getRandomValues(new Uint32Array(1))[0],parent, family,peers);
+          select.value=f.artGenome.family;
+          born=performance.now();
+        }
+        select.onchange=()=>refreshDraft(+select.value);
+        box.querySelector("button").onclick=()=>refreshDraft(null);
+        function sample(now) {
+          if(!box.isConnected || !box.getClientRects().length) return;
+          if(now-last<48) {requestAnimationFrame(sample);return;}
+          last=now;
+          const color=parent?$("indCivColor"):box.parentElement.querySelector('input[data-key="color"]');
+          if(color) f.color=color.value;
+          const dark=!!W?.ui?.dark,t=(now-born)/1000;
+          const gene=artGene(f);
+          ship.previewTime=t; ship.previewDark=dark;
+          c.setTransform(2,0,0,2,0,0);
+          const wash=c.createLinearGradient(0,0,500,134);
+          wash.addColorStop(0,dark?"#152f30":"#f9f6e9");wash.addColorStop(1,dark?"#283644":gene.energy);
+          c.fillStyle=wash;c.fillRect(0,0,500,134);
+          // Synchronous, isolated render scope for pre-world menu drawing.
+          const world=W,camera=cam;
+          try {
+            W={time:t,factions:[f],ui:{dark},ships:[],planets:[]};
+            cam={x:0,y:0,z:4};
+            function paint(x,y,scale,delay,draw) {
+              c.save();c.translate(x,y);c.scale(scale,scale);
+              c.globalAlpha=clamp((t-delay)*4,0,1);draw();c.restore();
+            }
+            paint(47,67,1,0,()=>drawArtSeal(c,f,32,t));
+            paint(157,67,4,.06,()=>CELESTIAL_ART.drawVessel(c,ship,1,true));
+            if(typeof drawAffinityBeam==="function")paint(182,67,1,.13,()=>drawAffinityBeam(c,gene,83,(t*.45)%1,1.25));
+            paint(318,90,2.2,.2,()=>CELESTIAL_ART.drawSurfaceFacility(c,{type:"power_plant",angle:0,hp:140,maxHp:140,active:true,level:2},{owner:f},FAC_DEFS.power_plant,f.color,dark));
+            paint(435,67,1,.25,()=>CELESTIAL_ART.drawMegastructureBody(c,{fid:f,x:0,y:0,a:0,state:"active",type:"death_star",hp:1,maxHp:1,energy:100,maxEnergy:100,modules:{}},f.color,dark,1,46));
+          } finally {W=world;cam=camera;}
+          requestAnimationFrame(sample);
+        }
+        requestAnimationFrame(sample);
+      }
       function ensureCulture(f) {
+        if(f) artGene(f);
         if (!f) return null;
         let hp = home(f.id),
           seedBias = hash(f.name.length * 19, (hp?.seed || 7) % 997, 31) % 13;
@@ -39173,6 +39730,10 @@
           perspectives: isMajor ? makePerspectives(meta?.kind || type, text, fid, otherFid, meta?.place || "") : null,
         };
         W.log.push(entry);
+        if (ready && isMajor && meta?.fid) {
+          const place = (meta.place && W.planets.find(p => p.name === meta.place)) || home(meta.fid);
+          if (place && inView(place,place.r+100)) LIVING_MOTION.signalHistory(place,entry,f?.color);
+        }
         if (W.log.length > 420) W.log.splice(0, W.log.length - 420);
         if (isMajor) registerCause(entry, fid, otherFid, meta?.tag || "");
         if (ready) {
@@ -42949,9 +43510,9 @@
           }
 
           // 常规炮塔 / 防空阵列 / 离子齐射舱：从精确安装点发射
-          let target = opts.target || resolveEntity(w.targetId) || get(w.targetId);
+          let target = opts.target || (opts.manualAngle===undefined ? resolveEntity(w.targetId) || get(w.targetId) : null);
           if (target && ((target.hp !== undefined && target.hp <= 0) || target.destroyed)) target = null;
-          let aimAng = w.manualAim ? w.aimAngle : target ? Math.atan2(target.y - muzzle.y, target.x - muzzle.x) : opts.manualAngle ?? (ent.a || 0) + (w.mountAngle || 0);
+          let aimAng = opts.manualAngle ?? (w.manualAim ? w.aimAngle : target ? Math.atan2(target.y - muzzle.y, target.x - muzzle.x) : (ent.a || 0) + (w.mountAngle || 0));
           w.aimAngle = aimAng;
           ent.energy = Math.max(0, curEnergy - w.energyCost);
           w.cdLeft = w.cd / clamp(wpnScale, 0.45, 1.8);
@@ -42979,7 +43540,8 @@
               dmg: (w.dmg * wpnScale) / count,
               life: w.range / spd,
               fid: efid,
-              ownerId: ent.id,
+              ownerId: ent.id, owner: ent.id,
+              kind:w.kind==="missile_pod"?"missile":"kinetic",
               color: w.kind === "missile_pod" ? "#f0a67e" : "#89c9a8",
               splash: w.kind === "missile_pod" ? 18 : 0,
               target: target?.id || null,
@@ -42989,14 +43551,14 @@
           return true;
         }
 
-        function fireSalvo(ent, groupFilter = null, manualAngle = undefined) {
+        function fireSalvo(ent, groupFilter = null, manualAngle = undefined, onFire = null) {
           const p = ensure(ent);
           if (!p) return 0;
           let fired = 0;
           for (const w of p.weapons) {
             if (groupFilter && w.group !== groupFilter) continue;
             if (w.kind === "superlaser" && !groupFilter) continue; // 全舰常规齐射不误触超级主炮，单独或编组A可触发
-            if (fireWeapon(ent, w, { manualAngle })) fired++;
+            if (fireWeapon(ent, w, { manualAngle })) { fired++; onFire?.(w); }
           }
           return fired;
         }
@@ -43132,11 +43694,12 @@
                   p.freeFlight = true;
                   const spd = ((MEGA_DEFS[ctrl.type]?.speed || 16) * 2.2) * engEff;
                   const len = Math.hypot(mx, my) || 1;
-                  ctrl.vx = (mx / len) * spd;
-                  ctrl.vy = (my / len) * spd;
+                  const blend = 1 - Math.exp(-dt * 1.35);
+                  ctrl.vx = (ctrl.vx || 0) + ((mx / len) * spd - (ctrl.vx || 0)) * blend;
+                  ctrl.vy = (ctrl.vy || 0) + ((my / len) * spd - (ctrl.vy || 0)) * blend;
                   ctrl.x += ctrl.vx * dt;
                   ctrl.y += ctrl.vy * dt;
-                  ctrl.a = Math.atan2(my, mx);
+                  turnHull(ctrl, Math.atan2(my, mx), dt, 1.05);
                   emitDynamicLight({ x: ctrl.x - Math.cos(ctrl.a) * (ctrl.radius || 50), y: ctrl.y - Math.sin(ctrl.a) * (ctrl.radius || 50), r: 78, color: "#9ed8c8", intensity: 0.55, life: 0.16, kind: "plat_thrust" });
                 } else {
                   // 固定巨构不获得凭空位移，但可精准调节姿态角与手动主束瞄准方向
@@ -44030,7 +44593,7 @@
         }
         if (!spot) return { ok: false, reason: "无可用相邻接口" };
         let cardId = role === "weapon" ? "rail_mass_driver" : role === "reactor" ? "passive_overclock_core" : role === "shield" ? "skill_shield_reflect" : "passive_armor_plating";
-        s.mods.push({
+        growModule(s,{
           uid: "pm_ext_" + id(),
           card: cardId,
           x: spot.x,
@@ -44191,7 +44754,7 @@
         }
         // v2.18.0 孢子轻触墙体/锁闭舱门/家具时的弹性形变与局部接触波纹
         const bdx = nx - actor.lx, bdy = ny - actor.ly, bl = Math.hypot(bdx, bdy) || 1;
-        actor._squish = { t: 0.22, nx: bdx / bl, ny: bdy / bl, amp: 0.22 };
+        actor._squish = { start:W.time, t: 0.22, nx: bdx / bl, ny: bdy / bl, amp: 0.22 };
         const nowT = W?.time || 0;
         if (nowT - (actor._lastBumpAt || -9) > 0.2) {
           actor._lastBumpAt = nowT;
@@ -45236,6 +45799,7 @@
         return enterUnifiedInterior("mega",m);
       }
       function enterUnifiedInterior(kind, entity, planet = null) {
+        if(kind==="facility" && entity?.commissionAt>W.time) {toast("设施仍在装配中");return false;}
         let inter = ensureEntityInterior(kind, entity, planet);
         if (!inter || !inter.rooms.length) return false;
         ensurePersonInteriorProfile();
@@ -45463,6 +46027,7 @@
         if (!f0) return false;
         let def = FURNITURE_DEFS[f0.defId];
         if (!def) return false;
+        cabinTouch(host.interior,f0);
         if(appMode==="tutorial" && host.id===TutorialManager.friendlyWarshipId && ["star_viewport","spore_pod","tea_nook"].includes(def.id))TutorialManager.rested=true;
         if (def.id === "council_table") {
           UIManager.open("civ");
@@ -45536,6 +46101,7 @@
           }
           if (idx < 0) return toast("点击要收回的家具");
           let [rem] = inter.furniture.splice(idx, 1);
+          cabinTouch(inter,rem,true);
           W.person.furnitureBag[rem.defId] = (W.person.furnitureBag[rem.defId] || 0) + 1;
           decorMode.undoStack.push({ op: "remove", item: rem });
           toast("已收回「" + (FURNITURE_DEFS[rem.defId]?.name || "家具") + "」至背包");
@@ -45555,6 +46121,7 @@
         if (!chk.ok) return toast("无法放置：" + chk.reason);
         let item = { uid: "fu_" + id(), defId, roomId: rm.id, lx, ly, rot: decorMode.rot, fid: player.fid };
         inter.furniture.push(item);
+        cabinTouch(inter,item);
         if(appMode==="tutorial")TutorialManager.placed=true;
         W.person.furnitureBag[defId] -= 1;
         decorMode.undoStack.push({ op: "place", uid: item.uid, defId });
@@ -45716,6 +46283,84 @@
       }
 
       // 单独绘制家具/灯具的局部光晕（归属第 6 层局部照明，严格裁剪在房间内）
+      // Room inlays follow the clear perimeter. They never alter walls or passage masks.
+      const cabinResidents = new WeakMap();
+      const cabinBursts = new WeakMap();
+      function cabinTouch(inter, item, removed=false) {
+        const pulses = cabinBursts.get(inter) || [];
+        pulses.push({item, removed, t:W.time});
+        if (pulses.length>6) pulses.shift();
+        cabinBursts.set(inter,pulses);
+      }
+      function cabinInlay(c, gene, w, h, lit, dark, phase) {
+        const a=w*.5,b=h*.5;
+        const arc=Math.min(a,b)*(.3+.48*gene.curve);
+        const ticks=gene.count;
+        c.save();
+        c.lineJoin="round";
+        c.lineCap="round";
+        for (let k=0;k<4;k++) {
+          c.save();
+          c.translate((k%2?1:-1)*a,(k<2?-1:1)*b);
+          c.scale(k%2?-1:1,k<2?1:-1);
+          c.beginPath();c.moveTo(0,arc);
+          switch(gene.family){
+            case 0: c.bezierCurveTo(arc*.65,arc*.7,arc*.66,arc*.32,arc,0);c.quadraticCurveTo(0,0,0,arc);break;
+            case 1: c.lineTo(arc*.23,arc*.42);c.lineTo(arc*.72,arc*.42);c.lineTo(arc,0);c.moveTo(0,arc*.42);c.lineTo(arc*.42,arc*.42);c.lineTo(arc*.42,0);break;
+            case 2: c.quadraticCurveTo(0,0,arc,0);c.moveTo(arc*.12,arc);c.quadraticCurveTo(arc*.16,arc*.16,arc,arc*.12);break;
+            case 3: c.lineTo(0,arc*.6);c.lineTo(arc*.62,0);c.lineTo(arc,0);c.lineTo(0,arc);break;
+            case 4: c.bezierCurveTo(0,-arc*.66,arc*1.3,.18,arc*.48,arc*.52);c.quadraticCurveTo(arc*.2,arc*.56,arc*.29,arc*.24);break;
+            default: c.lineTo(arc*.26,arc*.34);c.lineTo(arc,0);c.moveTo(arc*.26,arc*.34);c.lineTo(arc*.28,0);c.moveTo(arc*.17,arc*.58);c.lineTo(arc*.55,arc*.61);
+          }
+          c.strokeStyle=dark?"#081d2080":"#34494250";c.lineWidth=.145;c.stroke();
+          c.strokeStyle=lit?gene.accent:"#81918a";c.lineWidth=.068;c.stroke();
+          if(lit && cam.z>3){
+            const u=(W.time*gene.pace*.33+phase+k*.23)%1;
+            const v=Math.sin(u*Math.PI);
+            c.globalAlpha*=v*.72;
+            const len=Math.min(a*.76,arc*1.18);
+            for(let j=0;j<ticks;j++){
+              const x=(j+.5)*len/ticks;
+              line(c,x,.08,x,.19,Math.abs(u-j/ticks)<.21?gene.energy:gene.accent,.067);
+            }
+          }
+          c.restore();
+        }
+        c.restore();
+      }
+      function drawCabinResident(c, actor, gene, ink, radius, isPlayer) {
+        let pose=cabinResidents.get(actor);
+        if(!pose){
+          pose={x:actor.lx,y:actor.ly,t:W.time,dir:-1.1,v:0,phase:actor.lx*1.74+actor.ly};
+          cabinResidents.set(actor,pose);
+        }
+        const dt=W.time-pose.t;
+        if(dt>0){
+          const dx=actor.lx-pose.x,dy=actor.ly-pose.y,speed=Math.hypot(dx,dy)/dt;
+          if(speed>.018)pose.dir+=angleDiff(pose.dir,Math.atan2(dy,dx))*(1-Math.exp(-13*dt));
+          pose.v+=(Math.min(1,speed/3)-pose.v)*(1-Math.exp(-9*dt));
+          pose.t=W.time;pose.x=actor.lx;pose.y=actor.ly;
+        }
+        const working=/repair|manning|powering|heal/.test(actor.state||"");
+        const phase=W.time*gene.pace*(working?5:2.2)+pose.phase;
+        const stretch=1+.03*Math.sin(phase)+pose.v*.16;
+        c.save();c.rotate(pose.dir);c.scale(radius*stretch,radius/stretch);
+        c.fillStyle=ink;c.strokeStyle=gene.accent;c.lineWidth=.11;
+        c.beginPath();c.moveTo(-1.12,0);
+        c.bezierCurveTo(-.67,-1.35,.99,-1.12,1,0);
+        c.bezierCurveTo(.99,1.12,-.67,1.35,-1.12,0);c.fill();c.stroke();
+        const channels=1+gene.family%3;
+        for(let k=0;k<channels;k++){
+          const y=(k-(channels-1)/2)*.4;
+          c.beginPath();c.moveTo(-.55,y);
+          c.quadraticCurveTo(-1.1,y*1.35,-1.26-.38*pose.v,y*1.28+.16*Math.sin(phase+k));
+          c.stroke();
+        }
+        circle(c,.25,0,actor.role==="captain"?.46:.32,isPlayer?gene.accent:"#fffdf2");
+        circle(c,.35,-.12,.12,"#ffffff");
+        if(working)circle(c,1.12+.26*Math.sin(phase),0,.15,gene.energy);
+        c.restore();
+      }
       function drawFurnitureGlow(c, it, host) {
         let def = FURNITURE_DEFS[it.defId];
         if (!def || !def.glow || !host?.interior) return;
@@ -45728,7 +46373,12 @@
         }
         // v2.19.0 暖色灯具双层真实局部照明（严格裁剪在所在房间边界内，绝不穿墙）
         let pulse = (0.95 + Math.sin(W.time * 2.1 + it.lx * 0.7) * 0.05) * ((host.entity?.powerOk ?? host.powerOk) === false ? 0.32 : 1);
-        let rad = def.glow.r * pulse * 0.92;
+        if(rm?.damaged) pulse*=.42;
+        let rad = def.glow.r * pulse * .92;
+        if(def.id==="amber_lamp" && rm){
+          const angle=Math.atan2(rm.y-it.ly,rm.x-it.lx);
+          c.translate(it.lx,it.ly);c.rotate(angle);c.scale(1,.58);c.rotate(-angle);c.translate(-it.lx,-it.ly);
+        }
         const hueIdx = host.interior.lightHue || 0;
         const powIdx = host.interior.lightPower || 0;
         const baseRgb = ["255,204,118", "232,238,255", "178,236,204"][hueIdx] || "255,204,118";
@@ -45996,16 +46646,36 @@
             c.fillRect(-w * 0.1, -h * 0.1, w * 0.2, h * 0.2);
           }
         } else {
-          // 精致圆凳/徽记/定制家居
-          let fcol = fac(it.fid || host.fid)?.color || "#8aa896";
-          c.fillStyle = def.id === "civ_emblem" ? fcol + "66" : dark ? "#3a4a42" : "#efeae0";
-          c.strokeStyle = def.kind === "functional" ? "#7ea89b" : "#b4a68e";
-          c.lineWidth = 0.18;
-          c.beginPath();
-          c.roundRect(-w * 0.44, -h * 0.44, w * 0.88, h * 0.88, 0.44);
-          c.fill();
-          c.stroke();
-          circle(c, 0, 0, Math.min(w, h) * 0.22, fcol + "99", "#fffef4", 0.08);
+          // Upholstered seat, dew table or civic plaque.
+          const gene=artGene(it.fid || host.fid);
+          const a=w*.46,b=h*.44;
+          const ink=dark?"#cebda0":"#927552";
+          if(def.id==="tea_nook" || def.id==="spore_stool"){
+            c.fillStyle=dark?"#755b49":"#dec492";
+            c.strokeStyle=ink;c.lineWidth=.06;
+            c.beginPath();c.ellipse(0,0,a,b,0,0,TAU);c.fill();c.stroke();
+            c.beginPath();c.ellipse(0,-b*.1,a*.78,b*.72,0,0,TAU);
+            c.fillStyle=dark?"#455c52":"#dce8d1";c.fill();c.stroke();
+            if(def.id==="tea_nook"){
+              circle(c,a*.24,-b*.18,b*.34,"#fff8df",ink,.04);
+              circle(c,a*.24,-b*.18,b*.22,"#b4ad6e");
+              line(c,-a*.6,b*.15,-a*.18,b*.05,ink,.04);
+            }else circle(c,0,0,b*.15,ink);
+          }else{
+            c.fillStyle=dark?"#303e3a":"#fbf6e4";c.strokeStyle=ink;c.lineWidth=.046;
+            c.beginPath();c.roundRect(-a,-b,2*a,2*b,.04);c.fill();c.stroke();
+            const leaves=def.id==="geo_art"?3:gene.count;
+            for(let j=0;j<leaves;j++){
+              c.rotate(TAU/leaves);
+              c.fillStyle=j%2?gene.accent:ink;
+              c.beginPath();c.ellipse(0,b*.45,b*.13,b*.38,gene.curve-.5,0,TAU);c.fill();
+            }
+          }
+        }
+        if (cam.z>4 && ["work","storage","art","rest","culture","medical","plant"].includes(def.cat)){
+          c.save();c.scale(.07,.07);
+          cabinInlay(c,artGene(it.fid || host.fid),w*10,h*9,false,dark,0);
+          c.restore();
         }
         c.restore();
       }
@@ -46030,6 +46700,8 @@
       function drawInteriorUnifiedLayers(c, host, dark, fcol) {
         let inter = host?.interior;
         if (!inter) return;
+        const cabinGene=artGene(host.fid);
+        const powerAvailable=(host.entity?.powerOk ?? host.powerOk)!==false && (host.entity?.energy ?? 1)>0;
         let isAlert = W.time - (host.hitAt || -99) < 3.4 || host.hp < (host.maxHp || 100) * 0.52;
         const corridorFloor = dark ? "#24352f" : "#e7ebe2";
         const doorFrameCol = dark ? "#688276" : "#7c9488";
@@ -46042,9 +46714,9 @@
         }
         for (let r of inter.rooms || []) {
           let pal = INTERIOR_PALETTES[r.palette || inter.palette || "ivory_warm"] || INTERIOR_PALETTES.ivory_warm;
-          let blink = r.damaged && Math.sin(W.time * 9) > 0;
+          let blink = r.damaged;
           c.fillStyle = blink
-            ? "rgba(215, 110, 102, 0.38)"
+            ? (dark?"#4c3935":"#e5cdc1")
             : dark
               ? pal.darkFloor
               : pal.floor;
@@ -46059,7 +46731,10 @@
           c.clip();
           c.translate(r.x, r.y);
           const warm = /living|lounge|quarters|botanical|council/.test(r.role);
+          if(cam.z>1.4) cabinInlay(c,cabinGene,r.w-.8,r.h-.8,powerAvailable && !r.damaged,dark,Math.abs(r.x+r.y)*.11);
           const step = warm ? 0.55 : 0.96;
+          if(cabinGene.family===1 || cabinGene.family===3) c.rotate(Math.PI*.25);
+          if(cabinGene.family===2 || cabinGene.family===4) c.rotate(Math.PI*.5);
           if (cam.z > 3.5) {
             for (let i = -r.h * 0.5 + 0.3; i < r.h * 0.5 - 0.15; i += step) {
               line(c, -r.w * 0.5 + 0.18, i, r.w * 0.5 - 0.18, i, warm ? "#a5845e38" : "#6784772c", 0.042);
@@ -46208,8 +46883,9 @@
           c.ellipse(cr.lx + 0.14, cr.ly + 0.18, 0.42 * 1.08, 0.42 * 0.86, 0, 0, TAU);
           c.fill();
           circle(c, cr.lx, cr.ly, 0.42 * 1.85, cCol + "44");
-          circle(c, cr.lx, cr.ly, 0.42 * 1.0, cCol);
-          circle(c, cr.lx - 0.11, cr.ly - 0.12, 0.42 * (cr.role === "captain" ? 0.48 : 0.38), "#fffef6");
+          c.save();c.translate(cr.lx,cr.ly);
+          drawCabinResident(c,cr,cr.fid===host.fid?cabinGene:artGene(cr.fid),cCol,.42,false);
+          c.restore();
         }
         let bd = W.person.board;
         if (bd) {
@@ -46219,15 +46895,21 @@
           }
           // v2.18.0 附近可交互设备/家具/舱门微弱局部高亮
           for (let it of inter.furniture || []) {
-            if (Math.hypot((it.x || 0) - bd.lx, (it.y || 0) - bd.ly) < 3.6) {
-              circle(c, it.x, it.y, 1.45, "rgba(154, 224, 174, 0.14)", "rgba(114, 188, 138, 0.48)", 0.1);
+            if (Math.hypot(it.lx - bd.lx, it.ly - bd.ly) < 1.75) {
+              const def=FURNITURE_DEFS[it.defId];
+              if(def && !decorMode.active){
+                c.save();c.translate(it.lx,it.ly);c.rotate((it.rot||0)*Math.PI*.5);
+                c.strokeStyle=cabinGene.accent;c.lineWidth=.065;
+                c.beginPath();c.roundRect(-def.w*.55,-def.h*.55,def.w*1.1,def.h*1.1,.16);c.stroke();
+                c.restore();
+              }
             }
           }
           // 孢子弹性形变（撞墙/移动轻盈有机反馈）
           c.save();
           c.translate(bd.lx, bd.ly);
           if (bd._squish && bd._squish.t > 0) {
-            bd._squish.t = Math.max(0, bd._squish.t - 0.016);
+            bd._squish.t = clamp(.22-(W.time-(bd._squish.start??0)),0,.22);
             const sq = Math.sin((bd._squish.t / 0.22) * Math.PI) * (bd._squish.amp || 0.2);
             const sa = Math.atan2(bd._squish.ny || 0, bd._squish.nx || 1);
             c.rotate(sa);
@@ -46240,7 +46922,7 @@
           c.ellipse(0.18, 0.24, 0.66, 0.52, 0, 0, TAU);
           c.fill();
           circle(c, 0, 0, 0.42 * 3.1, "rgba(155, 224, 165, 0.46)");
-          circle(c, 0, 0, 0.42 * 1.5, "#f5fff5");
+          drawCabinResident(c,bd,artGene(player.fid),"#f5fff5",.62,true);
           circle(c, -0.18, -0.20, 0.26, "rgba(255, 255, 252, 0.92)");
           c.strokeStyle = "#6aa876";
           c.lineWidth = 0.13;
@@ -46296,6 +46978,24 @@
         }
         c.globalAlpha = 1;
 
+        const bursts=cabinBursts.get(inter);
+        if(bursts){
+          for(let i=bursts.length-1;i>=0;i--){
+            const {item,t,removed}=bursts[i],u=(W.time-t)/.38;
+            if(u>=1){bursts.splice(i,1);continue;}
+            c.save();c.globalAlpha*=1-u;
+            if(removed){
+              c.translate(item.lx,item.ly);c.scale(1-u,1-u);c.translate(-item.lx,-item.ly);
+              drawFurnitureItem(c,item,host,dark,true);
+            }else{
+              for(let j=0;j<cabinGene.count;j++){
+                const a=j*TAU/cabinGene.count,dist=.38+u*.85;
+                circle(c,item.lx+Math.cos(a)*dist,item.ly+Math.sin(a)*dist,.09,cabinGene.energy);
+              }
+            }
+            c.restore();
+          }
+        }
         // 布置模式门道净空提示与放置预览
         if (decorMode.active) {
           c.save();
@@ -46316,7 +47016,10 @@
               let ok = !!(rm && validateFurniturePlacement(inter, rm, def, hx, hy, decorMode.rot).ok);
               let rw = decorMode.rot % 2 === 1 ? def.h : def.w,
                 rh = decorMode.rot % 2 === 1 ? def.w : def.h;
-              c.fillStyle = ok ? "rgba(126,204,144,0.34)" : "rgba(224,114,104,0.34)";
+              c.save();c.globalAlpha*=.72;
+              drawFurnitureItem(c,{defId:def.id,lx:hx,ly:hy,roomId:rm?.id,rot:decorMode.rot,fid:player.fid},host,dark,true);
+              c.restore();
+              c.fillStyle = ok ? "rgba(126,204,144,0.16)" : "rgba(224,114,104,0.34)";
               c.strokeStyle = ok ? "#66b87c" : "#d46a60";
               c.lineWidth = 0.2;
               c.beginPath();
@@ -46358,9 +47061,9 @@
         const hKey = (host.kind || "ent") + ":" + host.id;
         if (_cutawayAnim.hostKey !== hKey) {
           _cutawayAnim.hostKey = hKey;
-          _cutawayAnim.alpha = 0.15;
+          _cutawayAnim.alpha = 0.15; _cutawayAnim.start=W.time;
         }
-        _cutawayAnim.alpha = Math.min(1, _cutawayAnim.alpha + 0.085);
+        _cutawayAnim.alpha = 1-.85*Math.pow(1-clamp((W.time-(_cutawayAnim.start??0))/.36,0,1),3);
 
         c.fillStyle = dark ? "rgba(18, 29, 25, 0.92)" : "rgba(233, 240, 230, 0.93)";
         c.strokeStyle = fcol + "aa";
@@ -46939,6 +47642,8 @@
           }
         }
 
+        CELESTIAL_ART.drawCivicMantle(c,artGene(s.fid),65,30,CELESTIAL_ART.palette(fcol,dark,false),
+          CELESTIAL_ART.getLOD(s.boundR||40),s.energy>3,W.time,s.a||0);
         // 2. 主体舰壳（4 款差异化剪影与精细纹理）
         c.save();
         c.globalAlpha = isCutaway ? 0.46 : 0.96;
@@ -47188,9 +47893,9 @@
           const hKey = "ship:" + s.id;
           if (_cutawayAnim.hostKey !== hKey) {
             _cutawayAnim.hostKey = hKey;
-            _cutawayAnim.alpha = 0.15;
+            _cutawayAnim.alpha = 0.15; _cutawayAnim.start=W.time;
           }
-          _cutawayAnim.alpha = Math.min(1, _cutawayAnim.alpha + 0.085);
+          _cutawayAnim.alpha = 1-.85*Math.pow(1-clamp((W.time-(_cutawayAnim.start??0))/.36,0,1),3);
           c.save();
           c.globalAlpha = _cutawayAnim.alpha;
           let activeHost = getActiveInteriorHost();
@@ -47214,9 +47919,9 @@
         const hKey = "ship:" + s.id;
         if (_cutawayAnim.hostKey !== hKey) {
           _cutawayAnim.hostKey = hKey;
-          _cutawayAnim.alpha = 0.15;
+          _cutawayAnim.alpha = 0.15; _cutawayAnim.start=W.time;
         }
-        _cutawayAnim.alpha = Math.min(1, _cutawayAnim.alpha + 0.085);
+        _cutawayAnim.alpha = 1-.85*Math.pow(1-clamp((W.time-(_cutawayAnim.start??0))/.36,0,1),3);
 
         // 计算舱室群包围范围，确保真实船壳包裹内部空间且严格保持叶瓣/楔形船体轮廓
         let minX = -8, maxX = 10, minY = -6, maxY = 6;
@@ -47233,6 +47938,8 @@
         c.save();
         c.rotate(s.a || 0);
 
+        CELESTIAL_ART.drawCivicMantle(c,artGene(s.fid),bodyLen,wingSpan,CELESTIAL_ART.palette(fcol,dark,false),
+          3,s.energy>3,W.time,s.a||0);
         // Layer 1: 真实普通舰船叶瓣楔形外轮廓（非矩形、非行星母舰）
         c.save();
         c.beginPath();
@@ -47465,6 +48172,28 @@
       let ugParticles = [];
       let ctxTarget = null; // { kind: 'planet'|'facility', planetId, facId? }
 
+      // The hull keeps its own angular momentum; aiming and linear drift are independent.
+      function turnHull(ship, heading, dt, limit) {
+        if (!(dt > 0) || !Number.isFinite(heading)) return;
+        let angle = Number.isFinite(ship.a) ? ship.a : heading;
+        let rate = Number.isFinite(ship.yawRate) ? ship.yawRate : 0;
+        const acceleration = limit * (1.35 + limit * .65);
+        const duration = Math.min(dt, 2);
+        const steps = Math.ceil(duration * 60);
+        const h = duration / steps;
+        for (let i = 0; i < steps; i++) {
+          const error = angleDiff(angle, heading);
+          const stoppingSpeed = Math.sqrt(2*acceleration*Math.abs(error));
+          const cap = Math.min(limit,stoppingSpeed);
+          const target = clamp(error * (1.8 + limit), -cap, cap);
+          const next = rate + clamp(target - rate, -acceleration * h, acceleration * h);
+          angle += (rate + next) * .5 * h;
+          rate = next;
+        }
+        ship.a = Math.atan2(Math.sin(angle), Math.cos(angle));
+        ship.yawRate = Math.abs(rate) < .00001 ? 0 : rate;
+      }
+
       function angleDiff(from, to) {
         return Math.atan2(Math.sin(to - from), Math.cos(to - from));
       }
@@ -47484,8 +48213,8 @@
         return W.matMarket;
       }
       function planetInvCap(p) {
-        let depots = (p.facilities || []).filter((f) => f.type === "depot" && (f.hp ?? 100) > 0).reduce((a, f) => a + (f.level || 1), 0);
-        let ports = (p.facilities || []).filter((f) => f.type === "spaceport" && (f.hp ?? 100) > 0).length;
+        let depots = (p.facilities || []).filter((f) => f.type === "depot" && !(f.commissionAt>W.time) && (f.hp ?? 100) > 0).reduce((a, f) => a + (f.level || 1), 0);
+        let ports = (p.facilities || []).filter((f) => f.type === "spaceport" && !(f.commissionAt>W.time) && (f.hp ?? 100) > 0).length;
         let orbDepots = (W.orbitalStations || []).filter((st) => st.planetId === p.id && st.stage >= 4 && st.hp > 0 && (st.type === "orbital_depot" || st.type === "orbital_station")).length;
         return 120 + depots * 90 + ports * 50 + orbDepots * 140;
       }
@@ -47960,6 +48689,8 @@
           status: type === "surface_shipyard" ? "船坞待命" : "运转中",
         };
         facObj._bornAt = W.time;
+        facObj.commissionAt = W.time + (type==="surface_shipyard"?6:3);
+        facObj.status = "装配中";
         p.facilities.push(facObj);
         levelPlanetTerrain(p, angle, 3);
         if (typeof LIVING_MOTION !== "undefined") {
@@ -47991,8 +48722,8 @@
           });
         }
         if (byPlayer) {
-          logEvent(p.name + " 建成" + def.name + "。", "工业");
-          toast("已建成 " + def.name);
+          logEvent(p.name + " 开工建设" + def.name + "。", "工业");
+          toast(def.name + " 已开始装配");
         }
         return { ok: true, facility: facObj };
       }
@@ -48010,6 +48741,7 @@
         if (!p || !sp || W.person.mode !== "spore" || sp.planetId !== p.id) return false;
         let fc = (p.facilities || []).find((x) => x.id === facId);
         if (!fc) return false;
+        if (fc.commissionAt>W.time) {toast("设施仍在装配中");return false;}
         clearAllPlayerBoosts();
         sp.angle = fc.angle;
         sp.walkTargetAngle = null;
@@ -48033,18 +48765,28 @@
       }
 
       // 舰船降落地表并切出孢子人物 / 重新登舰
-      function landAndExitToSpore(p) {
+      function landAndExitToSpore(p, arrival = null) {
         let s = player;
         if (!p || p.gas) return false;
         ensurePlanetIndustry(p);
-        let landAngle = findFlatLandingAngle(p, Math.atan2(s.y - p.y, s.x - p.x));
+        const bearing = Math.atan2(s.y - p.y, s.x - p.x);
+        const landAngle = arrival?.angle ?? findFlatLandingAngle(p, bearing);
+        if (!arrival) {
+          if (s.surfaceTransit) return true;
+          const clearance = dist(s,p) - getPlanetSurfaceR(p,bearing);
+          s.surfaceTransit = { id:p.id, start:bearing, angle:landAngle, clearance, elapsed:0,
+            duration:clamp(.9 + Math.max(0,clearance)/115, .9, 4), ascent:false };
+          s.nav = false;
+          UIManager.close();
+          return true;
+        }
         let landSurfR = getPlanetSurfaceR(p, landAngle);
         s.landedPlanetId = p.id;
         s.landedAngle = landAngle;
         s.x = p.x + Math.cos(landAngle) * (landSurfR + 6.5);
         s.y = p.y + Math.sin(landAngle) * (landSurfR + 6.5);
         s.vx = s.vy = 0;
-        s.a = landAngle;
+        delete s.surfaceTransit;
         s.nav = false;
         s.command = false;
         W.person.site = p.id;
@@ -48061,9 +48803,10 @@
           trail: [],
         };
         cam.follow = true;
-        let spawnSporeSurfR = getPlanetSurfaceR(p, landAngle + 0.09);
-        cam.x = p.x + Math.cos(landAngle + 0.09) * (spawnSporeSurfR + 2.1);
-        cam.y = p.y + Math.sin(landAngle + 0.09) * (spawnSporeSurfR + 2.1);
+
+        // The follow camera tracks the spore along the surface from the airlock.
+        W.person.spore.angle = landAngle;
+        W.person.spore.walkTargetAngle = landAngle + .09;
         cam.want = 3.4;
         ctxTarget = null;
         UIManager.close();
@@ -48098,11 +48841,8 @@
         if (p) {
           let a = s.landedAngle ?? Math.atan2(s.y - p.y, s.x - p.x);
           let surfR = Math.max(p.r, getPlanetSurfaceR(p, a));
-          s.x = p.x + Math.cos(a) * (surfR + shipBodyRadius(s) + 28);
-          s.y = p.y + Math.sin(a) * (surfR + shipBodyRadius(s) + 28);
-          s.vx = Math.cos(a) * 36;
-          s.vy = Math.sin(a) * 36;
-          s.a = a;
+          s.surfaceTransit = { id:p.id, start:a, angle:a, clearance:dist(s,p)-getPlanetSurfaceR(p,a),
+            finish:surfR-getPlanetSurfaceR(p,a)+shipBodyRadius(s)+28, elapsed:0, duration:1.15, ascent:true };
           let _tCol = (palettes[(p.style || 0) % 3] || palettes[0])[2];
           emitCollisionFeedback({
             key: "takeoff_" + p.id,
@@ -48148,7 +48888,7 @@
         for (let fc of p.facilities) {
           if ((fc.hp ?? 100) <= 0) continue;
           let def = FAC_DEFS[fc.type];
-          if (!def) continue;
+          if (!def || fc.commissionAt > W.time) continue;
           if (def.powerGen) facPowerGen += def.powerGen * (fc.level || 1) * (fc.boostedByPlayer ? 1.8 : 1);
           if (fc.type === "civ_core") coreBonus += 0.15 * (fc.level || 1);
         }
@@ -48162,7 +48902,7 @@
         for (let fc of p.facilities) {
           if ((fc.hp ?? 100) <= 0) continue;
           let def = FAC_DEFS[fc.type];
-          if (!def) continue;
+          if (!def || fc.commissionAt > W.time) continue;
           let mult = fc.boostedByPlayer ? 5 : 1;
           totalUse += (def.power || 0) * mult;
         }
@@ -48182,7 +48922,7 @@
         let activeProducers = 0;
         for (let fc of p.facilities) {
           let def = FAC_DEFS[fc.type];
-          if (!def) continue;
+          if (!def || fc.commissionAt > W.time) continue;
           // 严格确保只有玩家当前正在协作的单个工厂获得 5×
           let inFacMode =
             W.person.mode === "spore" ||
@@ -48218,6 +48958,7 @@
               hidden.sort((a, b) => a.depth - b.depth);
               let found = hidden[0];
               found.discovered = true;
+              if (inView(p,p.r+80)) LIVING_MOTION.triggerScan(p,null);
               if (p.owner === player.fid) toast(p.name + " 探明新矿脉：" + ORE_DEFS[found.type].name + "（储量 " + Math.round(found.reserve) + "）");
               if (found.type === "rare" || found.type === "prism") {
                 emitWorldEvent("vein_discovered", {
@@ -48551,6 +49292,10 @@
             if (!Number.isFinite(sp.speed) || sp.speed > 0.42 || sp.speed < 0.05) {
               sp.speed = 0.14 + (Math.abs(Math.sin((sp.phase || 1) * 3.1)) * 0.12);
             }
+            if(sp.hatchAt!=null){
+              if(W.time-sp.hatchAt<1.4)continue;
+              delete sp.hatchAt;delete sp.hatchX;delete sp.hatchY;
+            }
             const resting = sp.ecoTask === "rest" || sp.ecoTask === "eat" || sp.ecoTask === "drink";
             if (!resting) {
               // v2.34.0 地表孢子居民个人空间避让与拥挤让行
@@ -48661,18 +49406,25 @@
           // 使用完整形变路径填充半透明地层剖面蒙版，彻底杜绝地形高于 p.r 时被正方形 fillRect 裁出直线断层
           ctx.fillStyle = W.ui.dark ? "rgba(18, 28, 25, 0.52)" : "rgba(240, 243, 236, 0.48)";
           ctx.fill();
-          // 同心浅/深地层刻度线
-          ctx.strokeStyle = W.ui.dark ? "rgba(190,210,196,0.14)" : "rgba(70,96,82,0.14)";
-          ctx.lineWidth = 0.6;
-          for (let ring of [0.48, 0.78]) {
+          // Cutaway bands use the world's strata bounds, with local folding at each interface.
+          for (let i=STRATA_TEMPLATES.length-1;i>=0;i--) {
+            const layer=STRATA_TEMPLATES[i];
             ctx.beginPath();
-            for(let k=0;k<=96;k++){
-              const a=k*TAU/96;
-              const folding=.025*Math.sin(3*a+p.r*.017)+.021*Math.cos(5*a+ring*2)+.012*Math.sin(8*a+ring);
-              const d=getPlanetSurfaceR(p,a)*(ring+folding);
-              ctx[k?"lineTo":"moveTo"](Math.cos(a)*d,Math.sin(a)*d);
+            for(const inner of [false,true]){
+              const depth=inner?layer.maxD:layer.minD;
+              if(depth>=1)continue;
+              for(let k=0;k<144;k++){
+                const a=k*TAU/144;
+                const fold=(.026*Math.sin(3*a+p.r*.017)+.014*Math.cos(7*a+depth*2)+.006*Math.sin(13*a+depth))*Math.sin(depth*Math.PI);
+                const r=getPlanetSurfaceR(p,a)*(1-depth+fold);
+                ctx[k?"lineTo":"moveTo"](Math.cos(a)*r,Math.sin(a)*r);
+              }
+              ctx.closePath();
             }
-            ctx.closePath();
+            ctx.fillStyle=layer.color;
+            ctx.fill("evenodd");
+            ctx.strokeStyle=W.ui.dark?"#d5f0dc1a":"#31574519";
+            ctx.lineWidth=.42;
             ctx.stroke();
           }
           for (const cv of p.caverns || []) {
@@ -48816,15 +49568,22 @@
             const slopeAng = Math.atan(getTerrainSlope(p, sp.angle)) * 0.85;
             const sx = Math.cos(sp.angle) * surfR,
               sy = Math.sin(sp.angle) * surfR;
-            const hop = (sp.ecoTask === "rest" ? 0 : Math.abs(Math.sin(sp.phase)) * 0.42);
+            if(!inView({x:p.x+sx,y:p.y+sy},sp.hatchAt!=null?180:9)) continue;
+            const settled=["rest","eat","drink"].includes(sp.ecoTask) || sp.yieldT>0;
+            const hop = settled?0:Math.abs(Math.sin(sp.phase)) * 0.42;
             const bodyY = -(1.85 + hop);
             ctx.save();
-            ctx.translate(sx, sy);
+            const hatch=sp.hatchAt==null?1:clamp((W.time-sp.hatchAt)/1.4,0,1);
+            const fall=hatch*hatch*(3-2*hatch);
+            const dx=(sp.hatchX??sx)-sx,dy=(sp.hatchY??sy)-sy;
+            ctx.translate(sx+dx*(1-fall),sy+dy*(1-fall));
             ctx.rotate(sp.angle + Math.PI / 2 - slopeAng);
+            ctx.translate(Math.sin(hatch*TAU)*3,0);
+            ctx.scale(.66+.34*fall,.66+.34*fall);
             // 贴地柔和接触阴影
             ctx.fillStyle = W.ui.dark ? "rgba(8, 16, 13, 0.42)" : "rgba(30, 52, 42, 0.22)";
             ctx.beginPath();
-            ctx.ellipse(0, 0.2, 2.1 - hop * 0.4, 0.7, 0, 0, TAU);
+            ctx.ellipse(0, 0.2, (2.1 - hop * 0.4)*fall, .7*fall, 0, 0, TAU);
             ctx.fill();
             // 柔和生态微光（告别无主星球暗灰黑影感）
             const ag = ctx.createRadialGradient(0, bodyY, 0.3, 0, bodyY, 4.2);
@@ -48835,19 +49594,36 @@
             // 半透明有机孢子囊与清透内核
             ctx.save();
             ctx.translate(0, bodyY);
-            ctx.rotate(Math.sin(sp.phase) * 0.14);
-            ctx.beginPath();
-            ctx.ellipse(0, 0, 1.55, 1.85, 0, 0, TAU);
-            ctx.fillStyle = aiSporeTint + "66";
-            ctx.fill();
-            ctx.strokeStyle = aiSporeTint;
-            ctx.lineWidth = 0.42;
-            ctx.stroke();
-            circle(ctx, 0, -0.1, 1.05, "#eefbf2");
-            // 细小灵动触须
-            let sw = Math.sin(sp.phase) * 0.75;
-            line(ctx, -0.5, -1.5, -1.2 + sw * 0.35, -3.0, aiSporeTint + "cc", 0.45);
-            line(ctx, 0.5, -1.5, 1.2 - sw * 0.35, -3.0, aiSporeTint + "cc", 0.45);
+            const dna=(sp.fid||p.owner)?artGene(sp.fid||p.owner):null;
+            const task=sp.ecoTask;
+            const wave=Math.sin(sp.phase*(dna?.pace||1));
+            const vitality=clamp((sp.vitals?.health??100)/100,0,1);
+            const crouch=task==="rest"?.33:task==="drink"?.16:0;
+            const tilt=task==="drink"?.55:task==="harvest"?.42:task==="work"?.22:.1;
+            ctx.rotate((sp.dir||1)*tilt*(settled?.9:wave));
+            ctx.translate(0,crouch*1.55);
+            ctx.scale(1+crouch*.5-wave*.05,1-crouch+wave*.05);
+            ctx.beginPath();ctx.moveTo(0,-2.05);
+            ctx.bezierCurveTo(1.8,-1.45,2.55,1.4,0,1.8);
+            ctx.bezierCurveTo(-2.55,1.4,-1.8,-1.45,0,-2.05);
+            ctx.fillStyle=aiSporeTint+"85";ctx.fill();
+            ctx.strokeStyle=vitality<.4?"#b97962":aiSporeTint;ctx.lineWidth=.32;ctx.stroke();
+            const fringe=2+(dna?.family??0)%3;
+            for(let j=0;j<fringe;j++){
+              const dir=j/(fringe-1)*2-1;
+              const endX=dir*(1.4+wave*.2)+wave*.35;
+              const endY=-2.7-Math.cos(j+sp.phase)*.35;
+              ctx.beginPath();ctx.moveTo(dir*.53,-1.4);
+              ctx.quadraticCurveTo(dir*1.32,-2.15,endX,endY);
+              ctx.lineWidth=.26;ctx.stroke();
+              circle(ctx,endX,endY,.23,dna?.energy||"#dcf9ed");
+            }
+            circle(ctx,0,.02,.68+vitality*.25,dna?.energy||"#eefbf2");
+            circle(ctx,-.22,-.15,.4,"#fffcf0");
+            if(task==="drink"||task==="eat"||task==="harvest"){
+              const swallow=.5+.5*wave;
+              circle(ctx,(sp.dir||1)*(1.7-swallow),1.25-swallow,.48*(1-swallow*.6),task==="drink"?"#95d5ec":"#f4c782");
+            }
             ctx.restore();
             ctx.restore();
           }
@@ -49455,12 +50231,15 @@
           }
         return [...out.values()];
       }
+      function growModule(s, mod) {
+        mod._bornAt = W.time;
+        s.mods.push(mod);
+        if (W.time > .5 && inView(s,180)) LIVING_MOTION.triggerModuleGrow(s,mod,card(mod.card));
+      }
       function install(s, c) {
         s.layoutRev = (s.layoutRev || 0) + 1;
         let a = slots(s).sort((p, q) => p.x * p.x + p.y * p.y - q.x * q.x - q.y * q.y)[0];
-        const newMod = { card: c, ...a, a: 0, _bornAt: W?.time ?? 0 };
-        s.mods.push(newMod);
-        if (typeof LIVING_MOTION !== "undefined" && W?.time > 0.5) LIVING_MOTION.triggerModuleGrow(s, newMod, card(c));
+        growModule(s,{card:c,...a,a:0});
       }
       function construct(s, design) {
         for (let item of design) {
@@ -49810,11 +50589,57 @@
         neighborCache.set(key, a);
         return a;
       }
+      // Local x is the actual visible beam segment. Transverse ornament never changes reach.
+      function drawAffinityBeam(c, gene, len, phase, weight=1) {
+        if (!gene || !(len>0) || phase>=1) return;
+        const u=clamp(phase,0,1), pulse=1-u*u;
+        const w=weight*(.5+.5*pulse);
+        const family=gene.family, drift=gene.pace*u;
+        c.save();
+        c.scale(1,w);
+        c.globalAlpha*=pulse;
+        const ribbon=c.createLinearGradient(0,-3,0,3);
+        ribbon.addColorStop(0,gene.accent+"00");
+        ribbon.addColorStop(.26,gene.accent+"94");
+        ribbon.addColorStop(.5,"#fffef6");
+        ribbon.addColorStop(.74,gene.energy+"be");
+        ribbon.addColorStop(1,gene.energy+"00");
+        c.fillStyle=ribbon;
+        c.fillRect(0,-3,len,6);
+        c.strokeStyle=gene.accent;
+        c.lineWidth=.53;
+        c.beginPath();
+        const knots=Math.max(2,Math.min(gene.count,Math.floor(len/16)));
+        for (const side of [-1,1]) {
+          c.moveTo(0,0);
+          for(let k=0;k<knots;k++) {
+            const x=k*len/knots,d=len/knots;
+            const h=side*(2.6+gene.curve*2+Math.sin(k+drift*6)*.7);
+            if (family===0) c.quadraticCurveTo(x+d*.24,h,x+d,0);
+            if (family===1) c.bezierCurveTo(x+d*.27,h,x+d*.73,-h,x+d,0);
+            if (family===2) c.bezierCurveTo(x+d*.1,h*.7,x+d*.9,h*.7,x+d,0);
+            if (family===3) {c.lineTo(x+d*.3,h*.55);c.lineTo(x+d,0);}
+            if (family===4) c.quadraticCurveTo(x+d*.55,h*(k%2?-1:1),x+d,0);
+            if (family===5) {c.lineTo(x+d*.5,0);c.lineTo(x+d*.85,h*.6);c.moveTo(x+d,0);}
+          }
+        }
+        c.stroke();
+        line(c,0,0,len,0,"#fffffc",1.05);
+        for(let i=0;i<knots;i++) {
+          const x=len*((i+drift*2)%knots)/knots;
+          c.fillStyle="#fffef3";
+          c.beginPath();
+          c.ellipse(x,0,Math.min(len*.04,4),1.23,0,0,TAU);
+          c.fill();
+        }
+        c.restore();
+      }
+
       function effect(kind, a, b, color) {
         if (fx.length < 350 && dist(a, cam) < 2000 / Math.max(0.3, cam.z))
-          fx.push({ kind, x: a.x, y: a.y, tx: b.x, ty: b.y, color, t: 0.45 });
+          fx.push({ kind, x: a.x, y: a.y, tx: b.x, ty: b.y, color, fid:a.fid, opticalType:a.opticalType, t: kind==="prismDischarge"?.65:.45 });
       }
-      function damage(s, t, n) {
+      function damage(s, t, n, contact=null) {
         // v2.24.0 · 公平挑战：移除 AI 伤害倍率作弊，难度完全通过战略规划、情报、协同与改装适应体现
         if (!t || t.hp <= 0) return;
         let u = refMods(t),
@@ -49831,12 +50656,13 @@
           t.allyAssistAt = W.time;
         }
         if (t.reflect > W.time && t.shield > 0) s.hp = Math.max(1, s.hp - n * 0.4);
+        const bearing = contact ? Math.atan2(contact.y-t.y,contact.x-t.x) : Math.atan2(s.y-t.y,s.x-t.x);
         const prevShield = t.shield || 0;
         let absorb = Math.min(prevShield, n);
         t.shield -= absorb;
         t.hp -= n - absorb;
         if (prevShield > 1 && t.shield <= 0.01 && typeof LIVING_MOTION !== "undefined") {
-          LIVING_MOTION.triggerShieldBreak(t, Math.atan2(t.y - s.y, t.x - s.x));
+          LIVING_MOTION.triggerShieldBreak(t, bearing);
         }
         if (absorb > 0) {
           t.shieldHitAt = W.time;
@@ -49848,7 +50674,7 @@
           emitDynamicLight({ x: t.x, y: t.y, r: t.isPlanetary ? 240 : 115, color: "#ffe2a8", intensity: t.isPlanetary ? 1.25 : 0.92, life: t.isPlanetary ? 0.9 : 0.52, kind: "explode", priority: 2 });
         }
         if (typeof LivingCivEngine !== "undefined" && LivingCivEngine) LivingCivEngine.onShipDamaged(s, t, n, t.hp <= 0);
-        if (n - absorb > 0.5 && (t.isPlanetary || t.mods?.length > 1)) applyModuleDamage(t, n - absorb, s?.x, s?.y);
+        if (n - absorb > 0.5 && (t.isPlanetary || t.mods?.length > 1)) applyModuleDamage(t, n - absorb, contact?.x ?? s.x, contact?.y ?? s.y);
         // 虚拟舰长紧急求援触发（基于真实受击与濒危血量，绝不虚构）
         if (
           t !== player &&
@@ -49911,7 +50737,7 @@
           fx.length < 350 &&
           (s === player || t === player || dist(t, cam) < 1600 / Math.max(0.3, cam.z))
         ) {
-          const impAng = Math.atan2(t.y - s.y, t.x - s.x);
+          const impAng = bearing - Math.PI;
           if (s && s.mods) s._visRecoil = Math.min(1.6, (s._visRecoil || 0) + 0.55);
           if (absorb > 0) {
             t.shieldHitAngle = impAng + Math.PI;
@@ -49919,8 +50745,9 @@
           }
           fx.push({
             kind: absorb > 0 ? "shieldRip" : "impact",
-            x: t.x,
-            y: t.y,
+            fid:t.fid, targetId:t.id, radius:t.boundR||10, bearing,
+            x: contact?.x ?? t.x,
+            y: contact?.y ?? t.y,
             tx: impAng,
             ty: n,
             color: absorb > 0 ? "#8dbec7" : fac(s.fid)?.color || "#a89882",
@@ -50651,14 +51478,32 @@
             s.landedPlanetId = null;
             s.landedAngle = null;
           }
-          if (s.landedPlanetId) {
+          if (s === player && s.surfaceTransit) {
+            const tr = s.surfaceTransit, planet = get(tr.id);
+            if (planet && !planet.gas && !planet.destroyed) {
+              tr.elapsed += d;
+              const u = clamp(tr.elapsed / tr.duration, 0, 1);
+              const f = u*u*(3-2*u);
+              const a = tr.start + angleDiff(tr.start,tr.angle)*f;
+              const clearance = tr.clearance + ((tr.ascent ? tr.finish : 6.5)-tr.clearance)*f;
+              const r = getPlanetSurfaceR(planet,a) + clearance;
+              const x = planet.x + Math.cos(a)*r, y = planet.y + Math.sin(a)*r;
+              s.vx = (x-s.x)/Math.max(d,.001); s.vy = (y-s.y)/Math.max(d,.001);
+              s.x=x; s.y=y;
+              turnHull(s,a,d,STARSEA_NAV.getProfile(s).turnRate);
+              if (u >= 1) {
+                delete s.surfaceTransit;
+                if (!tr.ascent) landAndExitToSpore(planet,tr);
+              }
+            } else delete s.surfaceTransit;
+          } else if (s.landedPlanetId) {
             let lp = get(s.landedPlanetId);
             if (lp && !lp.gas) {
               let la = s.landedAngle ?? 0;
               s.x = lp.x + Math.cos(la) * (getPlanetSurfaceR(lp,la) + 6.5);
               s.y = lp.y + Math.sin(la) * (getPlanetSurfaceR(lp,la) + 6.5);
               s.vx = s.vy = 0;
-              s.a = la;
+              turnHull(s, la, d, STARSEA_NAV.getProfile(s).turnRate);
             } else {
               s.landedPlanetId = null;
             }
@@ -50668,11 +51513,15 @@
             if (navProf && typeof STARSEA_NAV !== "undefined") {
               STARSEA_NAV.applyKinematics(s, dx, dy, d, navProf);
             } else {
-              s.vx += (dx - s.vx) * Math.min(1, d * 2.7);
-              s.vy += (dy - s.vy) * Math.min(1, d * 2.7);
-              if (s === player ? (auto || mx || my || (W.time > (s._recoilUntil || 0) && Math.hypot(s.vx, s.vy) > 6)) : Math.hypot(s.vx, s.vy) > 1) {
-                s.a = Math.atan2(s.vy, s.vx);
-              }
+              const profile = STARSEA_NAV.getProfile(s);
+              const throttle = Math.hypot(dx, dy);
+              const heading = throttle > 1 ? Math.atan2(dy, dx) : s.a;
+              turnHull(s, heading, d, profile.turnRate);
+              // Lateral jets can brake immediately, but full thrust needs alignment.
+              const alignment = .36 + .64 * Math.max(0,Math.cos(angleDiff(s.a,heading)));
+              const blend = 1-Math.exp(-d*Math.min(2.85,profile.accel));
+              s.vx += (dx*alignment - s.vx)*blend;
+              s.vy += (dy*alignment - s.vy)*blend;
             }
             s.x += s.vx * d;
             s.y += s.vy * d;
@@ -50746,14 +51595,14 @@
         for (let b of W.shots) {
           if (b.life <= 0) continue;
           let t = get(b.target),
-            s = get(b.owner),
+            s = get(b.owner ?? b.ownerId),
             bfid = b.fid || s?.fid || null;
           b.life -= dt;
           if (t && b.kind !== "railgun" && !b.bombardPlanetId) {
             let a = Math.atan2(t.y - b.y, t.x - b.x);
             b.a += Math.atan2(Math.sin(a - b.a), Math.cos(a - b.a)) * Math.min(1, dt * 6);
           }
-          let v = b.kind === "railgun" ? 410 : b.kind === "mega" ? 260 : b.kind === "drone" ? 145 : 220;
+          let v = b.v || (b.kind === "railgun" ? 410 : b.kind === "mega" ? 260 : b.kind === "drone" ? 145 : 220);
           let x0 = b.x,
             y0 = b.y,
             x1 = x0 + Math.cos(b.a) * v * dt,
@@ -50874,7 +51723,11 @@
               hitShip.shield = Math.max(0, hitShip.shield - b.dmg * 0.3);
               continue;
             }
-            if (s) damage(s, hitShip, b.dmg);
+            if (inView(hitShip,80) && (hitShip._contactLightAt??0)<=W.time) {
+              hitShip._contactLightAt=W.time+.09;
+              emitDynamicLight({x:b.x,y:b.y,r:42,color:hitShip.shield>0?"#b9e4df":"#efd8b0",intensity:.52,life:.26,kind:"salvo_contact"});
+            }
+            if (s?.mods) damage(s, hitShip, b.dmg, b);
             else hitShip.hp = Math.max(0, hitShip.hp - b.dmg);
             if (b.vuln) hitShip.exposed = W.time + 3;
             // 受击动量反馈与爆炸冲击波
@@ -50965,7 +51818,16 @@
           }
         }
         if (W.person.mode !== "space") walk(dt);
-        for (let e of fx) e.t -= dt;
+        for (const e of fx) {
+          e.t-=dt;
+          if(e.kind!=="debrisShard" && e.kind!=="colSpark") continue;
+          const damping=Math.pow(e.kind==="debrisShard"?.955:.92,dt/.016);
+          e.x+=(e.vx||0)*dt;
+          e.y+=(e.vy||0)*dt;
+          e.vx=(e.vx||0)*damping;
+          e.vy=(e.vy||0)*damping;
+          if(e.kind==="debrisShard") e.a=(e.a||0)+(e.va||0)*dt;
+        }
         fx = fx.filter((e) => e.t > 0);
         for (let pt of pollen) {
           pt.x += pt.vx * dt;
@@ -51071,9 +51933,9 @@
           }
         }
       }
-      function fireMounts(s, t, es, manual = false, onlyCard=null) {
-        if (s.cd > 0 || s.energy < 3 || (!t && !manual)) return;
-        let end = t || { x: s.x + Math.cos(s.aim) * 175, y: s.y + Math.sin(s.aim) * 175 },
+      function fireMounts(s, t, es, manual = false, onlyCard=null, selection=null, aimPoint=null) {
+        if (s.cd > 0 || s.energy < 3 || (!t && !manual) || selection?.size===0) return;
+        let end = t || aimPoint || { x: s.x + Math.cos(s.aim) * 175, y: s.y + Math.sin(s.aim) * 175 },
           a = Math.atan2(end.y - s.y, end.x - s.x);
         s.aim = a;
         let hit = 0;
@@ -51081,13 +51943,14 @@
         let { types: types, params: p } = refMods(s);
         for (let m of s.mods) {
           let c = card(m.card);
-          if (onlyCard && c?.id!==onlyCard)continue;
+          if (onlyCard && c?.id!==onlyCard || selection && !selection.has(m))continue;
           if (!c || m.hp <= 0 || m.functional === false || ["passive", "skill"].includes(c.branch)) continue;
           let n = c.params || {},
             type = c.effectType,
             x = m.x * (s.isPlanetary ? 9.5 : 10),
             y = m.y * 8.5,
             o = {
+              fid:s.fid, opticalType:type,
               x: s.x + x * Math.cos(s.a) - y * Math.sin(s.a),
               y: s.y + x * Math.sin(s.a) + y * Math.cos(s.a),
             };
@@ -51110,7 +51973,7 @@
             if(s.energy<10+hit+3 || m.readyAt>W.time)continue;
             s.energy-=10;m.readyAt=W.time+2;m._fireAt=W.time;
             (W.fields??=[]).push({mode:"cut",owner:s.id,index:s.mods.indexOf(m),x:o.x,y:o.y,angle:Math.atan2(end.y-o.y,end.x-o.x)-s.a,r:86,left:.8,age:0});
-            hit++;continue;
+            m._fireAt = W.time; selection?.get(m)?.(); hit++;continue;
           }
           if(type==="engineering_field"){
             const eNeed = n.energyCost || 8;
@@ -51124,7 +51987,7 @@
             if (inView(fxPos, 140)) {
               emitDynamicLight({ x: fxPos.x, y: fxPos.y, r: (n.radius || 70) * 0.7, color: n.fieldMode === "emp" ? "#8cc4df" : n.fieldMode === "shred" ? "#d9a282" : n.fieldMode === "mine" ? "#e5c37a" : "#96cbb8", intensity: 0.42, life: 0.28, kind: "field_" + n.fieldMode });
             }
-            hit++;
+            m._fireAt = W.time; selection?.get(m)?.(); hit++;
             continue;
           }
           if (type === "pulse_laser") {
@@ -51145,7 +52008,7 @@
               if (occ) impactPlanetSurface(occ.planet, occ.angle, dmg * 0.4, "beam", s.fid);
               else if (t) damage(s, t, dmg * 0.48);
             }
-            hit++;
+            m._fireAt = W.time; selection?.get(m)?.(); hit++;
             continue;
           }
           if (type === "prism_focus") {
@@ -51167,7 +52030,7 @@
               const bonus = t.shield > 0 ? (n.shieldMult || 1.65) : 1.05;
               damage(s, t, dmg * bonus);
             }
-            hit++;
+            m._fireAt = W.time; selection?.get(m)?.(); hit++;
             continue;
           }
           if (type === "spectrum_fan") {
@@ -51187,11 +52050,11 @@
             for (const q of es) {
               if (q.hp <= 0 || !hostile(s.fid, q.fid)) continue;
               const dQ = dist(o, q);
-              if (dQ <= rangeS && Math.abs(angleDiff(baseA, Math.atan2(q.y - o.y, q.x - o.x))) <= halfArc + 0.08) {
+              if (dQ <= rangeS && Math.abs(angleDiff(baseA, Math.atan2(q.y - o.y, q.x - o.x))) <= halfArc + 0.08 && !raycastSolidPlanets(o.x,o.y,q.x,q.y)) {
                 damage(s, q, dmg * 0.85);
               }
             }
-            hit++;
+            m._fireAt = W.time; selection?.get(m)?.(); hit++;
             continue;
           }
           if (type === "heavy_kinetic") {
@@ -51207,7 +52070,7 @@
               splash: 14, color: "#e5d7b2",
             });
             s.vx -= Math.cos(angK) * 1.8; s.vy -= Math.sin(angK) * 1.8;
-            hit++;
+            m._fireAt = W.time; selection?.get(m)?.(); hit++;
             continue;
           }
           if (type === "heavy_torpedo") {
@@ -51222,7 +52085,7 @@
               kind: "missile", dmg: dmg * 1.55, pierce: 0, bounce: 0,
               splash: n.aoeRadius || 34, color: "#d68c74",
             });
-            hit++;
+            m._fireAt = W.time; selection?.get(m)?.(); hit++;
             continue;
           }
           if (type === "ciws_rotary") {
@@ -51235,7 +52098,7 @@
               kind: "kinetic", dmg: dmg * 0.55, pierce: 0, bounce: 0,
               splash: 0, color: "#e6dbb5",
             });
-            hit++;
+            m._fireAt = W.time; selection?.get(m)?.(); hit++;
             continue;
           }
           let extras =
@@ -51330,7 +52193,7 @@
               (W.fields ??= []).push({ x: tar.x, y: tar.y, r: 23, left: 4, owner: s.id, power: 7, age: 0 });
           }
           m._fireAt = W.time;
-          hit++;
+          m._fireAt = W.time; selection?.get(m)?.(); hit++;
         }
         if (hit) {
           const volleyJitter = s === player ? 0 : (Math.random() * 0.22);
@@ -52242,13 +53105,8 @@
           const blend = clamp(d * p.accel, 0, 1);
           s.vx += (targetVx - s.vx) * blend;
           s.vy += (targetVy - s.vy) * blend;
-          const spd = Math.hypot(s.vx, s.vy);
-          if (spd > 1.2) {
-            const wantA = Math.atan2(s.vy, s.vx);
-            const diff = angleDiff(s.a || wantA, wantA);
-            const maxStep = p.turnRate * d;
-            s.a = (s.a || wantA) + clamp(diff, -maxStep, maxStep);
-          }
+          const heading = Math.hypot(targetVx, targetVy) > 1.2 ? Math.atan2(targetVy, targetVx) : s.a;
+          turnHull(s, heading, d, p.turnRate);
         }
 
         // 十、物流货运舰与工程舰智能导航避障（替代原直线穿越）
@@ -52291,9 +53149,9 @@
           }
           const sl = Math.hypot(steerX, steerY) || 1;
           const tvx = (steerX / sl) * spd, tvy = (steerY / sl) * spd;
-          ls.vx = (ls.vx || tvx) + (tvx - (ls.vx || tvx)) * Math.min(1, dt * 3.5);
-          ls.vy = (ls.vy || tvy) + (tvy - (ls.vy || tvy)) * Math.min(1, dt * 3.5);
-          ls.a = Math.atan2(ls.vy, ls.vx);
+          ls.vx = (ls.vx ?? 0) + (tvx - (ls.vx ?? 0)) * Math.min(1, dt * 3.5);
+          ls.vy = (ls.vy ?? 0) + (tvy - (ls.vy ?? 0)) * Math.min(1, dt * 3.5);
+          turnHull(ls, Math.atan2(ls.vy, ls.vx), dt, 1.9);
           ls.x += ls.vx * dt;
           ls.y += ls.vy * dt;
         }
@@ -52618,7 +53476,7 @@
                 let cap = Math.min(44, vl);
                 s.vx = (vx / vl) * cap;
                 s.vy = (vy / vl) * cap;
-                s.a = Math.atan2(s.vy, s.vx);
+                turnHull(s, Math.atan2(s.vy, s.vx), dt, STARSEA_NAV.getProfile(s).turnRate);
                 s.x += s.vx * dt;
                 s.y += s.vy * dt;
                 resolveSolidPlanetCCD(s, ox, oy);
@@ -53760,6 +54618,15 @@
           ctx.fillStyle = "#f6f5eb";
         }
         ctx.fillRect(0, 0, width, height);
+        // Spatial colour fields adjoin continuously across sector boundaries.
+        const ocean = Math.sin(cam.x/1530 + cam.y/2020);
+        const blossom = Math.cos(cam.y/1440 - cam.x/2600);
+        const warmth = (ocean+blossom+2)/4;
+        const seaTint = dk ? [31,83,89] : [134,202,192];
+        const shellTint = dk ? [92,52,66] : [245,168,150];
+        const region = seaTint.map((v,i)=>Math.round(v+(shellTint[i]-v)*warmth)).join(",");
+        ctx.fillStyle = "rgba("+region+","+(dk?.14:.21)+")";
+        ctx.fillRect(0,0,width,height);
         let t = W.time * 0.008;
         for (let [xx, yy, col, rr, spdMul] of [
           [0.18, 0.56, "#7ab89c", 0.50, 1.0],
@@ -53767,8 +54634,8 @@
           [0.74, 0.84, "#c8b784", 0.38, 0.72],
           [0.06, 0.12, "#8dbca8", 0.34, -0.65],
         ]) {
-          let x = width * xx + Math.sin(t * spdMul + xx * 5) * 22,
-            y = height * yy + Math.cos(t * 0.7 * spdMul + yy * 4) * 14;
+          let x = width * (xx + ocean*.09) + Math.sin(t * spdMul + xx * 5) * 22,
+            y = height * (yy + blossom*.11) + Math.cos(t * 0.7 * spdMul + yy * 4) * 14;
           let g = ctx.createRadialGradient(x, y, 0, x, y, width * rr);
           g.addColorStop(0, col + (dk ? "1d" : "49"));
           g.addColorStop(0.55, col + (dk ? "0a" : "18"));
@@ -54535,7 +55402,15 @@
         }
         // 有机光学特效：棱镜色散光束、炮口花瓣波、护盾涟漪、盛放消散环、花瓣脉冲波与跃迁丝带
         for (let e of fx) {
-          if (e.kind === "prismDischarge") {
+          if(e.kind==="beam" && e.fid && cam.z>.24 && visualQuality>.32 && e.opticalType!=="spectrum_fan") {
+            const len=Math.hypot(e.tx-e.x,e.ty-e.y);
+            const gene=artGene(e.fid);
+            ctx.save();
+            ctx.translate(e.x,e.y);
+            ctx.rotate(Math.atan2(e.ty-e.y,e.tx-e.x));
+            drawAffinityBeam(ctx,gene,len,1-e.t/.45,e.opticalType==="prism_focus"?1.65:e.opticalType==="pulse_laser"?.55:1);
+            ctx.restore();
+          } else if (e.kind === "prismDischarge") {
             if(!e.opticalLit && typeof LIGHT_SYS!=="undefined"){
               e.opticalLit=true;
               for(const u of [0,.5,1])emitDynamicLight({x:e.x+(e.tx-e.x)*u,y:e.y+(e.ty-e.y)*u,r:u===.5?48:65,color:"#e4e7dd",intensity:.46,life:.26,kind:"prism_axis"});
@@ -54620,7 +55495,33 @@
               rad = (1 - p) * (e.kind === "shieldRip" ? 19 : 14) + 3;
             ctx.save();
             ctx.globalAlpha = p * 0.9;
-            if (e.kind === "shieldRip") {
+            if (e.kind==="shieldRip" && e.targetId && e.fid) {
+              const victim=get(e.targetId), g=artGene(e.fid);
+              const r=e.radius*1.18, amp=clamp(e.ty/32,.12,1);
+              ctx.translate(victim?.x??e.x,victim?.y??e.y);
+              ctx.rotate(e.bearing);
+              const arcWidth=.24+(1-p)*1.45;
+              const segments=cam.z*r>14?16:6;
+              ctx.beginPath();
+              for(let i=0;i<=segments;i++) {
+                const v=i*2/segments-1, a=v*arcWidth;
+                const rib=Math.cos((g.count+g.family)*v*Math.PI-g.pace*p*5);
+                const offset=(1-v*v)*amp*p*(.045*rib-.12);
+                const rr=r*(1+offset);
+                ctx.lineTo(Math.cos(a)*rr, Math.sin(a)*rr);
+              }
+              ctx.arc(0,0,r*1.04,arcWidth,-arcWidth,true);
+              ctx.closePath();
+              ctx.fillStyle=g.energy+"75";
+              ctx.fill();
+              ctx.lineWidth=.55+.48*p;
+              ctx.strokeStyle=g.accent;
+              ctx.stroke();
+              for(const side of [-1,1]) {
+                const a=side*arcWidth;
+                circle(ctx,Math.cos(a)*r,Math.sin(a)*r,1.35*p,"#fffef8");
+              }
+            } else if (e.kind === "shieldRip") {
               const ang = typeof e.tx === "number" && Math.abs(e.tx) <= 7 ? e.tx + Math.PI : 0;
               circle(ctx, e.x, e.y, rad, null, e.color, 1.45 * p + 0.35);
               ctx.beginPath();
@@ -54660,11 +55561,6 @@
             }
             ctx.restore();
           } else if (e.kind === "debrisShard") {
-            e.x += (e.vx || 0) * 0.016;
-            e.y += (e.vy || 0) * 0.016;
-            e.vx = (e.vx || 0) * 0.955;
-            e.vy = (e.vy || 0) * 0.955;
-            e.a = (e.a || 0) + (e.va || 0) * 0.016;
             let p = clamp(e.t / (e.maxT || 0.85), 0, 1);
             let sz = (e.sz || 1.8) * (0.45 + 0.55 * p);
             ctx.save();
@@ -54707,10 +55603,6 @@
             circle(ctx, e.x, e.y, rad * 0.52, null, "#fffef6aa", 0.8 / Math.max(0.55, cam.z));
             ctx.restore();
           } else if (e.kind === "colSpark") {
-            e.x += (e.vx || 0) * 0.016;
-            e.y += (e.vy || 0) * 0.016;
-            e.vx = (e.vx || 0) * 0.92;
-            e.vy = (e.vy || 0) * 0.92;
             let p = clamp(e.t / (e.maxT || 0.35), 0, 1);
             ctx.save();
             ctx.globalAlpha = p * 0.92;
@@ -55228,7 +56120,9 @@
           $("toast").style.opacity = 0;
           return;
         }
-        $("toast").textContent = notices.shift();
+        const message=notices.shift();
+        $("toast").textContent=message;
+        $("toast").dataset.notice=/不足|无法|失败|无效|禁止|冷却中/.test(message)?"error":/建成|成功|抵达|完工|获得/.test(message)?"success":"normal";
         $("toast").style.opacity = 1;
         const dur = document.body.classList.contains("ui-landscape-compact") ? 1750 : 2300;
         noticeTimer = setTimeout(showNotice, dur);
@@ -55274,6 +56168,32 @@
         rankDraft = null,
         waitingKey = null,
         civTab = "gov";
+      let lastSpecimenFrame=-100;
+      function drawSpecimens(now) {
+        if(view!=="cards" || now-lastSpecimenFrame<65 || !player?.draft) return;
+        lastSpecimenFrame=now;
+        const f=fac(player.fid);
+        for(const cv of document.querySelectorAll("#panel [data-specimen]")){
+          const spec=player.draft[+cv.dataset.specimen];
+          if(!spec)continue;
+          const c=cv.getContext("2d"), gene=artGene(f);
+          c.clearRect(0,0,328,132);
+          c.save();
+          c.translate(164,66);
+          c.strokeStyle=f.color;c.globalAlpha=.35;c.lineWidth=1.5;
+          const cycle=(W.time*gene.pace*.48)%1;
+          for(const side of [-1,1]){
+            c.beginPath();c.moveTo(side*132,0);
+            c.bezierCurveTo(side*72,0,side*86,-23,side*31,-9);
+            c.stroke();
+            circle(c,side*(132-93*cycle),-12*cycle,3,gene.energy);
+          }
+          c.globalAlpha=1;
+          c.rotate(Math.sin(W.time*.75)*.13);
+          CELESTIAL_ART.drawModule(c,{card:spec,x:0,y:0,a:0,hp:100,_bornAt:-9},player,f.color,!!W.ui.dark,3,13);
+          c.restore();
+        }
+      }
       const UIManager = {
         close() {
           if(view==="fleetDispatch")dispatchDraft=null;
@@ -55293,6 +56213,7 @@
             titles[v] +
             "</h2>" +
             content(v);
+          if(v==="cards"){lastSpecimenFrame=-100;drawSpecimens(performance.now());}
           if (v === "engine") editor();
           if (v === "save") listSaves();
           p.scrollTop = keepScroll ? prevScroll : 0;
@@ -55686,7 +56607,8 @@
                 " 击杀</b>（亲自驾驶本舰击毁敌舰解锁模块三选一，各舰独立累计）。</p>" +
                 br("engine", "查看已装模块")
               );
-            s.draft ??= draft(s);
+            s.draft = s.draft?.map(c=>card(c)).filter(Boolean);
+            if (!s.draft?.length) s.draft=draft(s);
             return (
               "<p>待进化 <b>" +
               s.points +
@@ -55696,14 +56618,14 @@
               s.draft
                 .map(
                   (c, i) =>
-                    '<div class="card"><small style="color:' +
-                    RARITIES[c.rarity].color +
+                    '<div class="card specimen" style="--grade:'+(RARITIES[c.rarity]||RARITIES.common).color+'"><canvas width="328" height="132" data-specimen="'+i+'"></canvas><small style="color:' +
+                    (RARITIES[c.rarity]||RARITIES.common).color +
                     '">' +
-                    RARITIES[c.rarity].name +
+                    (RARITIES[c.rarity]||RARITIES.common).name +
                     " · " +
-                    uiIcon(BRANCH_META[c.branch].ico || "spark") +
+                    uiIcon(BRANCH_META[c.branch]?.ico || "spark") +
                     " " +
-                    BRANCH_META[c.branch].name +
+                    (BRANCH_META[c.branch]?.name||"工程") +
                     "</small><h3>" +
                     esc(c.name) +
                     "</h3><p>" +
@@ -56039,6 +56961,7 @@
               button("交换舰船状态栏位置", "hudSide") +
               button("储存观察机位", "bookmark") +
               button("电影环绕镜头", "cinema") +
+              button("演出密度 · "+["轻量","标准","丰富"][W.ui.motionLevel??1],"motionLevel") +
               button("画质 · "+["低","中","高","极高"][W.ui.artQuality??1],"artQuality") +
               button("镜头震动 · "+((W.ui.camShakeScale??1)===0?"关":(W.ui.camShakeScale??1)<0.8?"柔和":"标准"),"camShakeScale") +
               button("开发者导航视图 · "+(W.ui.navDebug?"开":"关"),"navDebug") +
@@ -56190,11 +57113,11 @@
             else toast("移动后会断开能源连接");
           } else if (ok && eng.bag >= 0) {
             let base = s.bag.splice(eng.bag, 1)[0];
-            s.mods.push({ ...q, a: eng.a, card: base });
+            growModule(s,{ ...q, a: eng.a, card: base });
             eng.i = s.mods.length - 1;
             if (eng.sym && q.y !== 0 && slots(s).some((m) => m.x === q.x && m.y === -q.y)) {
               let i = s.bag.findIndex((z) => card(z)?.id === card(base)?.id);
-              if (i >= 0) s.mods.push({ x: q.x, y: -q.y, a: -eng.a, card: s.bag.splice(i, 1)[0] });
+              if (i >= 0) growModule(s,{ x: q.x, y: -q.y, a: -eng.a, card: s.bag.splice(i, 1)[0] });
             }
             eng.bag = -1;
           }
@@ -56810,6 +57733,9 @@
             W.ui.hud = (W.ui.hud + 1) % 4;
             UIManager.close();
             break;
+          case "motionLevel":
+            W.ui.motionLevel=((W.ui.motionLevel??1)+1)%3;
+            UIManager.open("settings");break;
           case "artQuality":
             W.ui.artQuality=((W.ui.artQuality??1)+1)%4;
             resize();UIManager.open("settings");break;
@@ -58491,7 +59417,7 @@
         }
         return files.encodePrismFile({
           schemaVersion: 3,
-          gameVersion: "2.36.0",
+          gameVersion: "3.0.0",
           universeId: W.id,
           data: W,
           camera: cam,
@@ -58562,6 +59488,7 @@
         refresh();
       }
       function applyEnv(e) {
+        LIVING_MOTION.reset();
         W = safeState(e.data);
         W.commsLog ??= [];
         W.commThreads ??= [];
@@ -59624,7 +60551,7 @@
       function frame(now) {
         if (last && now - last > 35) slowFrames = Math.min(70, slowFrames + 1);
         else slowFrames = Math.max(0, slowFrames - 0.35);
-        visualQuality = (slowFrames > 26 ? .5 : 1)*[.45,.75,1,1.4][W?.ui?.artQuality??1];
+        visualQuality = [.55,1,1.18][W?.ui?.motionLevel??1]*(slowFrames > 26 ? .5 : 1)*[.45,.75,1,1.4][W?.ui?.artQuality??1];
         let dt = last ? Math.min(0.15, (now - last) / 1000) : 0;
         if (typeof LIGHT_SYS !== "undefined") LIGHT_SYS.step(dt || 0.016);
         if (typeof LIVING_MOTION !== "undefined") LIVING_MOTION.step(dt || 0.016);
@@ -59721,7 +60648,7 @@
           }
         }
         let t = 1 - Math.exp(-dt * 5);
-        cam.z += (cam.want - cam.z) * t;
+        cam.z *= Math.exp(Math.log(Math.max(.0001,cam.want)/Math.max(.0001,cam.z))*t);
         cam.rot ??= 0;
         cam.wantRot ??= 0;
         if (entryTransition && entryTransition.active) {
@@ -59815,6 +60742,7 @@
           st.x = st._rx1;
           st.y = st._ry1;
         }
+        drawSpecimens(now);
         if (appMode === "tutorial") TutorialManager.tick(dt);
         if (frames++ % 10 === 0 && appMode !== "menu" && appMode !== "observe") refresh();
         requestAnimationFrame(frame);
@@ -61355,6 +62283,7 @@
         // 继承部分文化基因，保留独立演化起点
         indF.culture = structuredClone(formerCul);
         indF.culture.works = [];
+        indF.artGenome=makeArtGenome(indF.id,artGene(indF.parentFid).base,null,W.factions);
         W.factions.push(indF);
 
         // 仅转移玩家个人座舰，绝不带走原阵营公共舰队、星球或公库资源，且不赠送任何免费舰船/资源
@@ -61636,6 +62565,7 @@
         let parentCul = parentF ? ensureCulture(parentF) : ensureCulture(indF);
         let newF = {
           id: newFid,
+          artGenome: opts?.artGenome || makeArtGenome(newFid,artGene(indF).base,null,W.factions),
           name: civName,
           isIndependent: false,
           formal: true,
@@ -61765,6 +62695,7 @@
         let rankNames = rankStr ? rankStr.split(/[,，、/]/).map((x) => x.trim()).filter(Boolean) : [];
         let nf = promoteIndependentToCiv(indF, hw, {
           name,
+          artGenome:lineageDraft(indF).artGenome,
           color: $("indCivColor")?.value || "#6b9e8a",
           flag: $("indCivFlag")?.value || "✦",
           motto: $("indCivMotto")?.value || "从孤帆启程，向星海扎根",
@@ -61873,6 +62804,7 @@
           independenceLog: [{ t: W.time, text: "虚拟舰长 " + (cm.name || cand.name) + " 脱离「" + oldF.name + "」开始独立航行。" }],
         };
         indF.culture = structuredClone(ensureCulture(oldF));
+        indF.artGenome=makeArtGenome(indF.id,artGene(indF.parentFid).base,null,W.factions);
         W.factions.push(indF);
         // 仅转移该虚拟舰长自己的座舰，绝不凭空生成舰队或领土
         cand.fid = indId;
@@ -61913,6 +62845,7 @@
 
       // ─── 独立航行者 & 流亡文明在「文明议会」内的动态渲染（不新增常驻面板） ───
       function renderIndependentCivPanel(f, s, who) {
+        queueMicrotask(()=>attachArtEditor(document.querySelector('[data-gene="independent"]'),lineageDraft(f),artGene(f).base));
         let ownedSolid = W.planets.filter((p) => p.owner === f.id && !p.gas && !p.destroyed);
         let myFleet = W.ships.filter((x) => x.fid === f.id && x.hp > 0);
         let recruits = getRecruitableCaptains();
@@ -61935,6 +62868,7 @@
               '<p><small>已实际控制 ' + ownedSolid.length + ' 颗固态星球。新文明不凭空赠送舰队、资源或科技，将继承你现有资产、已控制星球设施与独立历程记忆。</small></p>' +
               '<label>文明名称 <input id="indCivName" maxlength="24" value="' + esc(who.name + "星邦") + '"></label><br>' +
               '<label>阵营颜色 <input id="indCivColor" type="color" value="#5a8f7b"></label> ' +
+              artEditor(lineageDraft(f),"independent") +
               '<label>文明标志 <input id="indCivFlag" maxlength="4" value="✦" style="width:52px"></label> ' +
               ["✦", "❖", "✧", "☀", "⬡", "⟁"].map((sy) => button(sy, "pickIndFlag", sy)).join("") + '<br>' +
               '<label>文明格言 <input id="indCivMotto" maxlength="48" value="从孤帆启程，向星海扎根"></label><br>' +
@@ -63824,7 +64758,7 @@
         updateOrbitalStationPos(st);
         st._bornAt = W.time;
         W.orbitalStations.push(st);
-        if (typeof LIVING_MOTION !== "undefined") LIVING_MOTION.triggerBuildScaffold(st.x, st.y, st.radius || 22, fac(st.fid)?.color || "#7fb89d", { planetId: st.planetId, angle: st.orbitAngle, isOrbital: true });
+        if (typeof LIVING_MOTION !== "undefined") LIVING_MOTION.triggerBuildScaffold(st.x, st.y, st.radius || 22, fac(st.fid)?.color || "#7fb89d", { stationId: st.id, planetId: st.planetId, angle: st.orbitAngle, isOrbital: true });
       }
 
       function migrateV212Save(w) {
@@ -63877,6 +64811,7 @@
         if (!p || p.gas) return { ok: false, msg: "无效星球" };
         let fc = (p.facilities || []).find((x) => x.id === facId);
         if (!fc) return { ok: false, msg: "未找到该设施" };
+        if (fc.commissionAt>W.time) return {ok:false,msg:"设施仍在装配中"};
         if ((fc.level || 1) >= 5) return { ok: false, msg: "该设施已达最高等级 Lv.5" };
         let cost = { alloy: 6 * (fc.level || 1), parts: 2 * (fc.level || 1) };
         let mat = checkAndSpendMaterials(p.owner, p, cost);
@@ -63884,6 +64819,7 @@
         fc.level = (fc.level || 1) + 1;
         fc.maxHp = Math.round((fc.maxHp || 120) * 1.25);
         fc.hp = fc.maxHp;
+        fc.serviceAt=W.time;
         if (fc.type === "surface_shipyard" && fc.level >= 3) fc.berths = Math.min(3, (fc.berths || 2) + 1);
         if (byPlayer) logEvent(p.name + " 的 " + FAC_DEFS[fc.type].name + " 升级至 Lv." + fc.level + "。", "工业");
         return { ok: true, msg: FAC_DEFS[fc.type].name + " 已升级至 Lv." + fc.level };
@@ -63893,11 +64829,13 @@
         if (!p || p.gas) return { ok: false, msg: "无效星球" };
         let fc = (p.facilities || []).find((x) => x.id === facId);
         if (!fc) return { ok: false, msg: "未找到该设施" };
+        if (fc.commissionAt>W.time) return {ok:false,msg:"设施仍在装配中"};
         if (fc.hp >= fc.maxHp) return { ok: false, msg: "该设施状态完好" };
         let cost = { alloy: 3 };
         let mat = checkAndSpendMaterials(p.owner, p, cost);
         if (!mat.ok) return { ok: false, msg: "维修材料不足：" + mat.missing };
         fc.hp = fc.maxHp;
+        fc.serviceAt=W.time;
         return { ok: true, msg: FAC_DEFS[fc.type].name + " 已修复完毕" };
       }
 
@@ -63971,7 +64909,7 @@
         updateOrbitalStationPos(st);
         st._bornAt = W.time;
         W.orbitalStations.push(st);
-        if (typeof LIVING_MOTION !== "undefined") LIVING_MOTION.triggerBuildScaffold(st.x, st.y, st.radius || 22, fac(st.fid)?.color || "#7fb89d", { planetId: st.planetId, angle: st.orbitAngle, isOrbital: true });
+        if (typeof LIVING_MOTION !== "undefined") LIVING_MOTION.triggerBuildScaffold(st.x, st.y, st.radius || 22, fac(st.fid)?.color || "#7fb89d", { stationId: st.id, planetId: st.planetId, angle: st.orbitAngle, isOrbital: true });
         // 派遣工程舰前往指定轨道坐标执行建设
         dispatchLogisticsShip({
           fid,
@@ -64125,7 +65063,7 @@
           if (p.gas || p.destroyed || p.owner !== fid) continue;
           ensurePlanetIndustry(p);
           for (let fc of p.facilities) {
-            if (fc.type !== "surface_shipyard" || (fc.hp ?? 100) <= 0) continue;
+            if (fc.type !== "surface_shipyard" || (fc.hp ?? 100) <= 0 || fc.commissionAt>W.time) continue;
             if (shipType > (fc.maxShipType ?? 1)) continue;
             let matCost = SHIP_MAT_COSTS[shipType] || SHIP_MAT_COSTS[0];
             let pool = factionMaterialPool(fid, p);
@@ -64710,7 +65648,7 @@
               STARSEA_NAV.stepLogisticsNav(ls, target, dt);
             } else {
               let ang = Math.atan2(target.y - ls.y, target.x - ls.x);
-              ls.a = ang;
+              turnHull(ls, ang, dt, 1.9);
               ls.vx = Math.cos(ang) * ls.speed;
               ls.vy = Math.sin(ang) * ls.speed;
               ls.x += ls.vx * dt;
@@ -65255,6 +66193,7 @@
         for (let fc of layout.enabled) {
           let f = {
             id: fc.id,
+            artGenome:fc.artGenome,
             name: fc.name,
             color: fc.color,
             ore: Math.round((fc.initOre ?? 220) * richMul),
@@ -66858,6 +67797,7 @@
                   <div class="setup-row"><b>正在编辑：${esc(ef.name)}</b><button class="chip-btn" data-setup="closeFacEdit">← 返回阵营列表</button></div>
                   <div class="setup-row"><span>启用该阵营</span><input type="checkbox" data-setup="facCheck" data-fid="${ef.id}" data-key="enabled" ${ef.enabled ? "checked" : ""}></div>
                   <div class="setup-row"><span>名称 / 颜色</span><div style="display:flex;gap:6px"><input type="text" style="width:110px" data-setup="facText" data-fid="${ef.id}" data-key="name" value="${esc(ef.name)}"><input type="color" data-setup="facText" data-fid="${ef.id}" data-key="color" value="${ef.color}"></div></div>
+                  ${artEditor(ef,"setup")}
                   <div class="setup-row"><span>初始星球 (${ef.initPlanets})</span><input type="range" min="0" max="5" step="1" data-setup="facNum" data-fid="${ef.id}" data-key="initPlanets" value="${ef.initPlanets}"></div>
                   <div class="setup-row"><span>初始舰船 (${ef.initShips})</span><input type="range" min="0" max="45" step="1" data-setup="facNum" data-fid="${ef.id}" data-key="initShips" value="${ef.initShips}"></div>
                   <div class="setup-row"><span>初始虚拟玩家 (${ef.initBots})</span><input type="range" min="0" max="35" step="1" data-setup="facNum" data-fid="${ef.id}" data-key="initBots" value="${ef.initBots}"></div>
@@ -66978,6 +67918,8 @@
             </div>
           </div>
         `;
+        const activeDraft=cfg.factions.list.find(f=>f.id===setupState.editingFactionId);
+        if(activeDraft)attachArtEditor(el.querySelector('[data-gene="setup"]'),activeDraft);
         let card = el.querySelector(".setup-card");
         if (card && prevScroll > 0) card.scrollTop = prevScroll;
         if (setupState.previewOpen) {
@@ -67687,6 +68629,8 @@
             let idx = cfg.factions.list.length + 1;
             let nid = "custom_" + Date.now().toString(36).slice(-4);
             let nf = makeFactionCfg({ id: nid, name: "星盟 " + idx, color: "#6898b0", flag: "✧", homeName: "新芽 " + idx, style: idx % 3 }, { initPlanets: cfg.presetId === "dawn_of_civ" ? 0 : 1, initShips: cfg.presetId === "dawn_of_civ" ? 1 : 20 });
+            cfg.factions.list.forEach(f=>artGene(f));
+            nf.artGenome=makeArtGenome(nid,null,null,cfg.factions.list);
             cfg.factions.list.push(nf);
             setupState.editingFactionId = nid;
             renderSetupOverlay({ refitCamera: true, animateTransition: true });
@@ -67878,13 +68822,18 @@
         }
         function pushEv(ev) {
           if (!ev) return;
-          if (events.length >= MAX_EVENTS) events.shift();
+          if (events.length >= MAX_EVENTS) {
+            const low = events.findIndex(e=>e.kind==="conduit_fire" || e.kind==="scan_wave");
+            if(low>=0) events.splice(low,1);
+            else if(ev.kind==="conduit_fire" || ev.kind==="scan_wave") return;
+            else events.shift();
+          }
           events.push({ t: 0, dur: 1.0, ...ev });
         }
 
         function triggerConduitFire(ent, weapons, tx, ty, color = "#9ee8c0") {
           if (!ent || !weapons?.length) return;
-          for (let i = 0; i < Math.min(8, weapons.length); i++) {
+          for (let i = 0; i < Math.min([3,8,12][W.ui.motionLevel??1], weapons.length); i++) {
             const w = weapons[i];
             pushEv({ kind: "conduit_fire", entId: ent.id, sx: ent.x, sy: ent.y, wx: w.wx, wy: w.wy, tx, ty, delay: i * 0.042, dur: 0.78, color });
           }
@@ -67893,7 +68842,7 @@
           pushEv({ kind: "field_genesis", x, y, r: Math.max(24, r || 70), color, mode, dur: 0.95 });
         }
         function triggerBuildScaffold(x, y, r, color = "#7fb89d", opts = {}) {
-          pushEv({ kind: "build_scaffold", x, y, r: Math.max(10, r || 18), color, planetId: opts.planetId || null, angle: opts.angle ?? null, isOrbital: !!opts.isOrbital, dur: opts.isOrbital ? 2.1 : 1.75 });
+          pushEv({ kind: "build_scaffold", x, y, r: Math.max(10, r || 18), color, stationId: opts.stationId, planetId: opts.planetId || null, angle: opts.angle ?? null, isOrbital: !!opts.isOrbital, dur: opts.isOrbital ? 2.1 : 1.75 });
           if (typeof emitDynamicLight === "function" && inView({ x, y }, 200)) {
             emitDynamicLight({ x, y, r: Math.max(54, (r || 18) * 3), color, intensity: 0.5, life: 0.65, kind: "build_scaffold" });
           }
@@ -67942,7 +68891,7 @@
         function triggerScan(target, sourceShip = null, labelText = null) {
           if (!target) return;
           const col = target.owner ? (fac(target.owner)?.color || "#8cc8b8") : "#8cd4c4";
-          pushEv({ kind: "scan_wave", x: target.x, y: target.y, sx: sourceShip ? sourceShip.x : target.x, sy: sourceShip ? sourceShip.y : target.y, r: Math.max(36, (target.r || 32) * 1.65), planetId: target.terrainR ? target.id : null, color: col, dur: 1.85 });
+          pushEv({ kind: "scan_wave", x: target.x, y: target.y, sx: sourceShip ? sourceShip.x : target.x, sy: sourceShip ? sourceShip.y : target.y, r: Math.max(36, (target.r || 32) * 1.65), planetId: target.id, color: col, dur: 1.85 });
           if (labelText) discoveryToast = { title: labelText, sub: target.gas ? "气态天体光谱已解析" : "地质轮廓与轨道坐标已记录", color: col, t: 0, dur: 2.6 };
           if (typeof emitDynamicLight === "function" && inView(target, 260)) emitDynamicLight({ x: target.x, y: target.y, r: Math.max(90, (target.r || 32) * 2.4), color: "#b6f0e4", intensity: 0.52, life: 0.72, kind: "scan_pulse" });
           if (sourceShip === player && typeof chime === "function") {
@@ -67991,7 +68940,7 @@
         }
 
         function step(dt) {
-          const safeDt = Math.min(0.05, Math.max(0.001, dt || 0.016));
+          const safeDt = clamp(dt || 0, 0, .15);
           for (let i = events.length - 1; i >= 0; i--) {
             events[i].t += safeDt;
             if (events[i].t >= events[i].dur + (events[i].delay || 0)) events.splice(i, 1);
@@ -68172,7 +69121,23 @@
             const eu = easeOutCubic(u);
             const fade = 1 - u;
 
-            if (ev.kind === "conduit_fire") {
+            if (ev.kind === "history_signal") {
+              if (!inView(ev,ev.r+110)) continue;
+              c.save();
+              c.translate(ev.x,ev.y);
+              c.strokeStyle=ev.color;
+              c.globalAlpha=Math.sin(u*Math.PI)*.65;
+              c.lineWidth=1.1*invZ;
+              drawArtSeal(c,ev.fid,Math.min(ev.r*.42,23*invZ),W.time);
+              const arms=ev.type==="战役"?3:ev.type==="外交"?2:5;
+              for(let i=0;i<arms;i++) {
+                const bearing=i*TAU/arms;
+                c.beginPath();
+                c.arc(0,0,ev.r+(6+18*eu)*invZ,bearing-eu*.43,bearing+eu*.43);
+                c.stroke();
+              }
+              c.restore();
+            } else if (ev.kind === "conduit_fire") {
               const ent = get(ev.entId);
               const sx = ent ? ent.x : ev.sx, sy = ent ? ent.y : ev.sy;
               c.save();
@@ -68196,6 +69161,11 @@
               }
               c.restore();
             } else if (ev.kind === "build_scaffold") {
+              if (ev.stationId) {
+                const station = W.orbitalStations?.find(st => st.id === ev.stationId);
+                if (!station) continue;
+                ev.x = station.x; ev.y = station.y;
+              }
               if (!inView(ev, ev.r * 3)) continue;
               c.save();
               c.translate(ev.x, ev.y);
@@ -68296,13 +69266,14 @@
                 line(c, ev.x + Math.cos(a) * curR * 0.86, ev.y + Math.sin(a) * curR * 0.86, ev.x + Math.cos(a) * curR * 1.04, ev.y + Math.sin(a) * curR * 1.04, "#eefef8", 0.85 * invZ);
               }
               const pl = ev.planetId ? get(ev.planetId) : null;
-              if (pl && pl.minerals?.length) {
-                for (let mi = 0; mi < Math.min(6, pl.minerals.length); mi++) {
-                  const mn = pl.minerals[mi];
-                  const ma = mn.angle ?? (mi * 1.1);
-                  const mr = (pl.r || 36) * (0.45 + (mn.depth || 0.3) * 0.35);
-                  if (mr <= curR) circle(c, pl.x + Math.cos(ma) * mr, pl.y + Math.sin(ma) * mr, 2.4 * invZ, "#ffe9a8cc");
-                }
+              let shown = 0;
+              for (const vein of pl?.veins || []) {
+                if (!vein.discovered || vein.reserve <= 0 || shown >= 6) continue;
+                const radius = pl.r*(1-vein.depth);
+                if (radius > curR) continue;
+                const vx = pl.x+Math.cos(vein.angle)*radius, vy = pl.y+Math.sin(vein.angle)*radius;
+                circle(c,vx,vy,2.4*invZ,ORE_DEFS[vein.type]?.color || "#eccfa0");
+                shown++;
               }
               c.restore();
             } else if (ev.kind === "shield_break") {
@@ -68405,6 +69376,11 @@
 
         return {
           step, drawWorld, drawScreen,
+          reset() { events.length=0; screenIris=null; discoveryToast=null; wakeSampleTimer=0; },
+          signalHistory(place, entry, color) {
+            if(events.some(e=>e.kind==="history_signal" && e.id===place.id && e.t<.6)) return;
+            pushEv({kind:"history_signal",id:place.id,fid:entry.fid,x:place.x,y:place.y,r:place.r,color:color||"#91bca7",type:entry.type,dur:2.2});
+          },
           triggerConduitFire, triggerFieldGenesis, triggerBuildScaffold,
           triggerGrowthReady, triggerModuleGrow,
           triggerLanding, triggerTakeoff, triggerScan,
@@ -68792,26 +69768,17 @@
             }
           }
           if (!list.length) {
-            const mods = (ent.mods || []).filter((m) => m && (m.kind === "weapon" || m.kind === "turret" || /炮|激光|导弹|射线/.test(m.name || "")));
-            const baseR = Math.max(14, (ent.r || 16) * 1.12);
-            const count = Math.max(2, Math.min(8, mods.length || 4));
-            for (let i = 0; i < count; i++) {
-              const m = mods[i];
-              const relAng = ((i / count) * Math.PI * 2) - Math.PI * 0.5;
-              const ang = (ent.a || 0) + relAng;
-              const wx = ent.x + Math.cos(ang) * baseR;
-              const wy = ent.y + Math.sin(ang) * baseR;
-              const grp = i % 2 === 0 ? "A" : "B";
-              const match = !groupFilter || groupFilter === "ALL" || grp === groupFilter;
-              list.push({
-                id: (ent.id || "e") + "_" + (m?.id || "w_" + i),
-                name: m?.name || ("舰载炮位 " + (i + 1)), group: grp, match,
-                wx, wy, mountAngle: ang, arc: Math.PI * 1.35,
-                range: (ent.range || 260) * 1.2, dmg: (ent.atk || 10) * 0.85,
-                cdLeft: 0, energyCost: 2, slewRate: 2.3 + (i % 3) * 0.7,
-                functional: true, curEnergy,
-                raw: m || null, isPlatformWpn: false,
-              });
+            for (const [i,m] of (ent.mods || []).entries()) {
+              const def = card(m.card);
+              if (!def || ["passive","skill"].includes(def.branch)) continue;
+              const lx=m.x*(ent.isPlanetary?9.5:10), ly=m.y*8.5;
+              const ca=Math.cos(ent.a),sa=Math.sin(ent.a);
+              const group=m.group || (list.length%2 ? "B" : "A");
+              list.push({id:ent.id+"_"+i,name:def.name,group,match:!groupFilter||groupFilter==="ALL"||group===groupFilter,
+                wx:ent.x+lx*ca-ly*sa,wy:ent.y+lx*sa+ly*ca,mountAngle:ent.a+(m.a||0),
+                arc:Math.PI*1.75, range:def.params?.range || ent.range || 175,dmg:def.params?.dmg||14,
+                cdLeft:Math.max(ent.cd||0,(m.readyAt||0)-W.time),energyCost:def.params?.energyCost||3,
+                slewRate:2.8,functional:m.functional!==false && (m.hp??1)>0,curEnergy,raw:m,isPlatformWpn:false});
             }
           }
           return list;
@@ -69148,9 +70115,14 @@
           if(cmdId==="field_control"){
             const s=player,key=state.opt||"tidal_expeller",beforeF=(W.fields||[]).length,beforeE=s.energy;
             const enemiesNearby = W.ships.filter((q) => q.hp > 0 && hostile(s.fid, q.fid) && dist(q, wp) < 220);
-            if(engineeringWeapons.includes(key))fireMounts(s,{x:wp.x,y:wp.y},enemiesNearby,true,key);
+            if(engineeringWeapons.includes(key)) {
+              const hovered=findHoveredTarget(wp,false);
+              fireMounts(s,hovered?.kind==="ship"?hovered.ent:null,enemiesNearby,true,key,null,wp);
+            }
             ok=(W.fields||[]).length>beforeF || s.energy<beforeE-0.5;
-            if(ok && typeof LIVING_MOTION!=="undefined") LIVING_MOTION.triggerFieldGenesis(wp.x,wp.y,card(key)?.params?.radius||75,"#8cd4b8",key);
+            for(const field of (W.fields || []).slice(beforeF)) {
+              if(field.mode !== "cut") LIVING_MOTION.triggerFieldGenesis(field.x,field.y,field.r,"#8cd4b8",field.mode);
+            }
             msg=ok?(card(key)?.name||"工程武备")+" 已启动":"请检查该武备是否已安装、能源与冷却";
           }else if (cmdId === "salvo") {
             const grp = state.opt || "A";
@@ -69159,30 +70131,23 @@
             const tx = target ? target.x : wp.x;
             const ty = target ? target.y : wp.y;
             let fired = 0;
+            const firedMounts = [];
             if (typeof PlatformSystem !== "undefined" && PlatformSystem.isLargePlatform(ent)) {
               const ang = Math.atan2(ty - ent.y, tx - ent.x);
-              fired = PlatformSystem.fireSalvo(ent, grp === "ALL" ? null : grp, ang);
-            }
-            if (!fired) {
-              for (let i = 0; i < wpns.length; i++) {
-                const w = wpns[i];
-                const diag = diagnoseWeapon(w, tx, ty);
-                if (!diag.ready) continue;
-                const ang = Math.atan2(ty - w.wy, tx - w.wx);
-                W.shots.push({
-                  x: w.wx, y: w.wy, a: ang, v: 360,
-                  dmg: Math.max(6, w.dmg), life: w.range / 360,
-                  fid: player.fid, ownerId: ent.id,
-                  color: "#7fd4a8", splash: 10, target: target?.ent?.id || null,
-                });
-                state.pulseWaves.push({ kind: "muzzle", x: w.wx, y: w.wy, x2: tx, y2: ty, ang, t: -i * 0.048, dur: 0.46, color: "#9ee8c0" });
-                if (typeof emitDynamicLight === "function") {
-                  emitDynamicLight({ x: w.wx, y: w.wy, r: 54, color: "#b8f2d1", intensity: 0.62, life: 0.22, kind: "muzzle_flash" });
-                }
-                fired++;
-              }
+              fired = PlatformSystem.fireSalvo(ent, grp === "ALL" ? null : grp, ang, raw => { const mount = wpns.find(w => w.raw === raw); if (mount) firedMounts.push(mount); });
             } else {
-              wpns.forEach((w, i) => {
+              const selected = new Map();
+              for (const w of wpns) {
+                if (diagnoseWeapon(w,tx,ty).ready) selected.set(w.raw,()=>firedMounts.push(w));
+              }
+              if (selected.size) {
+                const foes = neighbors(ent).filter(q=>q.hp>0 && hostile(q.fid,ent.fid));
+                fireMounts(ent,target?.kind==="ship" ? target.ent : null,foes,true,null,selected,{x:tx,y:ty});
+              }
+              fired = firedMounts.length;
+            }
+            {
+              firedMounts.forEach((w, i) => {
                 const ang = Math.atan2(ty - w.wy, tx - w.wx);
                 state.pulseWaves.push({ kind: "muzzle", x: w.wx, y: w.wy, x2: tx, y2: ty, ang, t: -i * 0.048, dur: 0.46, color: "#9ee8c0" });
               });
@@ -69190,10 +70155,10 @@
             if (fired > 0) {
               if (typeof emitDynamicLight === "function") {
                 emitDynamicLight({ x: ent.x, y: ent.y, r: 96, color: "#b6f0cf", intensity: 0.72, life: 0.3, kind: "salvo_flash" });
-                emitDynamicLight({ x: tx, y: ty, r: 72, color: "#f0c8c0", intensity: 0.56, life: 0.35, kind: "salvo_hit" });
+
               }
-              state.pulseWaves.push({ kind: "impact", x: tx, y: ty, t: 0.08, dur: 0.68, color: "#c98696" });
-              if (typeof LIVING_MOTION !== "undefined") LIVING_MOTION.triggerConduitFire(ent, wpns, tx, ty, "#9ee8c0");
+
+              if (typeof LIVING_MOTION !== "undefined") LIVING_MOTION.triggerConduitFire(ent, firedMounts, tx, ty, "#9ee8c0");
             }
             ok = fired > 0;
             msg = ok ? `${grp === "ALL" ? "全舰" : grp + "组"}火力交响齐射 · ${fired} 门武器依次开火` : "当前瞄准点无满足射界/射程的就绪武器";
@@ -70553,8 +71518,9 @@
                 c.beginPath(); c.arc(pl.x, pl.y, pl.r * (1 - strata * 0.2), -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * st); c.stroke();
               }
               c.setLineDash([]);
-              for (const dep of pl.deposits || []) {
-                const a = dep.angle || 0, r = pl.r * (0.55 + (dep.depth || 0.2) * 0.3);
+              for (const dep of pl.veins || []) {
+                if (!dep.discovered || dep.reserve <= 0) continue;
+                const a = dep.angle || 0, r = pl.r * (1-dep.depth);
                 c.fillStyle = gold; c.beginPath(); c.arc(pl.x + Math.cos(a) * r, pl.y + Math.sin(a) * r, 3.2 * invZ * p, 0, Math.PI * 2); c.fill();
               }
               const ang = Math.atan2(wp.y - pl.y, wp.x - pl.x);
@@ -70572,7 +71538,7 @@
                 c.strokeStyle = owned ? ink : softInk; c.lineWidth = 1.15 * invZ;
                 c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + (fx - sx) * p, sy + (fy - sy) * p); c.stroke();
               }
-              state.telemetry = { planetName: pl.name, deposits: (pl.deposits || []).length, valid: owned, warnText: owned ? "地表基座贴合 · 根脉就绪" : "需先殖民该星球" };
+              state.telemetry = { planetName: pl.name, deposits: (pl.veins || []).filter(v => v.discovered && v.reserve > 0).length, valid: owned, warnText: owned ? "地表基座贴合 · 根脉就绪" : "需先殖民该星球" };
             }
           } else if (cmdId === "ship_refit") {
             // ── 舰船改装：结构重组（真实模块轮廓与能源导管展开） ──
@@ -73069,7 +74035,7 @@
             });
           }
 
-          const net = { rev: p.terrainRev || 0, segments, tapPath };
+          const net = { rev:p.terrainRev||0, segments, tapPath, shaft:segments.filter(s=>s.level===0) };
           rootGeoCache.set(tr, net);
           return net;
         }
@@ -73844,8 +74810,17 @@
                           speed: 0.14 + Math.random() * 0.12,
                           phase: Math.random() * TAU,
                           fid: p.owner || tr.planterFid || null,
-                          bornFromTreeId: tr.id,
+                          bornFromTreeId: tr.id, hatchAt: W.time,
                         };
+                        const tips=getTreeFractal(p,tr).tipNodes;
+                        const tip=tips[Math.floor(tr.seedVar*tips.length)%tips.length];
+                        if(tip){
+                          const x=tip.x+(tr.twigBend||0)*6.2,y=tip.y+2.2;
+                          const rotation=tr.angle+Math.PI/2+(tr.sway||0)+(tr.bend||0)*.38;
+                          const r=getPlanetSurfaceR(p,tr.angle)-1.2;
+                          newSp.hatchX=r*Math.cos(tr.angle)+Math.cos(rotation)*x-Math.sin(rotation)*y;
+                          newSp.hatchY=r*Math.sin(tr.angle)+Math.sin(rotation)*x+Math.cos(rotation)*y;
+                        }
                         ensureSporeVitals(newSp);
                         p.spores.push(newSp);
                       }
@@ -74539,14 +75514,14 @@
                   ? (dark ? "rgba(164, 172, 116, " : "rgba(106, 112, 72, ")
                   : (dark ? "rgba(122, 168, 148, " : "rgba(72, 116, 98, ");
 
-            for (const seg of net.segments) {
+            for (const seg of (maxLevel===0 ? net.shaft : net.segments)) {
               if (seg.level > maxLevel) continue;
               if (seg.depthStart >= curDepth) continue;
               const segProg = clamp((curDepth - seg.depthStart) / Math.max(0.02, seg.depthEnd - seg.depthStart), 0, 1);
-              const ex = seg.x0 + (seg.x1 - seg.x0) * segProg;
-              const ey = seg.y0 + (seg.y1 - seg.y0) * segProg;
               const mx = seg.x0 + (seg.mx - seg.x0) * segProg;
               const my = seg.y0 + (seg.my - seg.y0) * segProg;
+              const ex = mx*(1-segProg)+(seg.mx*(1-segProg)+seg.x1*segProg)*segProg;
+              const ey = my*(1-segProg)+(seg.my*(1-segProg)+seg.y1*segProg)*segProg;
 
               const levelAlpha = baseAlpha * (seg.level === 0 ? 1.0 : seg.level === 1 ? 0.78 : seg.level === 2 ? 0.56 : 0.36);
               c.strokeStyle = rootStroke + levelAlpha.toFixed(3) + ")";
@@ -74561,26 +75536,18 @@
             const flow = tr.energyFlow || 0;
             const showEnergy = (showFullUG || cam.z > 0.22) && flow > 0.14 && tr.stageIdx >= 2 && tr.stageIdx <= 6 && net.tapPath.length >= 3;
             if (showEnergy) {
-              const maxIdx = Math.max(1, Math.floor((net.tapPath.length - 1) * curDepth));
+              const reach = curDepth * net.shaft.length;
               const pulseCount = tr.coreConnected ? 2 : 1;
               const visScale = showFullUG ? 1.0 : 0.48;
               const speed = 0.20 + flow * 0.16;
               const eCol = tr.type === "spore_tree" ? "rgba(134, 238, 214, " : tr.type === "food_tree" ? "rgba(236, 204, 124, " : "rgba(156, 224, 194, ";
               const sampleTap = (uFrac) => {
-                // uFrac: 0 = 地心(若已连星核)或最深根尖, 1 = 地表根颈(tapPath[0])
-                if (tr.coreConnected && uFrac < 0.16) {
-                  const sub = uFrac / 0.16;
-                  const deepPt = net.tapPath[maxIdx];
-                  return { x: deepPt.x * sub, y: deepPt.y * sub };
-                }
-                const rootU = tr.coreConnected ? (uFrac - 0.16) / 0.84 : uFrac;
-                const posF = (1 - clamp(rootU, 0, 1)) * maxIdx;
-                const i0 = Math.floor(posF);
-                const i1 = Math.min(maxIdx, i0 + 1);
-                const t = posF - i0;
+                const pos=(1-clamp(uFrac,0,1))*reach;
+                const idx=Math.min(net.shaft.length-1,Math.floor(pos));
+                const branch=net.shaft[idx], t=pos-idx, q=1-t;
                 return {
-                  x: net.tapPath[i0].x + (net.tapPath[i1].x - net.tapPath[i0].x) * t,
-                  y: net.tapPath[i0].y + (net.tapPath[i1].y - net.tapPath[i0].y) * t,
+                  x:q*q*branch.x0+2*t*q*branch.mx+t*t*branch.x1,
+                  y:q*q*branch.y0+2*t*q*branch.my+t*t*branch.y1,
                 };
               };
               for (let pi = 0; pi < pulseCount; pi++) {
@@ -74650,7 +75617,7 @@
           // 1. 绘制自然水域弧段与饮水波纹
           for (const wb of eco.waterBodies || []) {
             const half = wb.span * 0.5;
-            const steps = detailed ? 10 : 5;
+            const steps = detailed ? clamp(Math.ceil(wb.span*p.r*cam.z/5),12,96) : 6;
             c.save();
             c.beginPath();
             for (let s = 0; s <= steps; s++) {
@@ -74666,17 +75633,21 @@
             c.lineCap = "round";
             c.stroke();
 
-            if (detailed && isFresh) {
-              const shim = 0.35 + Math.sin(W.time * 2.4 + wb.angle * 7) * 0.2;
-              c.strokeStyle = "rgba(220, 250, 255, " + shim.toFixed(2) + ")";
-              c.lineWidth = 1.1;
-              c.beginPath();
-              for (let s = 0; s <= 6; s++) {
-                const sa = wb.angle - half * 0.5 + (half * s) / 6;
-                const sr = getPlanetSurfaceR(p, sa) - 0.8;
-                c[s ? "lineTo" : "moveTo"](Math.cos(sa) * sr, Math.sin(sa) * sr);
+            if (detailed) {
+              // Travelling highlights follow the same surface as the water and its shoreline.
+              const drift=W.time*.77+wb.angle*5;
+              for(let band=0;band<3;band++){
+                c.beginPath();
+                for(let i=0;i<=steps;i++){
+                  const u=i/steps,a=wb.angle+(u-.5)*wb.span;
+                  const swell=Math.sin(Math.PI*u)*(.39*Math.sin(15*u+drift+band)+.18*Math.cos(27*u-1.4*drift));
+                  const r=getPlanetSurfaceR(p,a)-.25-band*.95+swell;
+                  c[i?"lineTo":"moveTo"](Math.cos(a)*r,Math.sin(a)*r);
+                }
+                c.strokeStyle=band===2?"#17465145":(isFresh?"#d1f5f8a3":"#f5ddb373");
+                c.lineWidth=band===0?.47:.25;
+                c.stroke();
               }
-              c.stroke();
             }
             const ripAge = W.time - (wb.rippleAt || -99);
             if (ripAge >= 0 && ripAge < 1.2) {
@@ -74697,11 +75668,13 @@
           for (const tr of eco.trees || []) {
             ensureTreeFields(tr);
             const sp = TREE_SPECIES[tr.type] || TREE_SPECIES.food_tree;
-            const geo = getTreeFractal(p, tr);
             const surfR = getPlanetSurfaceR(p, tr.angle);
+            const reach=sp.trunkH*(tr.sizeVar||1)*2.5;
+            if(!inView({x:p.x+Math.cos(tr.angle)*surfR,y:p.y+Math.sin(tr.angle)*surfR},reach))continue;
+            const geo = getTreeFractal(p, tr);
             const st = tr.stageIdx;
             const gProg = treeGrowthProgress(tr);
-            const screenH = geo.scaleH * cam.z * dprNow;
+            const screenH = geo.scaleH * cam.z * Math.min(2,dprNow) * clamp(.72+visualQuality*.28,.68,1.15);
             const lod = screenH >= 96 ? 3 : screenH >= 32 ? 2 : screenH >= 10 ? 1 : 0;
 
             c.save();
@@ -74903,7 +75876,10 @@
                 c.save();
                 c.translate(lx, ly);
                 c.rotate(lf.ang + Math.sin(W.time * 1.9 + li * 0.7 + tr.glowPhase) * 0.08);
-                c.globalAlpha = (isWithering ? 0.56 : 0.82) * decompFade;
+                const opening = clamp((screenH-10)/11,0,1);
+                const health = clamp((tr.health??90)/90,.3,1);
+                c.globalAlpha = (isWithering ? 0.56 : 0.82) * decompFade * opening * health;
+                c.scale(1, .76+.24*health);
                 c.fillStyle = lf.tone > 0.36 ? leafColA : leafColB;
                 c.beginPath();
                 if (lf.shape === "lance") {
@@ -74927,6 +75903,15 @@
                   c.beginPath();
                   c.moveTo(-rx * 0.2, 0);
                   c.lineTo(rx * 0.82, 0);
+                  if(lf.shape==="ovate"){
+                    for(const side of [-1,1]){
+                      c.moveTo(rx*.05,0);
+                      c.quadraticCurveTo(rx*.24,side*.1*ry,rx*.38,side*.62*ry);
+                    }
+                  }else if(lf.shape==="lance"){
+                    c.moveTo(-rx*.22,-ry*.1);
+                    c.quadraticCurveTo(rx*.18,-ry*.59,rx*.9,-ry*.13);
+                  }
                   c.stroke();
                 }
                 c.restore();
@@ -74981,12 +75966,22 @@
                 }
                 // 未满果且正在孕育时：枝梢绽放浅白暖花
                 if (lod >= 2 && fruits < tr.maxFruits && (tr.fruitProg || 0) > 0.28) {
-                  const flNode = geo.tipNodes[(fruits * 2 + 1) % nTips];
+                  const flNode = geo.tipNodes[(fruits * 2) % nTips];
                   if (flNode && !tr.brokenBranches.includes(flNode.majorIdx)) {
                     const fx = flNode.x + twigOff * 0.85;
                     const fy = flNode.y;
-                    circle(c, fx, fy, 1.85, "#fff8eb", "#f0c888", 0.45);
-                    circle(c, fx, fy, 0.65, "#f2b862", null, 0);
+                    const opening=clamp((tr.fruitProg-.28)/.4,0,1);
+                    const ratio=clamp((tr.fruitProg-.58)/.42,0,1);
+                    c.save();c.translate(fx,fy+ratio*1.8);
+                    c.rotate(Math.sin(W.time*1.2+tr.angle)*.16);
+                    c.fillStyle="#fff6dfcc";
+                    for(let petal=0;petal<5;petal++){
+                      c.rotate(TAU/5);
+                      c.beginPath();
+                      c.ellipse(1.15*opening,0,1.24*opening,.68*opening,0,0,TAU);c.fill();
+                    }
+                    circle(c,0,0,.25+ratio*2.1,"#f4bc63","#fff3d7",.28);
+                    c.restore();
                   }
                 }
               }
@@ -74995,7 +75990,14 @@
             // 分解期菌丝微光回归土壤
             if (st === 9 && lod >= 2) {
               c.globalAlpha = 0.5 * decompFade;
-              circle(c, 0, -2, 6.5, "rgba(176,214,174,0.42)", "rgba(210,238,200,0.58)", 0.5);
+              c.strokeStyle=dark?"#b8dbc7":"#859c75";
+              c.lineWidth=.42;
+              for(let i=0;i<7;i++){
+                const side=i%2?1:-1;
+                const d=(i+2)*2*(1-decompFade);
+                c.beginPath();c.moveTo(0,-1);c.quadraticCurveTo(side*d*.4,4,side*d,2+i*.63);c.stroke();
+                circle(c,side*d,2+i*.63,.55,"#ecddad");
+              }
             }
 
             c.restore();
